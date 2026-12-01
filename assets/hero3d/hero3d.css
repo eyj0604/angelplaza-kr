@@ -1,0 +1,227 @@
+/* 홈 대문 3D 히어로 (시안 v5). 기존 페이지 스타일은 건드리지 않는다. */
+.hero3d-pin{
+  --h3d-gold:#b08a4f;
+  --h3d-gold-b:#c4a574;
+  --h3d-ink:#1c1b19;
+  --h3d-cream:#fffcf7;
+  --h3d-muted:#c8c2ba;
+  --h3d-line:rgba(255,252,247,.14);
+  --h3d-panel:#121820;
+  --h3d-navy:#0e1620;
+  --h3d-serif:"Noto Serif KR","Noto Serif CJK KR","NanumMyeongjo",serif;
+  position:relative;
+  background:var(--h3d-navy);
+  color:var(--h3d-cream);
+  word-break:keep-all;
+}
+.hero3d-shell{
+  position:sticky;
+  top:var(--hero3d-top, 110px);
+  z-index:2;
+  height:calc(100dvh - var(--hero3d-offset, 110px));
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(300px,38%) minmax(0,1fr);
+  overflow:hidden;
+}
+.hero3d-panel{
+  background:linear-gradient(180deg,#161d28 0%,#121820 55%,#0e1620 100%);
+  padding:32px 32px 28px;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:auto;
+  border-right:1px solid var(--h3d-line);
+}
+.hero3d-stage{
+  position:relative;
+  min-width:0;
+  min-height:0;
+  background:#0b1018;
+  overflow:hidden;
+}
+.hero3d-stage canvas{display:block;width:100%;height:100%}
+.hero3d-finale{
+  position:absolute;inset:0;
+  background:#0e1620 center/cover no-repeat;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s linear;
+}
+.hero3d-finale::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(14,22,32,.2) 0%,rgba(14,22,32,0) 30%);
+}
+.hero3d-panel .copy{display:none;max-width:34em}
+.hero3d-panel .copy.is-on{display:block}
+.hero3d-panel .kicker,.hero3d-fallback .kicker{
+  margin:0 0 12px;
+  font-size:13px;font-weight:600;
+  letter-spacing:.16em;
+  color:var(--h3d-gold-b);
+}
+.hero3d-panel .headline,.hero3d-fallback .headline{
+  margin:0 0 14px;
+  font-family:var(--h3d-serif);
+  font-weight:600;
+  font-size:clamp(26px,2.6vw,40px);
+  line-height:1.32;
+  letter-spacing:-.02em;
+  color:var(--h3d-cream);
+}
+.hero3d-panel .lede,.hero3d-fallback .lede{
+  margin:0 0 24px;
+  color:var(--h3d-muted);
+  font-size:16px;
+  line-height:1.65;
+}
+.hero3d-panel .btns,.hero3d-fallback .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.hero3d-pin .h3d-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;min-width:44px;
+  padding:0 22px;
+  border-radius:2px;
+  border:1px solid transparent;
+  font-family:inherit;
+  font-size:15px;font-weight:600;
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+  background:transparent;
+}
+.hero3d-pin .h3d-btn--gold{background:var(--h3d-gold);color:var(--h3d-ink);border-color:var(--h3d-gold)}
+.hero3d-pin .h3d-btn--gold:hover{background:var(--h3d-gold-b);border-color:var(--h3d-gold-b)}
+.hero3d-pin .h3d-btn--line{
+  border-color:rgba(255,252,247,.75);
+  color:var(--h3d-cream);
+  background:transparent;
+}
+.hero3d-pin .h3d-btn--line:hover{background:rgba(255,252,247,.08)}
+.hero3d-panel .floor-card{
+  margin-top:auto;
+  padding-top:24px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.hero3d-panel .floor-card.is-on{opacity:1;pointer-events:auto}
+.hero3d-panel .floor-card h2{
+  margin:0 0 6px;
+  font-family:var(--h3d-serif);
+  font-size:20px;font-weight:600;
+  color:var(--h3d-cream);
+}
+.hero3d-panel .floor-card p{margin:0 0 10px;font-size:14px;color:var(--h3d-muted)}
+.hero3d-panel .floor-card ul{margin:0;padding:0;list-style:none}
+.hero3d-panel .floor-card li{
+  font-size:14px;padding:5px 0;
+  border-top:1px solid var(--h3d-line);
+  color:var(--h3d-cream);
+}
+.hero3d-rail{
+  position:absolute;top:50%;right:12px;
+  transform:translateY(-50%);
+  z-index:4;
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 6px;
+  border-radius:12px;
+  background:rgba(12,18,26,.72);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:0 0 0 1px rgba(247,241,230,.18);
+}
+.hero3d-rail button{
+  appearance:none;background:transparent;border:0;
+  color:rgba(255,252,247,.88);
+  font-family:inherit;
+  font-size:13px;font-weight:600;
+  min-height:32px;min-width:32px;padding:0 8px;
+  text-align:center;cursor:pointer;
+  letter-spacing:.04em;
+  border-radius:8px;
+}
+.hero3d-rail button.is-on{
+  color:#1c1b19;
+  background:#f2d48a;
+  font-weight:800;
+}
+.hero3d-hint{
+  position:absolute;right:20px;bottom:18px;
+  z-index:4;margin:0;
+  font-size:12px;letter-spacing:.08em;
+  color:rgba(255,252,247,.5);
+  pointer-events:none;
+}
+.hero3d-hint.is-hide{opacity:0}
+.hero3d-spacers{position:relative;z-index:0}
+.hero3d-spacer{min-height:110vh}
+.hero3d-fallback{
+  display:none;
+  position:absolute;inset:0;
+  z-index:6;
+  background:#0e1620 center/cover no-repeat;
+  overflow:auto;
+}
+.hero3d-fallback.is-show{display:block}
+.hero3d-fallback .panel-fallback{
+  max-width:28em;
+  margin:32px 24px;
+  padding:28px;
+  background:rgba(18,24,32,.94);
+}
+.hero3d-fallback .floors{margin-top:16px}
+.hero3d-fallback .floors dt{font-weight:600;margin-top:10px;color:var(--h3d-cream)}
+.hero3d-fallback .floors dd{margin:0;color:var(--h3d-muted)}
+
+/* WebGL 실패 시: 스크롤 구간을 접고 실사 히어로만 남긴다 */
+.hero3d-pin.is-fallback .hero3d-spacers{display:none}
+.hero3d-pin.is-fallback .hero3d-shell{
+  position:relative;
+  top:auto;
+  height:auto;
+  min-height:min(72vh,640px);
+  grid-template-columns:1fr;
+}
+.hero3d-pin.is-fallback .hero3d-panel{display:none}
+
+@media (max-width:720px){
+  .hero3d-shell{
+    grid-template-columns:1fr;
+    grid-template-rows:minmax(0,1fr) auto;
+    grid-template-areas:"stage" "panel";
+  }
+  .hero3d-stage{grid-area:stage;min-height:0;background:#0c121c url("night_rooftop.webp") center/cover no-repeat}
+  .hero3d-panel{
+    grid-area:panel;
+    border-right:0;
+    border-top:1px solid var(--h3d-line);
+    padding:16px 20px 18px;
+    max-height:42vh;
+    overflow:auto;
+  }
+  .hero3d-panel .headline,.hero3d-fallback .headline{font-size:24px}
+  .hero3d-panel .lede,.hero3d-fallback .lede{font-size:15px;margin-bottom:14px}
+  .hero3d-panel .floor-card{margin-top:14px;padding-top:12px}
+  .hero3d-panel .floor-card h2{font-size:18px}
+  .hero3d-rail{right:4px}
+  .hero3d-rail button{font-size:11px;min-height:26px}
+  .hero3d-hint{display:none}
+  .hero3d-spacer{min-height:90vh}
+  .hero3d-pin.is-fallback .hero3d-shell{min-height:60vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero3d-panel .floor-card,.hero3d-finale{transition:none}
+}
+
+.hero3d-panel .fc-acts{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.hero3d-panel .fc-acts a{min-height:44px}
+@media (max-width:720px){
+  .hero3d-panel .copy.is-on{display:flex;flex-direction:column;min-height:0}
+  .hero3d-panel .copy.is-on .btns{
+    position:sticky;bottom:0;margin-top:auto;padding-top:8px;
+    background:linear-gradient(180deg,transparent,var(--h3d-panel) 30%);
+    z-index:2;
+  }
+  .hero3d-rail button{min-height:28px;font-size:12px}
+}
