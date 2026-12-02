@@ -349,3 +349,11 @@ a{color:inherit}
 .notice-log ul{margin:0;padding-left:1.1em}
 .notice-log time{font-weight:700;margin-right:6px}
 .hours-place{font-size:16px}
+
+/* 소식 페이지 */
+.more-row{margin:20px 0 0}
+.news-wrap{padding-top:28px;padding-bottom:56px}
+.news-month{margin:0 0 36px}
+.news-month h2{margin:0 0 14px;font-size:22px;letter-spacing:-.02em}
+.news-more{margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
+.news-more h2{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
