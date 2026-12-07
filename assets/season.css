@@ -1,0 +1,71 @@
+html[data-season="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--gold-btn-hover:#f5e2b0;--tint:#f6f1e7;--shade-0:rgba(12,26,19,0);--shade-55:rgba(12,26,19,.55);--shade-92:rgba(12,26,19,.92);--season-ribbon-bg:#14261c;--season-ribbon-ink:#f3e7c6;--season-accent:#d9b56a;--season-berry:#a3343b;--season-snow:rgba(150,170,190,.55);}
+.season-ribbon {
+  background: var(--season-ribbon-bg);
+  color: var(--season-ribbon-ink);
+  border-bottom: 1px solid rgba(217,181,106,.35);
+  font-size: 15px;
+}
+
+.season-ribbon-in {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 44px;
+  padding-block: 4px;
+}
+
+.season-ic {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  color: var(--season-accent);
+}
+
+.season-greet {
+  flex: 1 1 160px;
+  min-width: 0;
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.season-snow-btn {
+  background: transparent;
+  border: 1px solid var(--season-accent);
+  border-radius: 999px;
+  color: var(--season-ribbon-ink);
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.season-snow-btn:focus-visible {
+  outline: 2px solid var(--season-accent);
+  outline-offset: 2px;
+}
+
+.season-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+html:not([data-season]) .season-ribbon,
+html:not([data-season]) .season-snow {
+  display: none;
+}
+
+/* 다듬기: 굵은 인사만 포인트 색, 리본 위 금빛 가는 선, 모바일은 두 줄 */
+.season-ribbon { box-shadow: inset 0 1px 0 rgba(217,181,106,.28); }
+.season-greet strong { color: var(--season-accent); font-weight: 700; letter-spacing: -.01em; }
+.season-snow-btn:hover { background: rgba(217,181,106,.12); }
+@media (max-width: 480px) {
+  .season-ribbon { font-size: 14.5px; }
+  .season-greet span { display: block; }
+}
