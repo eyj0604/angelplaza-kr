@@ -1,0 +1,104 @@
+/* 홈 첫 화면(낮 루프탑, 2026-12-07 대표 확정 B안). 시즌 모드 변수를 따라 색이 바뀐다. */
+.home-hero {
+  --serif: "Noto Serif KR", "Noto Serif CJK KR", "NanumMyeongjo", serif;
+  --hero-paper: #fbf8f2;
+  --hero-paper: color-mix(in srgb, var(--tint) 55%, var(--paper));
+  --hero-rule: var(--gold-ink);
+  background: var(--hero-paper);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--font);
+  word-break: keep-all;
+}
+html[data-season] .home-hero { --hero-rule: var(--season-accent, var(--gold-ink)); }
+.home-hero h1 {
+  margin: 0;
+  font: 700 clamp(34px, 4.2vw, 64px)/1.13 var(--serif);
+  letter-spacing: -.045em;
+}
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(24px, 5vw, 68px);
+}
+.home-hero-copy { grid-area: 1 / 1; }
+.home-hero-photo {
+  grid-area: 1 / 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+.home-hero-kicker { margin: 0 0 12px; font-weight: 700; }
+.home-hero-kicker::before {
+  display: block;
+  content: "";
+  width: 42px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--hero-rule);
+}
+.home-hero-desc { max-width: 40ch; margin: 12px 0 0; }
+.home-hero-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hero-rule);
+}
+.home-hero-details dt { color: var(--gold-ink); font-size: 13px; font-weight: 700; }
+.home-hero-details dd { margin: 0; }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.home-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-hero-actions .home-hero-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.home-hero-actions a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0;
+    padding: 0;
+  }
+  .home-hero-photo {
+    grid-area: 1 / 1;
+    min-height: 0;
+    height: clamp(190px, 50vw, 220px);
+    object-position: 50% 80%;
+  }
+  .home-hero-copy { grid-area: 2 / 1; padding: 18px 20px 22px; }
+  .home-hero-kicker, .home-hero-kicker::before { margin-bottom: 7px; }
+  .home-hero-desc { margin-top: 8px; }
+  .home-hero-actions { margin-top: 12px; }
+  .home-hero-details { display: none; }
+}
+/* 320폭 작은 폰: 머리글·시즌 띠·공사 배너가 길어져서 사진과 여백, 제목을 줄여 두 버튼이 첫 화면(높이 700)에 들어오게 한다. */
+@media (max-width: 360px) {
+  .home-hero h1 { font-size: 28px; }
+  .home-hero-photo { height: 132px; object-position: 50% 70%; }
+  .home-hero-copy { padding: 12px 16px 14px; }
+  .home-hero-kicker, .home-hero-kicker::before { margin-bottom: 5px; }
+  .home-hero-desc { margin-top: 6px; line-height: 1.55; }
+  .home-hero-actions { margin-top: 10px; }
+  .home-hero-actions a { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero *, .home-hero *::before, .home-hero *::after { animation: none; transition: none; }
+}
