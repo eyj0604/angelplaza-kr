@@ -112,63 +112,94 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     return layer;
   }
 
+  // v2: 순백 눈 + 차가운 청회색 빛무리·그림자 테두리. 빛무리까지 스프라이트에 한 번만 구워 두고 drawImage로 찍는다.
+  // 글자 위 가독성: 가운데·앞 눈은 글자 영역에서 옅어지고(textFade), 큰 앞눈은 제목 쪽을 피해 배치한다(placeFlake).
   function buildSprites() {
-    var style = window.getComputedStyle(root);
-    var body = parseColor(style.getPropertyValue("--season-snow"), [255, 255, 255, 0.95]);
-    var edge = parseColor(style.getPropertyValue("--season-snow-edge"), [120, 150, 195, 0.55]);
-    var S = 96;
-    var c = S / 2;
-    // 작은 눈: 또렷한 점
-    var dot = makeSprite(32, function (ctx, size) {
-      var g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      g.addColorStop(0, rgba(body, 1));
-      g.addColorStop(0.45, rgba(body, 1));
-      g.addColorStop(0.72, rgba(edge, 0.7));
-      g.addColorStop(1, rgba(edge, 0));
+    var body = [255, 255, 255, 1];
+    var halo = [92, 122, 168, 1];
+
+    function glow(ctx, x, y, r, strength) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, rgba(halo, 0.5 * strength));
+      g.addColorStop(0.5, rgba(halo, 0.26 * strength));
+      g.addColorStop(1, rgba(halo, 0));
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, size, size);
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    // 작은 눈: 순백 점 + 청회색 테두리
+    var dot = makeSprite(40, function (ctx, size) {
+      var m = size / 2;
+      glow(ctx, m, m, m, 0.9);
+      ctx.fillStyle = rgba(halo, 0.62);
+      ctx.beginPath(); ctx.arc(m, m, m * 0.52, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = rgba(body, 1);
+      ctx.beginPath(); ctx.arc(m, m, m * 0.38, 0, 2 * Math.PI); ctx.fill();
     });
-    // 보케 눈: 안은 투명하게 비치고 테두리에 빛이 모인 둥근 눈
-    var bokeh = makeSprite(S, function (ctx) {
-      var g = ctx.createRadialGradient(c, c, 0, c, c, c);
-      g.addColorStop(0, rgba(edge, 0.16));
-      g.addColorStop(0.55, rgba(body, 0.55));
-      g.addColorStop(0.8, rgba(body, 0.95));
-      g.addColorStop(0.9, rgba(edge, 0.85));
-      g.addColorStop(1, rgba(edge, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, S, S);
+
+    // 보케 원판: 속이 꽉 찬 순백 원 + 바깥 청회색 빛무리 + 살짝 아래 그림자
+    var bokeh = makeSprite(128, function (ctx, size) {
+      var m = size / 2;
+      glow(ctx, m, m, m, 1);
+      ctx.save();
+      ctx.shadowColor = rgba(halo, 0.5);
+      ctx.shadowBlur = size * 0.05;
+      ctx.shadowOffsetY = size * 0.02;
+      var d = ctx.createRadialGradient(m, m, 0, m, m, m * 0.62);
+      d.addColorStop(0, rgba(body, 1));
+      d.addColorStop(0.82, rgba(body, 1));
+      d.addColorStop(0.94, rgba(body, 0.95));
+      d.addColorStop(1, rgba(body, 0));
+      ctx.fillStyle = d;
+      ctx.beginPath(); ctx.arc(m, m, m * 0.62, 0, 2 * Math.PI); ctx.fill();
+      ctx.restore();
     });
-    // 결정 눈: 여섯 갈래에 곁가지, 얇은 푸른 바깥선으로 밝은 배경에서도 보이게
-    function crystalPaint(withBranch) {
-      return makeSprite(S, function (ctx) {
-        ctx.translate(c, c);
+
+    // 결정 눈: 여섯 갈래 + 곁가지. 아래쪽 그림자 → 청회색 테두리 → 굵은 순백 심
+    // 결정: 가늘고 긴 여섯 갈래 + 곁가지 두 쌍. 흰 심 + 청회색 테두리 + 아래쪽 그림자
+    function crystalPath(ctx, len, branch) {
+      var i;
+      for (i = 0; i < 6; i += 1) {
+        ctx.save();
+        ctx.rotate(i * Math.PI / 3);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -len);
+        if (branch) {
+          ctx.moveTo(0, -len * 0.56);
+          ctx.lineTo(-len * 0.3, -len * 0.84);
+          ctx.moveTo(0, -len * 0.56);
+          ctx.lineTo(len * 0.3, -len * 0.84);
+          ctx.moveTo(0, -len * 0.32);
+          ctx.lineTo(-len * 0.2, -len * 0.5);
+          ctx.moveTo(0, -len * 0.32);
+          ctx.lineTo(len * 0.2, -len * 0.5);
+        }
+        ctx.restore();
+      }
+    }
+    function crystalPaint(branch) {
+      var size = 192;
+      var m = size / 2;
+      var len = m * 0.84;
+      return makeSprite(size, function (ctx) {
+        glow(ctx, m, m, m, 0.9);
         ctx.lineCap = "round";
-        [[edge, 0.34, 1.0], [body, 0.2, 1.0]].forEach(function (pass) {
-          ctx.strokeStyle = rgba(pass[0], pass[2]);
-          ctx.lineWidth = S * pass[1] * 0.42;
-          var i;
-          for (i = 0; i < 6; i += 1) {
-            ctx.save();
-            ctx.rotate(i * Math.PI / 3);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(0, -c * 0.86);
-            if (withBranch) {
-              ctx.moveTo(0, -c * 0.5);
-              ctx.lineTo(-c * 0.22, -c * 0.7);
-              ctx.moveTo(0, -c * 0.5);
-              ctx.lineTo(c * 0.22, -c * 0.7);
-            }
-            ctx.stroke();
-            ctx.restore();
-          }
+        ctx.lineJoin = "round";
+        var passes = [
+          [rgba(halo, 0.42), size * 0.105, size * 0.02],  // 부드러운 그림자(아래)
+          [rgba(halo, 0.95), size * 0.072, 0],            // 청회색 테두리
+          [rgba(body, 1), size * 0.044, 0]                // 순백 심
+        ];
+        passes.forEach(function (pass) {
+          ctx.save();
+          ctx.translate(m, m + pass[2]);
+          ctx.strokeStyle = pass[0];
+          ctx.lineWidth = pass[1];
+          ctx.beginPath(); crystalPath(ctx, len, branch); ctx.stroke();
+          ctx.restore();
         });
-        var core = ctx.createRadialGradient(0, 0, 0, 0, 0, c * 0.2);
-        core.addColorStop(0, rgba(body, 1));
-        core.addColorStop(1, rgba(body, 0));
-        ctx.fillStyle = core;
-        ctx.fillRect(-c, -c, S, S);
       });
     }
     return { dot: dot, bokeh: bokeh, star: crystalPaint(true), plain: crystalPaint(false) };
@@ -180,29 +211,39 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
 
   function makeFlake(layer, initial) {
     var f = { layer: layer };
-    if (layer === 0) { // 뒤: 작고 느리고 또렷
-      f.size = rand(3, 6); f.speed = rand(24, 40); f.alpha = rand(0.7, 1); f.kind = "dot"; f.sway = rand(4, 10);
+    if (layer === 0) { // 뒤: 작은 점
+      f.size = rand(6, 11); f.speed = rand(24, 40); f.alpha = rand(0.7, 0.95); f.kind = "dot"; f.sway = rand(4, 10);
     } else if (layer === 1) { // 가운데: 중간 크기, 일부는 결정
-      f.size = rand(7, 13); f.speed = rand(42, 66); f.alpha = rand(0.75, 1);
-      f.kind = Math.random() < 0.3 ? "plain" : "bokeh"; f.sway = rand(10, 20);
-    } else { // 앞: 8~20px 큰 눈. 흐릿하고 투명해서 글씨를 덜 가린다
-      f.size = rand(14, 28); f.speed = rand(70, 110); f.alpha = rand(0.4, 0.62);
-      f.kind = Math.random() < 0.4 ? "star" : "bokeh"; f.sway = rand(18, 34);
+      f.size = rand(18, 32); f.speed = rand(42, 66); f.alpha = rand(0.85, 1);
+      f.kind = Math.random() < 0.5 ? "plain" : "bokeh"; f.sway = rand(10, 20);
+    } else { // 앞: 22~40px 큰 결정·별·보케
+      f.size = rand(36, 64); f.speed = rand(70, 110); f.alpha = rand(0.85, 1);
+      f.kind = Math.random() < 0.62 ? "star" : "bokeh"; f.sway = rand(18, 34);
     }
+    if (f.kind === "bokeh" && layer === 2) f.alpha = rand(0.8, 0.92);
     if (quiet && f.kind !== "dot") f.kind = f.kind === "star" ? "plain" : f.kind;
     f.phase = rand(0, 6.283);
     f.freq = rand(0.35, 0.9);
     f.rot = rand(0, 6.283);
-    f.spin = quiet ? 0 : rand(-0.7, 0.7) * (f.kind === "bokeh" || f.kind === "dot" ? 0 : 1);
-    f.x = rand(0, width);
-    f.y = initial ? rand(-20, height) : -f.size - rand(0, 80);
+    f.spin = quiet ? 0 : rand(-0.6, 0.6) * (f.kind === "bokeh" || f.kind === "dot" ? 0 : 1);
+    placeFlake(f, initial);
     return f;
+  }
+
+  // 큰 앞눈은 첫 화면 제목 글자 위에 덜 떨어지게 한다(오른쪽·가장자리 쪽으로 조금 치우침).
+  function placeFlake(f, initial) {
+    var tries = 0;
+    do {
+      f.x = rand(0, width);
+      tries += 1;
+    } while (tries < 3 && f.layer === 2 && width >= 700 && f.x > width * 0.16 && f.x < width * 0.52 && Math.random() < 0.6);
+    f.y = initial ? rand(-20, height) : -f.size - rand(0, 80);
   }
 
   function snowCounts() {
     var rich = !(active && active.decor && active.decor.particles && active.decor.particles.density === "light");
     var small = width < 700;
-    var base = rich ? (small ? [34, 16, 7] : [90, 42, 18]) : (small ? [12, 4, 0] : [24, 8, 2]);
+    var base = rich ? (small ? [22, 14, 6] : [44, 34, 14]) : (small ? [12, 4, 0] : [24, 8, 2]);
     var scale = Math.min(1, Math.max(0.5, width / 1280)) * (small ? 1 : 1);
     if (!small) base = base.map(function (n) { return Math.round(n * (0.6 + 0.4 * scale)); });
     if (quiet) base = base.map(function (n) { return Math.round(n * 0.35); });
@@ -238,6 +279,7 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
 
     context.clearRect(0, 0, width, height);
     var i, f, x, half, image;
+    if (textTick++ % 6 === 0) readTextZones();
     for (i = 0; i < flakes.length; i += 1) {
       f = flakes[i];
       f.y += f.speed * speedScale * dt;
@@ -246,14 +288,13 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
       f.rot += f.spin * dt;
       half = f.size / 2;
       if (f.y - half > height) {
-        f.y = -f.size;
-        f.x = rand(0, width);
+        placeFlake(f, false);
       }
       if (f.x > width + f.size) f.x = -f.size;
       else if (f.x < -f.size) f.x = width + f.size;
       x = f.x;
       image = sprites[f.kind];
-      context.globalAlpha = f.alpha;
+      context.globalAlpha = f.alpha * (f.layer === 0 ? 1 : textFade(x, f.y, half));
       if (f.spin) {
         context.save();
         context.translate(x, f.y);
@@ -268,6 +309,35 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     frame = window.requestAnimationFrame(drawSnow);
   }
 
+
+  // 제목(h1) 글자 영역: 그 위를 지나는 가운데·앞 눈은 옅게(최저 35%) 해서 글자를 가리지 않는다.
+  var textZones = [];
+  var textTick = 0;
+  function readTextZones() {
+    textZones = [];
+    var heads = document.querySelectorAll("h1");
+    var i, r;
+    for (i = 0; i < heads.length; i += 1) {
+      r = heads[i].getBoundingClientRect();
+      if (r.width > 0 && r.bottom > 0 && r.top < height) {
+        textZones.push({ l: r.left - 16, t: r.top - 16, r: r.right + 16, b: r.bottom + 16 });
+      }
+    }
+  }
+  function textFade(x, y, half) {
+    var i, z, dx, dy, d;
+    var fade = 1;
+    for (i = 0; i < textZones.length; i += 1) {
+      z = textZones[i];
+      dx = Math.max(z.l - x, 0, x - z.r);
+      dy = Math.max(z.t - y, 0, y - z.b);
+      d = Math.sqrt(dx * dx + dy * dy);
+      if (d < half + 40) {
+        fade = Math.min(fade, 0.35 + 0.65 * Math.max(0, d - half) / 40);
+      }
+    }
+    return fade;
+  }
 
   function pauseSnow() {
     if (frame != null) window.cancelAnimationFrame(frame);
