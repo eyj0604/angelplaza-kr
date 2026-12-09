@@ -1,4 +1,4 @@
-html[data-season="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--gold-btn-hover:#f5e2b0;--tint:#f6f1e7;--shade-0:rgba(12,26,19,0);--shade-55:rgba(12,26,19,.55);--shade-92:rgba(12,26,19,.92);--season-ribbon-bg:#14261c;--season-ribbon-ink:#f3e7c6;--season-accent:#d9b56a;--season-berry:#a3343b;--season-snow:rgba(150,170,190,.55);}
+html[data-season="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--gold-btn-hover:#f5e2b0;--tint:#f6f1e7;--shade-0:rgba(12,26,19,0);--shade-55:rgba(12,26,19,.55);--shade-92:rgba(12,26,19,.92);--season-ribbon-bg:#14261c;--season-ribbon-ink:#f3e7c6;--season-accent:#d9b56a;--season-berry:#a3343b;--season-snow:rgba(255,255,255,.96);--season-snow-edge:rgba(120,150,195,.6);}
 .season-ribbon {
   background: var(--season-ribbon-bg);
   color: var(--season-ribbon-ink);
@@ -54,6 +54,7 @@ html[data-season="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--
   height: 100%;
   pointer-events: none;
   z-index: 15;
+  contain: strict;
 }
 
 html:not([data-season]) .season-ribbon,
