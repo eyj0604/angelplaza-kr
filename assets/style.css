@@ -304,6 +304,38 @@ a{color:inherit}
 .lease-ph{margin:0}
 .lease-ph img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);display:block}
 .lease-copy p{margin:0 0 12px;font-size:17px;line-height:1.7;color:var(--ink2)}
+.lease-form-box{grid-column:1/-1;background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:24px 18px}
+.lease-form-box h2{margin:0 0 6px;font-size:22px}
+.lease-form-lead{margin:0 0 18px;color:var(--muted)}
+.lease-form{display:grid;gap:16px}
+.lf-row{display:grid;gap:6px}
+.lf-row label{font-weight:700;color:var(--ink)}
+.lf-opt,.lf-req{font-size:13px;font-weight:600;margin-left:4px}
+.lf-opt{color:var(--muted)}
+.lf-req{color:var(--gold-ink)}
+.lease-form input[type=text],.lease-form input[type=tel],.lease-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-s);padding:12px 14px;min-height:48px}
+.lease-form textarea{resize:vertical;min-height:120px;line-height:1.6}
+.lease-form input:focus-visible,.lease-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf-agree{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px;font-size:15px;color:var(--ink2)}
+.lf-agree-h{margin:0 0 6px;font-weight:700;color:var(--ink)}
+.lf-agree ul{margin:0 0 8px;padding-left:18px;line-height:1.7}
+.lf-agree-note{margin:0 0 10px;color:var(--muted)}
+.lf-check{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px}
+.lf-check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.lf-submit{width:100%;border:0;cursor:pointer;font-family:inherit}
+.lf-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.lease-status{margin:12px 0 0;padding:12px 14px;border-radius:var(--r-s);font-weight:600;line-height:1.6}
+.lease-status.is-ok{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.lease-status.is-err{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
+.lease-fail{margin:10px 0 0}
+.btn-chat{background:var(--chat);color:var(--chat-ink)}
+@media (min-width:720px){
+  .lease-form-box{padding:32px}
+  .lease-form{grid-template-columns:1fr 1fr;gap:18px 20px}
+  .lf-wide{grid-column:1/-1}
+  .lf-submit{width:auto;min-width:200px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* 2026-11-29 회의 반영 */
