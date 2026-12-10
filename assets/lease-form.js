@@ -11,12 +11,14 @@
   var MIN_FILL_MS = 3000;
   var RESEND_MS = 60000;
   var STORE_KEY = "ap-lease-sent";
-  var LIMITS = { name: 30, phone: 20, space: 60, biz: 60, message: 1000 };
+  var LIMITS = { name: 30, phone: 20, space: 60, biz: 60, message: 1000, who: 40, place: 60, urgent: 10 };
+  var OK_TEXT = form.getAttribute("data-ok") || "접수됐어요. 영업일 기준 1일 안에 연락드릴게요.";
 
   var openedAt = Date.now();
   var status = document.getElementById("lease-status");
   var fail = document.getElementById("lease-fail");
   var submit = form.querySelector('button[type="submit"]');
+  var SUBMIT_TEXT = submit.textContent;
   var sending = false;
 
   function field(name) {
@@ -82,7 +84,7 @@
 
     // 허니팟: 사람은 못 보는 칸. 채워졌으면 조용히 끝낸 척한다.
     if (value("website")) {
-      say("접수됐어요. 영업일 기준 1일 안에 연락드릴게요.", true);
+      say(OK_TEXT, true);
       form.reset();
       return;
     }
@@ -112,16 +114,11 @@
       return;
     }
 
-    var payload = {
-      name: value("name"),
-      phone: phone,
-      space: value("space"),
-      biz: value("biz"),
-      message: value("message"),
-      agree: true,
-      website: value("website"),
-      elapsed: Date.now() - openedAt
-    };
+    var payload = { agree: true, elapsed: Date.now() - openedAt };
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name && el.name !== "agree") payload[el.name] = value(el.name);
+    });
+    payload.phone = phone;
 
     sending = true;
     submit.disabled = true;
@@ -132,18 +129,19 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     }).then(function (res) {
+      if (res.status === 429) { say("방금 보내 주셨어요. 1분 뒤에 다시 보내 주세요.", false); return; }
       if (!res.ok) throw new Error("HTTP " + res.status);
       markSent();
       form.reset();
       openedAt = Date.now();
-      say("접수됐어요. 영업일 기준 1일 안에 연락드릴게요.", true);
+      say(OK_TEXT, true);
     }).catch(function () {
       say("보내지 못했어요. 카카오톡으로 문의해 주세요.", false);
       showFail(true);
     }).then(function () {
       sending = false;
       submit.disabled = false;
-      submit.textContent = "문의 보내기";
+      submit.textContent = SUBMIT_TEXT;
     });
   });
 }());
