@@ -4,7 +4,7 @@
   var form = document.getElementById("lease-form");
   if (!form) return;
 
-  // 디스코드 웹후크 주소. 비어 있으면 폼 대신 카톡 문의를 안내한다.
+  // 접수 중계 주소(Cloudflare Worker). 비어 있으면 폼을 숨기고 카톡 문의를 안내한다.
   var ENDPOINT = form.getAttribute("data-endpoint") || "";
   // 접수 주소가 준비되기 전엔 폼 상자를 숨기고 카톡 안내만 보인다.
   if (!ENDPOINT) { var box = form.closest(".lease-form-box"); if (box) box.hidden = true; return; }
@@ -113,21 +113,14 @@
     }
 
     var payload = {
-      username: "엔젤프라자 임대 문의",
-      allowed_mentions: { parse: [] },
-      embeds: [{
-        title: "새 임대 문의",
-        color: 0xb08a4f,
-        fields: [
-          { name: "이름", value: plain(value("name")), inline: true },
-          { name: "연락처", value: plain(phone), inline: true },
-          { name: "관심 층·면적", value: plain(value("space")) },
-          { name: "업종", value: plain(value("biz")) },
-          { name: "문의 내용", value: plain(value("message")).slice(0, 1024) },
-          { name: "접수시각", value: kstNow() }
-        ],
-        timestamp: new Date().toISOString()
-      }]
+      name: value("name"),
+      phone: phone,
+      space: value("space"),
+      biz: value("biz"),
+      message: value("message"),
+      agree: true,
+      website: value("website"),
+      elapsed: Date.now() - openedAt
     };
 
     sending = true;

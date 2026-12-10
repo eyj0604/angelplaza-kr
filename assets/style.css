@@ -390,3 +390,14 @@ a{color:inherit}
 .news-more{margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
 .news-more h2{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
 .post-followup{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
+
+/* 언어 링크 · 영문/중문 페이지 */
+.top-lang{margin:0 0 0 auto;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.top-lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink2);text-decoration:none}
+.top-lang a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:400px){.top-in{gap:8px}.top-lang{font-size:12px}.top-lang a{padding:0 2px}.top-chat{padding:0 10px;font-size:14px}}
+.i18n-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.i18n-list li{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--paper)}
+.i18n-list .fl{display:inline-block;min-width:4.5em;font-weight:800;color:var(--gold-ink)}
+.i18n-list .ko{color:var(--muted);font-size:15px}
+.i18n-list p{margin:4px 0 0;font-size:15px;color:var(--ink2)}
