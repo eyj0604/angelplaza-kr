@@ -49,7 +49,7 @@
 </header>
 <aside class="banner is-collapsed" data-start="2026-11-21" data-end="2026-12-31" aria-label="공사 안내"><div class="wrap banner-in"><svg class="ic banner-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg><div class="banner-txt"><p class="banner-title"><strong>바닥 공사를 하고 있어요</strong> <span class="banner-date">11월 24일부터 12월 중 완료 예정</span><button type="button" class="banner-toggle" aria-expanded="false">자세히 보기</button></p><div class="banner-more"><p>자세한 내용은 공지판에서 봐 주세요. <em>일정이 바뀔 수 있어요.</em></p></div></div><a class="banner-link" href="/notices/#floor-works">공지판 보기</a></div></aside>
 <main id="main">
-<section class="page-head"><div class="wrap"><h1>공지 확인</h1><p class="lead">단톡방 공지를 읽으셨으면 입주사 이름만 남겨 주세요.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>공지 확인</h1><p class="lead">관리실 공지를 읽으셨으면 입주사 이름만 남겨 주세요.</p></div></section>
 <div class="wrap lease">
 <section class="lease-form-box" aria-labelledby="ack-h">
 <h2 id="ack-h">읽었어요</h2>
@@ -74,7 +74,7 @@
   var st = document.getElementById("ack-status"), btn = form.querySelector("button");
   var n = (new URLSearchParams(location.search).get("n") || "").toLowerCase();
   function say(t, ok) { st.textContent = t; st.hidden = false; st.className = "lease-status " + (ok ? "is-ok" : "is-err"); }
-  if (!/^[0-9a-z]{4,12}$/.test(n)) { say("링크가 잘못됐어요. 단톡방의 링크를 다시 눌러 주세요.", false); btn.disabled = true; return; }
+  if (!/^[0-9a-z]{4,12}$/.test(n)) { say("링크가 잘못됐어요. 공지에 있는 링크를 다시 눌러 주세요.", false); btn.disabled = true; return; }
   document.getElementById("ack-id").textContent = "#" + n;
   try { who.value = localStorage.getItem("ap-ack-who") || ""; } catch (e) {}
   form.addEventListener("submit", function (ev) {
@@ -90,7 +90,7 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       try { localStorage.setItem("ap-ack-who", name); } catch (e) {}
       say("고마워요! 확인됐어요.", true);
-    }).catch(function () { say("전송에 실패했어요. 단톡방에 '확인'이라고 남겨 주세요.", false); btn.disabled = false; });
+    }).catch(function () { say("전송에 실패했어요. 관리실에 '확인했다'고 알려 주세요.", false); btn.disabled = false; });
   });
 })();
 </script>
