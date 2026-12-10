@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공지 | 엔젤프라자</title>
+<link rel="canonical" href="https://angelplaza.kr/notices/">
+<style>body{font-family:system-ui,sans-serif;display:flex;min-height:90vh;align-items:center;justify-content:center;color:#1b2232;background:#fbf8f2}a{color:#b08a4f}</style>
+</head>
+<body>
+<!-- QR 포스터 전용 주소: 방문 통계에서 QR 로 들어온 사람을 따로 세려고 잠깐 거쳐 가요 -->
+<p>공지 페이지로 이동하고 있어요… <a id="go" href="/notices/?utm_source=qr&amp;utm_medium=poster&amp;utm_campaign=notices">바로 가기</a></p>
+<script>
+window.addEventListener("load", function () {
+  setTimeout(function () { location.replace(document.getElementById("go").getAttribute("href")); }, 700);
+});
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2db7277e971949ebae20dbd5c8b939df"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
