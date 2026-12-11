@@ -89,30 +89,36 @@
   });
 })();
 
-/* 2026-12-11 지금 영업 중 표시 (한국 시간 기준, 공휴일 목록은 해마다 고쳐요) */
+/* 2026-12-11 지금 영업 중 표시 (한국 시간 기준, 공휴일 목록은 해마다 고쳐요)
+   시간표 HOURS 는 층별 가게 페이지 글과 같이 고쳐요. 임시 휴무는 /assets/shopinfo.json (디스코드 봇이 고쳐요) */
 (function () {
-  var HOURS = {"chilling":{"word":"영업","hol":"open","d":["09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00"]},"daiso":{"word":"영업","hol":"open","d":["10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00"]},"dental":{"word":"진료","hol":"closed","d":["","10:00-13:00,14:00-21:00","10:00-13:00,14:00-19:00","10:00-13:00,14:00-19:00","14:00-21:00","10:00-13:00,14:00-19:00","09:30-14:00"]},"duri-ent":{"word":"진료","hol":null,"d":["09:00-14:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-14:00"]},"kids365-clinic":{"word":"진료","hol":"weekend","d":["08:30-18:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","08:30-18:00"]},"oriental":{"word":"진료","hol":"weekend","d":["09:30-15:00","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-15:00"]},"ortho":{"word":"진료","hol":null,"d":["09:00-13:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-14:00"]},"pharmacy-4f":{"word":"영업","hol":"closed","d":["","09:00-18:00","09:00-18:00","09:00-18:00","09:00-18:00","09:00-18:00","09:00-13:00"]}};
+  var HOURS = {"lotte":{"name":"롯데슈퍼 내손점","cat":"슈퍼마켓","floor":"1층","word":"영업","hol":null,"off":[[3,2],[3,4]],"d":["09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00"]},"daiso":{"name":"다이소 의왕내손점","cat":"생활용품","floor":"2층","word":"영업","hol":"open","d":["10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00"]},"ortho":{"name":"인덕원바른정형외과의원","cat":"정형외과","floor":"3층","word":"진료","hol":null,"d":["09:00-13:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-14:00"]},"dental":{"name":"마음가는치과의원","cat":"치과","floor":"3층","word":"진료","hol":"closed","d":["","10:00-13:00,14:00-21:00","10:00-13:00,14:00-19:00","10:00-13:00,14:00-19:00","14:00-21:00","10:00-13:00,14:00-19:00","09:30-14:00"]},"duri-ent":{"name":"두리이비인후과의원 인덕원점","cat":"이비인후과","floor":"4층","word":"진료","hol":null,"d":["09:00-14:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-14:00"]},"pharmacy-4f":{"name":"내손우리약국","cat":"약국","floor":"4층","word":"영업","hol":null,"d":["09:00-14:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-14:00"]},"oriental":{"name":"나란히 한의원","cat":"한의원","floor":"4층","word":"진료","hol":"weekend","d":["09:30-15:00","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-15:00"]},"kids365-clinic":{"name":"365키즈병원 외래","cat":"소아청소년과","floor":"6층","word":"진료","hol":"weekend","d":["08:30-18:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","08:30-18:00"]},"pharmacy-6f":{"name":"365천사약국","cat":"약국","floor":"6층","word":"영업","hol":"weekend","d":["08:30-18:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","08:30-18:00"]},"chilling":{"name":"무인카페 칠링","cat":"무인카페","floor":"루프탑","word":"영업","hol":"open","d":["09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00"]}};
   var HOLIDAYS = ["2026-12-25", "2027-01-01"];
+  var CLOSURES = [];
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
   function seoulNow() {
     var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, weekday: "short" }).formatToParts(new Date());
     var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
     var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
-    var hh = +o.hour % 24;
-    return { ymd: o.year + "-" + o.month + "-" + o.day, wd: wd, min: hh * 60 + (+o.minute) };
+    return { ymd: o.year + "-" + o.month + "-" + o.day, wd: wd, min: (+o.hour % 24) * 60 + (+o.minute) };
   }
-  function addDays(ymd, n) {
-    var d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n);
-    return d.toISOString().slice(0, 10);
-  }
+  function addDays(ymd, n) { var d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function toMin(t) { var a = t.split(":"); return +a[0] * 60 + (+a[1]); }
   function fmt(m) {
     var h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? "오전" : (h >= 21 ? "밤" : "오후");
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return ap + " " + h12 + "시" + (mm ? " " + mm + "분" : "");
+    return ap + " " + (h % 12 === 0 ? 12 : h % 12) + "시" + (mm ? " " + mm + "분" : "");
+  }
+  function md(ymd) { return (+ymd.slice(5, 7)) + "/" + (+ymd.slice(8, 10)); }
+  function closure(slug, ymd) {
+    for (var i = 0; i < CLOSURES.length; i++) { var c = CLOSURES[i]; if (c.slug === slug && ymd >= c.from && ymd <= (c.to || c.from)) return c; }
+    return null;
   }
   // 그날의 영업 구간. null이면 알 수 없음(공휴일 규칙 미확인)
-  function ranges(spec, ymd, wd) {
-    var day = wd;
+  function ranges(slug, ymd, wd) {
+    var spec = HOURS[slug], day = wd;
+    if (closure(slug, ymd)) return [];
+    (spec.off || []).forEach(function (o) { if (o[0] === wd && Math.ceil(+ymd.slice(8, 10) / 7) === o[1]) day = -1; });
+    if (day < 0) return [];
     if (HOLIDAYS.indexOf(ymd) >= 0) {
       if (spec.hol === "closed") return [];
       if (spec.hol === "weekend") day = 0;
@@ -122,48 +128,57 @@
     if (!s) return [];
     return s.split(",").map(function (r) { var a = r.split("-"); return [toMin(a[0]), toMin(a[1])]; });
   }
-  function status(spec) {
-    var n = seoulNow();
-    var today = ranges(spec, n.ymd, n.wd);
+  function status(slug) {
+    var spec = HOURS[slug]; if (!spec) return null;
+    var n = seoulNow(), c = closure(slug, n.ymd);
+    if (c) return { cls: "is-off", text: "오늘은 임시 휴무예요" + (c.note ? " · " + c.note : "") };
+    var today = ranges(slug, n.ymd, n.wd);
     if (today === null) return null;
-    var word = spec.word;
     for (var i = 0; i < today.length; i++) {
       var r = today[i];
       if (n.min >= r[0] && n.min < r[1]) {
-        var left = r[1] - n.min;
-        var next = today[i + 1];
+        var left = r[1] - n.min, next = today[i + 1];
         if (left <= 30) return { cls: "is-soon", text: "곧 " + (next ? "쉬는 시간" : "마감") + " · " + fmt(r[1]) + "까지" };
-        return { cls: "is-open", text: "지금 " + word + " 중 · " + fmt(r[1]) + "까지" };
+        return { cls: "is-open", text: "지금 " + spec.word + " 중 · " + fmt(r[1]) + "까지" };
       }
-      if (n.min < r[0]) {
-        var gap = i > 0 ? "점심시간이에요" : "아직 열기 전이에요";
-        return { cls: "", text: gap + " · " + fmt(r[0]) + "에 열어요" };
+      if (n.min < r[0]) return { cls: "", text: (i > 0 ? "점심시간이에요" : "아직 열기 전이에요") + " · " + fmt(r[0]) + "에 열어요" };
+    }
+    if (!today.length && n.wd === 3 && (spec.off || []).length && !closure(slug, n.ymd)) {
+      var nth = Math.ceil(+n.ymd.slice(8, 10) / 7);
+      if ((spec.off || []).some(function (o) { return o[1] === nth; })) {
+        var t1 = ranges(slug, addDays(n.ymd, 1), 4);
+        return { cls: "is-off", text: "오늘은 정기 휴무예요" + (t1 && t1.length ? " · 내일 " + fmt(t1[0][0]) + "에 열어요" : "") };
       }
     }
     for (var k = 1; k <= 7; k++) {
-      var ymd = addDays(n.ymd, k), wd = (n.wd + k) % 7;
-      var rr = ranges(spec, ymd, wd);
+      var ymd = addDays(n.ymd, k), wd = (n.wd + k) % 7, rr = ranges(slug, ymd, wd);
       if (rr === null) return { cls: "", text: "지금은 문을 닫았어요" };
-      if (rr.length) {
-        var when = k === 1 ? "내일" : ["일", "월", "화", "수", "목", "금", "토"][wd] + "요일";
-        return { cls: "", text: "지금은 문을 닫았어요 · " + when + " " + fmt(rr[0][0]) + "에 열어요" };
-      }
+      if (rr.length) return { cls: "", text: "지금은 문을 닫았어요 · " + (k === 1 ? "내일" : DOW[wd] + "요일") + " " + fmt(rr[0][0]) + "에 열어요" };
     }
     return { cls: "", text: "지금은 문을 닫았어요" };
   }
+  function upcoming(slug) {
+    var n = seoulNow(), soon = addDays(n.ymd, 14);
+    for (var i = 0; i < CLOSURES.length; i++) {
+      var c = CLOSURES[i];
+      if (c.slug === slug && c.from > n.ymd && c.from <= soon) return "임시 휴무 예정 · " + md(c.from) + (c.to && c.to !== c.from ? "~" + md(c.to) : "") + (c.note ? " · " + c.note : "");
+    }
+    return "";
+  }
   function badge(article, slug) {
-    var spec = HOURS[slug];
-    if (!spec || article.querySelector(".open-now")) return false;
-    var st = status(spec);
-    if (!st) return false;
+    if (!HOURS[slug] || article.querySelector(".open-now")) return false;
+    var st = status(slug); if (!st) return false;
     var p = document.createElement("p");
-    p.className = "open-now " + st.cls;
-    p.textContent = st.text;
+    p.className = "open-now " + st.cls; p.textContent = st.text;
     p.title = "적어 둔 시간으로 계산했어요. 공휴일이나 가게 사정에 따라 다를 수 있어요.";
-    var anchor = article.querySelector(".shop-line");
-    var body = article.querySelector(".shop-body") || article;
+    var body = article.querySelector(".shop-body") || article, anchor = article.querySelector(".shop-line");
     if (anchor && anchor.parentNode === body) body.insertBefore(p, anchor); else body.appendChild(p);
+    var up = upcoming(slug);
+    if (up) { var q = document.createElement("p"); q.className = "open-now open-note is-off"; q.textContent = up; p.parentNode.insertBefore(q, p.nextSibling); }
     return true;
+  }
+  function openCount() {
+    var c = 0; Object.keys(HOURS).forEach(function (s) { var st = status(s); if (st && (st.cls === "is-open" || st.cls === "is-soon")) c++; }); return c;
   }
   function run() {
     var n = 0;
@@ -172,25 +187,36 @@
     if (m) { var a = document.querySelector("#info ~ article.shop, section article.shop"); if (a) badge(a, m[1]); }
     var first = document.querySelector("section.floor");
     if (first && n && !document.querySelector(".open-filter")) {
-      var bar = document.createElement("div");
-      bar.className = "open-filter";
-      var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("aria-pressed", "false");
-      var openCount = document.querySelectorAll(".open-now.is-open, .open-now.is-soon").length;
-      b.textContent = "지금 연 곳만 보기 (" + openCount + "곳)";
-      var note = document.createElement("p");
-      note.textContent = "시간을 적어 둔 가게만 계산해요. 공휴일은 다를 수 있어요.";
-      b.addEventListener("click", function () {
-        var on = document.body.classList.toggle("only-open");
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      bar.appendChild(b); bar.appendChild(note);
-      first.parentNode.insertBefore(bar, first);
+      var bar = document.createElement("div"); bar.className = "open-filter";
+      var b = document.createElement("button"); b.type = "button";
+      var cnt = document.querySelectorAll(".open-now.is-open, .open-now.is-soon").length;
+      b.textContent = "지금 연 곳만 보기 (" + cnt + "곳)";
+      var note = document.createElement("p"); note.innerHTML = '시간을 적어 둔 가게만 계산해요. 공휴일은 다를 수 있어요. <a class="text-link" href="/night/">밤·주말 진료 보기</a>';
+      function set(on) { document.body.classList.toggle("only-open", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+      b.addEventListener("click", function () { set(!document.body.classList.contains("only-open")); });
+      bar.appendChild(b); bar.appendChild(note); first.parentNode.insertBefore(bar, first);
+      set(/[?&]open=1/.test(location.search));
+      if (/[?&]open=1/.test(location.search)) bar.scrollIntoView({ block: "start" });
+    }
+    if (location.pathname === "/" && !document.querySelector(".open-sum")) {
+      var fs = document.querySelector(".fl-sum"), ul = fs && fs.closest("ol, ul");
+      if (ul) {
+        var c2 = openCount(), box = document.createElement("p"); box.className = "open-sum";
+        box.innerHTML = '<a href="/floors/?open=1"><span class="dot"></span>지금 연 곳 <strong>' + c2 + '곳</strong> 보기</a><a href="/night/">밤·주말 진료</a>';
+        ul.parentNode.insertBefore(box, ul);
+      }
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  function start() {
+    fetch("/assets/shopinfo.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { CLOSURES = (j && j.closures) || []; }, function () {})
+      .then(run, run);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   setInterval(function () {
-    document.querySelectorAll(".open-now").forEach(function (x) { x.remove(); });
+    document.querySelectorAll(".open-now, .open-sum").forEach(function (x) { x.remove(); });
+    var f = document.querySelector(".open-filter"); if (f) { document.body.classList.remove("only-open"); f.remove(); }
     run();
   }, 5 * 60 * 1000);
 })();
