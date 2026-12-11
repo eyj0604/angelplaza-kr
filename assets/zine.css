@@ -1,0 +1,30 @@
+/* 평의길 34 월간 읽기 */
+.zine-kicker{margin:0 0 6px;color:var(--gold-ink);font-weight:700;font-size:15px}
+.zine-cover a{display:block}
+.zine-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.zine-pdf{border:1.5px solid var(--line);color:var(--ink);background:var(--paper)}
+.zine-pdf:hover{border-color:var(--gold)}
+.zine-pdf small{font-weight:600;color:var(--muted)}
+#toc,.zp{scroll-margin-top:84px}
+.zine-toc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.zine-toc a{display:flex;gap:12px;align-items:baseline;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:44px}
+.zine-toc a:hover{background:var(--tint)}
+.zine-toc .pg{flex:none;min-width:3.2em;color:var(--gold-ink);font-weight:800;font-variant-numeric:tabular-nums}
+.zine-toc .tt{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.zine-thumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.zine-thumbs a{display:block;color:var(--ink);text-decoration:none}
+.zine-thumbs img{display:block;width:100%;height:auto;border-radius:6px;background:var(--paper);box-shadow:var(--shadow-zine);transition:transform .2s}
+.zine-thumbs a:hover img{transform:translateY(-3px)}
+.zine-thumbs span{display:block;margin-top:8px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.zine-thumbs b{color:var(--gold-ink);margin-right:2px}
+.zine-read .wrap{max-width:820px}
+.zp{margin:0 0 34px}
+.zp a{display:block}
+.zp img{display:block;width:100%;height:auto;border-radius:6px;background:var(--tint);box-shadow:var(--shadow-zine)}
+.zp figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:14.5px;color:var(--muted)}
+.zp figcaption b{color:var(--ink)}
+.zp figcaption a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--gold-ink);font-weight:700}
+.zine-end{margin-top:10px;padding:24px;border-radius:14px;background:var(--tint)}
+.zine-end p{margin:0}
+.zine-up{position:fixed;right:16px;bottom:16px;z-index:15;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media (max-width:560px){.zine-thumbs{grid-template-columns:repeat(3,1fr);gap:10px}.zine-thumbs span{font-size:12.5px}.zp{margin-bottom:24px}}
