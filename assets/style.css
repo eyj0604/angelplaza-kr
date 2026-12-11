@@ -426,3 +426,20 @@ a{color:inherit}
 .open-sum .dot{width:9px;height:9px;border-radius:50%;background:#2e8b57;box-shadow:0 0 0 3px rgba(46,139,87,.18)}
 .night-hl{display:grid;gap:10px;margin:18px 0 0}
 .only-open .night-sec article.shop:not(:has(.open-now.is-open,.open-now.is-soon)){display:none}
+
+/* 2026-12-11 천사 디자인 A안: 날개 구분선·후광 층 번호·후광 점·엠블럼 */
+@keyframes ap-halo { 0%, 100% { box-shadow: 0 0 0 2px rgba(46,139,87,.14), 0 0 5px rgba(46,139,87,.45); } 50% { box-shadow: 0 0 0 4px rgba(46,139,87,.08), 0 0 10px rgba(46,139,87,.6); } }
+.sec-head::before, .page-head h1::before {
+  content: ""; display: block; height: 22px; margin-bottom: 12px;
+  background: url(/assets/img/wing.svg) left center / 36px 22px no-repeat, linear-gradient(90deg, var(--gold-l), transparent) 46px 50% / 160px 1px no-repeat;
+}
+.fl-badge {
+  --halo-in: var(--night);
+  border: 0; border-radius: 50%; color: var(--glow); font-family: "Noto Serif KR", "Noto Serif CJK KR", serif; font-weight: 700;
+  background: radial-gradient(closest-side, var(--halo-in) 84%, transparent 87%), conic-gradient(from 200deg, #f2d48a, #b08a4f, #f6e3b4, #b08a4f, #f2d48a);
+  box-shadow: 0 0 12px rgba(242, 212, 138, .4);
+}
+.fl-badge.big { --halo-in: var(--paper); border: 0; color: var(--gold-ink); background: radial-gradient(closest-side, var(--halo-in) 86%, transparent 89%), conic-gradient(from 200deg, #f2d48a, #b08a4f, #f6e3b4, #b08a4f, #f2d48a); box-shadow: 0 0 14px rgba(242, 212, 138, .55); }
+.open-now.is-open::before, .open-sum .dot { box-sizing: border-box; width: 10px; height: 10px; flex: 0 0 10px; background: transparent; border: 2.5px solid #2e8b57; border-radius: 50%; animation: ap-halo 2.4s ease-in-out infinite; }
+.foot-name::before { content: ""; display: block; width: 96px; height: 30px; margin: 0 0 12px -4px; background: url(/assets/img/emblem.svg) no-repeat left center / contain; }
+@media (prefers-reduced-motion: reduce) { .open-now.is-open::before, .open-sum .dot { animation: none; } }

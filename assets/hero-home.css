@@ -108,3 +108,46 @@ html[data-season] .home-hero { --hero-rule: var(--season-accent, var(--gold-ink)
 @media (prefers-reduced-motion: reduce) {
   .home-hero *, .home-hero *::before, .home-hero *::after { animation: none; transition: none; }
 }
+
+/* 2026-12-11 천사 디자인 A안 "날개 빛": 날개·후광·아치 창 */
+@keyframes ap-flutter { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 60% { transform: rotate(4deg); } }
+.home-hero { position: relative; overflow: hidden; }
+.home-hero-copy { position: relative; isolation: isolate; }
+.home-hero-copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: -60px; top: -40px; width: min(440px, 90%); aspect-ratio: 200 / 120;
+  background: url(/assets/img/wing.svg) no-repeat center / contain; opacity: .14;
+}
+.home-hero-kicker { display: flex; align-items: center; gap: 10px; color: var(--gold-ink); }
+.home-hero-kicker::before {
+  width: 38px; height: 23px; margin: 0; border: 0; flex: none;
+  background: url(/assets/img/wing.svg) no-repeat center / contain;
+  transform-origin: 10% 85%; animation: ap-flutter 2.6s ease-in-out .6s 2;
+}
+.home-hero h1 em { font-style: normal; background: linear-gradient(transparent 64%, rgba(216, 189, 134, .45) 64%); }
+.home-hero-photo img {
+  border-radius: 50% 50% 18px 18px / 38% 38% 18px 18px;
+  border: 4px solid #fff; box-shadow: 0 16px 34px rgba(28, 27, 25, .18);
+}
+.home-hero-actions a { border-radius: 999px; padding-inline: 20px; }
+.home-hero-actions .home-hero-primary {
+  background: linear-gradient(135deg, #a98042, #7a5c2b); border-color: transparent; color: #fff;
+  box-shadow: 0 6px 16px rgba(176, 138, 79, .35); gap: 8px;
+}
+.home-hero-actions .home-hero-primary::after {
+  content: ""; width: 20px; height: 12px; background: url(/assets/img/wing-white.svg) no-repeat center / contain;
+  transform-origin: 10% 85%;
+}
+.home-hero-actions .home-hero-primary:hover::after, .home-hero-actions .home-hero-primary:focus-visible::after { animation: ap-flutter .9s ease-in-out infinite; }
+.home-hero-actions .home-hero-secondary { color: var(--gold-ink); }
+@media (max-width: 760px) {
+  .home-hero-copy { grid-area: 1 / 1; padding: 22px 20px 18px; }
+  .home-hero-copy::before { right: -90px; top: -20px; width: 300px; }
+  .home-hero-photo { grid-area: 2 / 1; height: clamp(190px, 54vw, 230px); padding: 0 20px 26px; }
+  .home-hero-photo img { object-position: 50% 70%; }
+}
+@media (max-width: 360px) {
+  .home-hero-copy { padding: 14px 16px 12px; }
+  .home-hero-photo { height: 160px; padding: 0 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-hero-kicker::before, .home-hero-primary::after { animation: none !important; } }
