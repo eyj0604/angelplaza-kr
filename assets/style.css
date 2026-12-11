@@ -447,3 +447,23 @@ a{color:inherit}
 html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: -.02em; }
 .top-chat{white-space:nowrap}
 @media (max-width:420px){html:not([lang="ko"]) .top-chat .ic{display:none}html:not([lang="ko"]) .top-chat{padding:0 12px}}
+
+/* 링크 모음 /links/ */
+.links-hub{padding:34px 0 56px;background:linear-gradient(180deg,#fbf8f2,var(--paper))}
+.links-hub .wrap{max-width:520px}
+.links-top{text-align:center;margin-bottom:22px}
+.links-emblem{display:block;margin:0 auto 6px;width:120px;height:auto}
+.links-top h1{margin:0;font:700 30px/1.3 "Noto Serif KR","Noto Serif CJK KR",serif;letter-spacing:-.03em}
+.links-top p{margin:6px 0 0;color:var(--muted)}
+.links-list{display:grid;gap:10px}
+.lk{display:block;padding:14px 20px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;text-align:center;box-shadow:var(--shadow)}
+.lk b{display:block;font-size:16.5px}
+.lk span{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.lk:hover{border-color:var(--gold-l)}
+.lk.main{background:linear-gradient(135deg,#a98042,#7a5c2b);border-color:transparent;color:#fff}
+.lk.main span{color:#f3e7cf}
+.lk.kakao{background:var(--chat);border-color:var(--chat);color:var(--chat-ink)}
+.lk.kakao span{color:#4a4100}
+.links-h{margin:16px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--gold-ink)}
+.links-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
+@media (min-width:900px){html:not([lang="ko"]) .foot-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}
