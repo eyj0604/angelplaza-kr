@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/season.css">
+<link rel="stylesheet" href="/assets/hero-home.css">
 <script src="/assets/season.js"></script>
 <script src="/assets/dates.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Angel Plaza","alternateName":"엔젤프라자","url":"https://angelplaza.kr/zh/","inLanguage":"zh-Hans","address":{"@type":"PostalAddress","streetAddress":"Pyeongui-gil 34","addressLocality":"义王市","addressRegion":"京畿道","addressCountry":"KR"}}</script>
@@ -54,11 +55,24 @@
 </header>
 <main id="main">
 
-<section class="page-head" aria-labelledby="about"><div class="wrap">
-  <p class="shop-cat">义王市 内孙洞</p>
-  <h1 id="about">Angel Plaza <span lang="ko">엔젤프라자</span></h1>
-  <p class="lead">在楼下购物，到楼顶歇脚。大楼1至6楼有超市、大创、诊所、药店和美发店，最顶层是屋顶花园和无人咖啡馆 Chilling。</p>
-</div></section>
+<section class="home-hero" aria-labelledby="about">
+  <div class="wrap home-hero-grid">
+    <picture class="home-hero-photo">
+      <source type="image/webp" srcset="/assets/img/rooftop_crop.webp">
+      <img src="/assets/img/rooftop_crop.jpg" width="1600" height="928" alt="白天的屋顶凉亭和 ANGEL PLAZA 招牌" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="home-hero-copy">
+      <p class="home-hero-kicker"><span>Angel Plaza <span lang="ko">엔젤프라자</span> · 义王市 内孙洞</span></p>
+      <h1 id="about">在楼下购物，<br><em>到楼顶歇脚</em></h1>
+      <p class="home-hero-desc">大楼1至6楼有超市、大创、诊所、药店和美发店，最顶层是屋顶花园和无人咖啡馆 Chilling。</p>
+      <dl class="home-hero-details"><div><dt>地址</dt><dd>义王市 Pyeongui-gil 34</dd></div><div><dt>楼层</dt><dd>1至6楼 商店和诊所</dd></div><div><dt>屋顶</dt><dd>花园和咖啡馆 Chilling</dd></div></dl>
+      <div class="home-hero-actions">
+        <a class="home-hero-primary" href="#floors">查看楼层指南</a>
+        <a class="home-hero-secondary" href="#directions">交通指南</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" aria-labelledby="address"><div class="wrap">
   <div class="sec-head"><h2 id="address">地址</h2></div>
