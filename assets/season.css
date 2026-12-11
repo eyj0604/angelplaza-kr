@@ -68,5 +68,6 @@ html:not([data-season]) .season-snow {
 .season-snow-btn:hover { background: rgba(217,181,106,.12); }
 @media (max-width: 480px) {
   .season-ribbon { font-size: 14.5px; }
-  .season-greet span { display: block; }
+  .season-greet span { display: none; }
+  .season-ribbon-in { flex-wrap: nowrap; }
 }

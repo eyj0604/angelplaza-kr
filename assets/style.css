@@ -341,7 +341,7 @@ a{color:inherit}
 /* 2026-11-29 회의 반영 */
 .nav-wrap{position:relative}
 .nav-wrap .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
-.nav-hint{position:absolute;right:0;top:0;margin:0;padding:8px 10px 8px 28px;font-size:13px;font-weight:700;color:var(--ink2);background:linear-gradient(90deg,transparent,var(--paper) 28%);pointer-events:none;z-index:1}
+.nav-hint{position:absolute;right:0;top:0;bottom:8px;width:44px;margin:0;padding:0;font-size:0;display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(90deg,transparent,var(--paper) 60%);pointer-events:none;z-index:1}.nav-hint[hidden]{display:none}.nav-hint::after{content:"\203A";font-size:26px;font-weight:700;line-height:1;color:var(--ink2);padding-right:6px}.nav-wrap .nav{scroll-padding-right:44px}.nav-wrap .nav::after{content:"";flex:0 0 32px}
 .banner-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .banner-toggle{appearance:none;border:0;background:transparent;color:var(--warn-ink);font:inherit;font-weight:700;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
 @media (min-width:721px){
@@ -401,3 +401,20 @@ a{color:inherit}
 .i18n-list .fl{display:inline-block;min-width:4.5em;font-weight:800;color:var(--gold-ink)}
 .i18n-list .ko{color:var(--muted);font-size:15px}
 .i18n-list p{margin:4px 0 0;font-size:15px;color:var(--ink2)}
+
+/* 2026-12-11 모바일 배너 한 줄, 영업 중 표시 */
+@media (max-width:720px){
+  .banner.is-collapsed .banner-date{display:none}
+  .banner.is-collapsed .banner-title{flex-wrap:nowrap;white-space:nowrap}
+}
+.open-now{display:inline-flex;align-items:center;gap:7px;margin:2px 0 8px;padding:4px 11px;border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.4;background:var(--tint);color:var(--ink2)}
+.open-now::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:#9a948a}
+.open-now.is-open{background:#e8f2ea;color:#215c36}.open-now.is-open::before{background:#2e8b57}
+.open-now.is-soon{background:#fbefd3;color:#5a3f06}.open-now.is-soon::before{background:#d39b1c}
+.open-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px}
+.open-filter button{appearance:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.open-filter button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.open-filter p{margin:0;font-size:13.5px;color:var(--muted)}
+.only-open article.shop:not(:has(.open-now.is-open,.open-now.is-soon)){display:none}
+.only-open section.floor:not(:has(.open-now.is-open,.open-now.is-soon)){display:none}
+.fl-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);white-space:nowrap}
