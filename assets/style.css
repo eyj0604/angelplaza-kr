@@ -445,3 +445,5 @@ a{color:inherit}
 @media (prefers-reduced-motion: reduce) { .open-now.is-open::before, .open-sum .dot { animation: none; } }
 .i18n-list .fl { min-width: 0; margin-right: 6px; padding: 2px 11px; border-radius: 999px; font-size: 14px; background: radial-gradient(closest-side, transparent, transparent), var(--paper); border: 1.5px solid #d8bd86; box-shadow: 0 0 10px rgba(242, 212, 138, .5); font-family: "Noto Serif KR", "Noto Serif CJK KR", serif; }
 html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: -.02em; }
+.top-chat{white-space:nowrap}
+@media (max-width:420px){html:not([lang="ko"]) .top-chat .ic{display:none}html:not([lang="ko"]) .top-chat{padding:0 12px}}
