@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠링 무료 커피 쿠폰 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b2232">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.cq{max-width:440px;margin:0 auto;padding:28px 18px 48px;text-align:center}
+.cq h1{font-size:1.5rem;margin:.2em 0 .4em}
+.cq .mach{display:inline-block;background:#1b2232;color:#f3d38a;border-radius:999px;padding:.35em 1em;font-weight:700;margin:.4em 0 1em}
+.cq #qr{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 14px rgba(0,0,0,.12);display:inline-block}
+.cq #qr img{width:260px;height:260px;image-rendering:pixelated;display:block}
+.cq ol{text-align:left;line-height:1.7;margin:1.2em auto;max-width:340px;padding-left:1.3em}
+.cq form{margin-top:1.4em}
+.cq input{font-size:1.05rem;padding:.6em .8em;width:100%;max-width:300px;border:1px solid #ccc;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
+.cq button{margin-top:.6em;font-size:1rem;padding:.6em 1.4em;border-radius:10px;border:0;background:#1b2232;color:#fff}
+.cq .err{color:#c0392b;font-weight:600}
+.cq .muted{color:#777;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="logo" href="/"><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자" width="186" height="24"></a></div></header>
+<main id="main" class="cq">
+  <h1>☕ 칠링 무료 커피 쿠폰</h1>
+  <p class="muted">카카오톡 채널 친구 추가 감사 쿠폰</p>
+  <div id="out"><p class="muted">쿠폰을 불러오는 중이에요…</p></div>
+  <form id="f">
+    <p class="muted">카카오톡 쿠폰함의 쿠폰번호를 넣어도 돼요.</p>
+    <input id="n" autocomplete="off" inputmode="text" placeholder="쿠폰번호 20자리" aria-label="쿠폰번호">
+    <br><button type="submit">QR 보기</button>
+  </form>
+  <p class="muted" style="margin-top:2em">📍 엔젤프라자 루프탑(엘리베이터 R층) 무인카페 칠링<br>의왕시 평의길 34 · 문의: <a href="https://pf.kakao.com/_gmHNX/chat" target="_blank" rel="noopener">카카오톡 채널 채팅</a></p>
+</main>
+<script src="/assets/qrcode.js"></script>
+<script>
+(function(){
+const MACH={X800:'꾹이 (커피 · X800)',X700:'톡이 (캡슐 커피 · X700)'};
+const out=document.getElementById('out');
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let DB=null;
+async function db(){if(!DB){const r=await fetch('/assets/kq.json',{cache:'no-store'});DB=(await r.json()).d;}return DB;}
+async function show(t){
+  t=norm(t); if(!t){out.innerHTML='<p class="muted">아래에 쿠폰번호를 넣어 주세요.</p>';return;}
+  try{
+    const d=await db();
+    const id=hex(await crypto.subtle.digest('SHA-256',enc.encode('apz-i:'+t))).slice(0,20);
+    const v=d[id]; if(!v) throw 0;
+    const raw=Uint8Array.from(atob(v),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('apz-k:'+t)),'AES-GCM',false,['decrypt']);
+    const pt=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)));
+    const [m,code]=pt.split('|');
+    const q=qrcode(0,'M');q.addData(code);q.make();
+    out.innerHTML='<div class="mach">사용처: '+(MACH[m]||m)+'</div><br><div id="qr">'+q.createImgTag(8,8,'쿠폰 QR')+'</div>'+
+      '<ol><li>엘리베이터 <b>R층(루프탑)</b> 무인카페 칠링으로 오세요.</li><li><b>'+(MACH[m]||m).split(' ')[0]+'</b> 자판기 화면에서 <b>‘쿠폰결제’</b>를 눌러요.</li><li>이 QR을 자판기에 찍으면 음료 1잔이 나와요.</li></ol>'+
+      '<p class="muted">한 번만 쓸 수 있어요. 화면을 캡처해 두면 편해요.<br>이 쿠폰은 '+(MACH[m]||m).split(' ')[0]+'에서만 쓸 수 있어요(기계에 이름표가 있어요).</p>';
+    try{localStorage.setItem('apz-kq',t);}catch(e){}
+  }catch(e){out.innerHTML='<p class="err">쿠폰번호를 찾지 못했어요.</p><p class="muted">번호를 다시 확인해 주시거나 카카오톡 채널 채팅으로 알려 주세요.</p>';}
+}
+const sp=new URLSearchParams(location.search);
+let t=sp.get('serial')||sp.get('c')||'';
+if(!t){try{t=localStorage.getItem('apz-kq')||'';}catch(e){}}
+show(t);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();show(document.getElementById('n').value);});
+})();
+</script>
+</body>
+</html>
