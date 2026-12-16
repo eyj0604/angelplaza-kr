@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);overflow-x:clip;font-family:var(--font);font-size:17px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"tnum" 0}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 ::selection{background:var(--glow);color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--paper);border-radius:6px}
