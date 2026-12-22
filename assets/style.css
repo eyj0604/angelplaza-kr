@@ -471,3 +471,10 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .i18n-list .open-now{display:flex;width:fit-content;margin:8px 0 2px;font-size:13.5px}
 .i18n-list .open-now+p{margin-top:6px}
 .only-open .i18n-list li:not(:has(.open-now.is-open,.open-now.is-soon)){display:none}
+/* 2026-12-23 가게별 바로 전화 버튼 (번호 링크 자체가 버튼) */
+.shop-line a[href^="tel:"],.fact a[href^="tel:"],.i18n-list a.tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;margin:2px 0;border:1.5px solid var(--gold-l);border-radius:999px;background:var(--paper);color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shop-line a[href^="tel:"]:hover,.fact a[href^="tel:"]:hover,.i18n-list a.tel:hover{border-color:var(--gold);background:var(--tint)}
+.shop-line a[href^="tel:"]::before,.fact a[href^="tel:"]::before,.i18n-list a.tel::before{content:"";flex:none;width:17px;height:17px;background:var(--gold-ink);-webkit-mask:var(--tel-ic) center/contain no-repeat;mask:var(--tel-ic) center/contain no-repeat}
+:root{--tel-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'/%3E%3C/svg%3E")}
+.shop-line:has(>a[href^="tel:"]){align-items:center}
+.i18n-list a.tel{display:flex;width:fit-content;margin:8px 0 2px}
