@@ -489,3 +489,18 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .park-steps{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
 .park-steps li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:12px 14px;border-radius:var(--r-s);background:var(--tint);font-size:15.5px}
 .park-steps strong{color:var(--gold-ink)}
+/* 2026-12-23 홈 맨 위 오늘 밤 진료 (저녁 6시부터) */
+.tonight{padding:18px 0;background:var(--tint);border-bottom:1px solid var(--line)}
+.tn-head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0 0 10px}
+.tn-head h2{margin:0;font-size:21px}
+.tn-head p{margin:0;font-size:15px;color:var(--ink2)}
+.tonight ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (min-width:760px){.tonight ul{grid-template-columns:1fr 1fr}}
+.tonight li a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:52px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--paper);color:var(--ink);text-decoration:none}
+.tonight li a:hover{border-color:var(--gold)}
+.tn-fl{color:var(--gold-ink);font-weight:800}
+.tn-name{font-weight:700}
+.tn-st{margin-left:auto;font-size:14px;font-weight:700;color:#215c36}
+.tn-st.is-soon{color:#5a3f06}
+@media (max-width:759px){.tn-st{margin-left:0;flex-basis:100%}}
+.i18n-list li[data-shop]{scroll-margin-top:130px}

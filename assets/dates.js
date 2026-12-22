@@ -118,6 +118,7 @@
       upcoming: function (r, note) { return "임시 휴무 예정 · " + r + (note ? " · " + note : ""); },
       title: "적어 둔 시간으로 계산했어요. 공휴일이나 가게 사정에 따라 다를 수 있어요.",
       filter: function (c) { return "지금 연 곳만 보기 (" + c + "곳)"; },
+      tonight: ["오늘 밤 진료", "지금 문 연 병원과 약국이에요.", '<a class="text-link" href="/night/">밤·주말 진료 전체 보기</a>'],
       note: '시간을 적어 둔 가게만 계산해요. 공휴일은 다를 수 있어요. <a class="text-link" href="/night/">밤·주말 진료 보기</a>'
     },
     en: {
@@ -135,6 +136,7 @@
       upcoming: function (r) { return "Closing temporarily · " + r; },
       title: "Worked out from the hours listed here, in Korea time. Holidays and shop circumstances may change this.",
       filter: function (c) { return "Show only places open now (" + c + ")"; },
+      tonight: ["Open tonight", "Clinics and pharmacies open right now.", ""],
       note: "Worked out from the hours listed below, in Korea time. Public holidays may differ."
     },
     zh: {
@@ -152,6 +154,7 @@
       upcoming: function (r) { return "将临时休息 · " + r; },
       title: "按这里写的时间（韩国时间）计算。公休日或店家情况可能不同。",
       filter: function (c) { return "只看现在营业的地方（" + c + "家）"; },
+      tonight: ["今晚接诊", "现在开着的诊所和药店。", ""],
       note: "按下面写的时间（韩国时间）计算。公休日可能不同。"
     }
   }[LANG];
@@ -239,8 +242,35 @@
   function openCount() {
     var c = 0; Object.keys(HOURS).forEach(function (s) { var st = status(s); if (st && (st.cls === "is-open" || st.cls === "is-soon")) c++; }); return c;
   }
+  // 홈 맨 위 "오늘 밤 진료": 저녁 6시부터, 지금 연 병원·약국이 있을 때만. 데이터는 HOURS 그대로
+  function tonight() {
+    var hero = document.querySelector(".home-hero");
+    if (!hero || document.querySelector(".tonight") || seoulNow().min < 18 * 60) return;
+    var ul = document.createElement("ul");
+    Object.keys(HOURS).reverse().sort(function (a, b) { return (HOURS[a].cat === "약국") - (HOURS[b].cat === "약국"); }).forEach(function (slug) {
+      var spec = HOURS[slug], st, li, a, row, name = spec.name, floor = spec.floor;
+      if (spec.word !== "진료" && spec.cat !== "약국") return;
+      st = status(slug);
+      if (!st || (st.cls !== "is-open" && st.cls !== "is-soon")) return;
+      a = document.createElement("a"); a.href = "/floors/" + slug + "/";
+      if (LANG !== "ko") {
+        row = document.querySelector('li[data-shop="' + slug + '"]'); if (!row) return;
+        row.id = "s-" + slug; a.href = "#s-" + slug;
+        name = row.querySelector("strong").textContent; floor = row.querySelector(".fl").textContent;
+      }
+      [["tn-fl", floor], ["tn-name", name], ["tn-st " + st.cls, st.text]].forEach(function (x) {
+        var e = document.createElement("span"); e.className = x[0]; e.textContent = x[1]; a.appendChild(e);
+      });
+      li = document.createElement("li"); li.appendChild(a); ul.appendChild(li);
+    });
+    if (!ul.children.length) return;
+    var box = document.createElement("section"); box.className = "tonight"; box.setAttribute("aria-label", T.tonight[0]);
+    box.innerHTML = '<div class="wrap"><div class="tn-head"><h2>' + T.tonight[0] + "</h2><p>" + T.tonight[1] + "</p>" + T.tonight[2] + "</div></div>";
+    box.firstChild.appendChild(ul); hero.parentNode.insertBefore(box, hero);
+  }
   function run() {
     var n = 0;
+    tonight();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
     document.querySelectorAll("li[data-shop]").forEach(function (li) { if (badge(li, li.getAttribute("data-shop"))) n++; });
     var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/);
@@ -275,7 +305,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   setInterval(function () {
     var was = document.body.classList.contains("only-open");
-    document.querySelectorAll(".open-now, .open-sum").forEach(function (x) { x.remove(); });
+    document.querySelectorAll(".open-now, .open-sum, .tonight").forEach(function (x) { x.remove(); });
     var f = document.querySelector(".open-filter"); if (f) { document.body.classList.remove("only-open"); f.remove(); }
     run();
     var b2 = document.querySelector(".open-filter button");
