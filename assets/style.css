@@ -467,3 +467,7 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .links-h{margin:16px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--gold-ink)}
 .links-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0}
 @media (min-width:900px){html:not([lang="ko"]) .foot-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+/* 2026-12-23 영어·중국어 페이지 지금 영업 중 배지 */
+.i18n-list .open-now{display:flex;width:fit-content;margin:8px 0 2px;font-size:13.5px}
+.i18n-list .open-now+p{margin-top:6px}
+.only-open .i18n-list li:not(:has(.open-now.is-open,.open-now.is-soon)){display:none}
