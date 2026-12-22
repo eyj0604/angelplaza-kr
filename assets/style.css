@@ -485,3 +485,7 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .lease-facts>div{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .lease-facts dt{color:var(--muted);font-weight:600;font-size:15.5px}
 .lease-facts dd{margin:0;color:var(--ink);font-size:16px;line-height:1.6}
+/* 2026-12-23 주차 순서 안내 */
+.park-steps{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+.park-steps li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:12px 14px;border-radius:var(--r-s);background:var(--tint);font-size:15.5px}
+.park-steps strong{color:var(--gold-ink)}
