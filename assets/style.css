@@ -504,3 +504,22 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .tn-st.is-soon{color:#5a3f06}
 @media (max-width:759px){.tn-st{margin-left:0;flex-basis:100%}}
 .i18n-list li[data-shop]{scroll-margin-top:130px}
+/* 2026-12-23 공휴일 진료 달력 */
+.hol-year{margin:26px 0 12px;font-size:22px}
+.hol{margin:0 0 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--paper)}
+.hol summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:56px;padding:10px 16px;cursor:pointer;list-style:none}
+.hol summary::-webkit-details-marker{display:none}
+.hol summary::after{content:"";width:9px;height:9px;margin:0 4px 4px 0;border:solid var(--gold-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hol[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.hol-date{font-weight:800;font-variant-numeric:tabular-nums}
+.hol-name{color:var(--gold-ink);font-weight:700}
+.hol-n{margin-left:auto;font-size:14px;font-weight:700;color:#215c36}
+.hol-g{padding:12px 16px;border-top:1px solid var(--line)}
+.hol-g h3{margin:0 0 6px;font-size:15px;color:var(--muted)}
+.hol-g.is-open h3{color:#215c36}
+.hol-g.is-off h3{color:#8a2a22}
+.hol-g ul{list-style:none;margin:0;padding:0}
+.hol-g li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:4px 0;font-size:16px}
+.hol-g li a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink);font-weight:700;text-underline-offset:4px;text-decoration-color:var(--gold-l)}
+.hol-g .tn-fl{min-width:3.2em}
+.hol-t{margin-left:auto;color:var(--ink2);font-size:15px;font-variant-numeric:tabular-nums}

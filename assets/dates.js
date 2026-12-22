@@ -97,6 +97,9 @@
 (function () {
   var HOURS = {"lotte":{"name":"롯데슈퍼 내손점","cat":"슈퍼마켓","floor":"1층","word":"영업","hol":null,"off":[[3,2],[3,4]],"d":["09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00"]},"daiso":{"name":"다이소 의왕내손점","cat":"생활용품","floor":"2층","word":"영업","hol":"open","d":["10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00","10:00-22:00"],"sp":{"2027-02-07":"","2027-09-15":""}},"ortho":{"name":"인덕원바른정형외과의원","cat":"정형외과","floor":"3층","word":"진료","hol":null,"d":["09:00-13:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-14:00"],"sp":{"2026-12-25":"09:00-13:00","2027-01-01":"09:00-13:00"}},"dental":{"name":"마음가는치과의원","cat":"치과","floor":"3층","word":"진료","hol":"closed","d":["","10:00-13:00,14:00-21:00","10:00-13:00,14:00-19:00","10:00-13:00,14:00-19:00","14:00-21:00","10:00-13:00,14:00-19:00","09:30-14:00"]},"duri-ent":{"name":"두리이비인후과의원 인덕원점","cat":"이비인후과","floor":"4층","word":"진료","hol":null,"d":["09:00-14:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-14:00"]},"pharmacy-4f":{"name":"내손우리약국","cat":"약국","floor":"4층","word":"영업","hol":null,"d":["09:00-14:00","09:00-13:00,14:00-20:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-19:00","09:00-13:00,14:00-20:00","09:00-14:00"]},"hair":{"name":"온다윤 헤어살롱","cat":"미용실","floor":"4층","word":"영업","hol":null,"d":["10:00-20:00","","","10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00"]},"oriental":{"name":"나란히 한의원","cat":"한의원","floor":"4층","word":"진료","hol":"weekend","d":["09:30-15:00","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-20:30","09:30-15:00"]},"kids365-clinic":{"name":"365키즈병원 외래","cat":"소아청소년과","floor":"6층","word":"진료","hol":"weekend","d":["08:30-18:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","08:30-18:00"]},"pharmacy-6f":{"name":"365천사약국","cat":"약국","floor":"6층","word":"영업","hol":"weekend","d":["08:30-18:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","09:00-23:00","08:30-18:00"]},"beauty":{"name":"오아리파인 뷰티","cat":"피부·뷰티","floor":"6층","word":"영업","hol":null,"d":["","10:30-20:00","10:30-20:00","10:30-20:00","10:30-20:00","10:30-20:00","11:00-17:00"]},"chilling":{"name":"무인카페 칠링","cat":"무인카페","floor":"루프탑","word":"영업","hol":"open","d":["09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00","09:00-22:00"]}};
   var HOLIDAYS = ["2026-12-25","2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01","2027-05-01","2027-05-03","2027-05-05","2027-05-13","2027-06-06","2027-07-17","2027-07-19","2027-08-15","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-03","2027-10-04","2027-10-09","2027-10-11","2027-12-25","2027-12-27"]; // 2027년까지 (대체공휴일·노동절·제헌절 포함). 2028년은 2027년 말에 넣어요
+  // 공휴일 달력(/holidays/, 영어·중국어 페이지)에 쓰는 이름. 날짜가 해마다 바뀌는 것만 HOLNAME 에 넣어요(HOLIDAYS 와 같이 고쳐요)
+  var HOLFIX = { "01-01": "newyear", "03-01": "samil", "05-01": "labor", "05-05": "child", "06-06": "memorial", "07-17": "consti", "08-15": "liber", "10-03": "found", "10-09": "hangul", "12-25": "xmas" };
+  var HOLNAME = {"2027-02-06":"seolE","2027-02-07":"seol","2027-02-08":"seolE","2027-02-09":"sub","2027-05-03":"sub","2027-05-13":"buddha","2027-07-19":"sub","2027-08-16":"sub","2027-09-14":"chuE","2027-09-15":"chu","2027-09-16":"chuE","2027-10-04":"sub","2027-10-11":"sub","2027-12-27":"sub"};
   var CLOSURES = [];
 
   var LANG = (document.documentElement.lang || "ko").slice(0, 2);
@@ -118,6 +121,10 @@
       upcoming: function (r, note) { return "임시 휴무 예정 · " + r + (note ? " · " + note : ""); },
       title: "적어 둔 시간으로 계산했어요. 공휴일이나 가게 사정에 따라 다를 수 있어요.",
       filter: function (c) { return "지금 연 곳만 보기 (" + c + "곳)"; },
+      hol: { newyear: "신정", samil: "삼일절", labor: "노동절", child: "어린이날", buddha: "부처님오신날", memorial: "현충일", consti: "제헌절", liber: "광복절", found: "개천절", hangul: "한글날", xmas: "성탄절", seol: "설날", seolE: "설날 연휴", chu: "추석", chuE: "추석 연휴", sub: "대체공휴일", etc: "공휴일" },
+      date: function (y, wd) { return (+y.slice(5, 7)) + "월 " + (+y.slice(8, 10)) + "일(" + ["일", "월", "화", "수", "목", "금", "토"][wd] + ")"; },
+      year: function (y) { return y + "년"; },
+      cal: { open: "여는 곳", ask: "가게에 문의", off: "쉬는 곳", count: function (n) { return "여는 곳 " + n + "곳"; }, none: "아직 올라온 공휴일이 없어요." },
       tonight: ["오늘 밤 진료", "지금 문 연 병원과 약국이에요.", '<a class="text-link" href="/night/">밤·주말 진료 전체 보기</a>'],
       note: '시간을 적어 둔 가게만 계산해요. 공휴일은 다를 수 있어요. <a class="text-link" href="/night/">밤·주말 진료 보기</a>'
     },
@@ -136,6 +143,10 @@
       upcoming: function (r) { return "Closing temporarily · " + r; },
       title: "Worked out from the hours listed here, in Korea time. Holidays and shop circumstances may change this.",
       filter: function (c) { return "Show only places open now (" + c + ")"; },
+      hol: { newyear: "New Year’s Day", samil: "Independence Movement Day", labor: "Labor Day", child: "Children’s Day", buddha: "Buddha’s Birthday", memorial: "Memorial Day", consti: "Constitution Day", liber: "Liberation Day", found: "National Foundation Day", hangul: "Hangeul Day", xmas: "Christmas Day", seol: "Seollal (Lunar New Year)", seolE: "Seollal holiday", chu: "Chuseok", chuE: "Chuseok holiday", sub: "Substitute holiday", etc: "Public holiday" },
+      date: function (y, wd) { return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wd] + ", " + T.md(y); },
+      year: function (y) { return y; },
+      cal: { open: "Open", ask: "Ask the shop", off: "Closed", count: function (n) { return n + " open"; }, none: "No public holidays listed yet." },
       tonight: ["Open tonight", "Clinics and pharmacies open right now.", ""],
       note: "Worked out from the hours listed below, in Korea time. Public holidays may differ."
     },
@@ -154,6 +165,10 @@
       upcoming: function (r) { return "将临时休息 · " + r; },
       title: "按这里写的时间（韩国时间）计算。公休日或店家情况可能不同。",
       filter: function (c) { return "只看现在营业的地方（" + c + "家）"; },
+      hol: { newyear: "元旦", samil: "三一节", labor: "劳动节", child: "儿童节", buddha: "佛诞节", memorial: "显忠日", consti: "制宪节", liber: "光复节", found: "开天节", hangul: "韩文节", xmas: "圣诞节", seol: "春节（设日）", seolE: "春节连休", chu: "中秋节（秋夕）", chuE: "中秋连休", sub: "替代公休日", etc: "公休日" },
+      date: function (y, wd) { return T.md(y) + "（" + ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][wd] + "）"; },
+      year: function (y) { return y + "年"; },
+      cal: { open: "营业·接诊", ask: "请向店家确认", off: "休息", count: function (n) { return n + "家营业"; }, none: "还没有公休日信息。" },
       tonight: ["今晚接诊", "现在开着的诊所和药店。", ""],
       note: "按下面写的时间（韩国时间）计算。公休日可能不同。"
     }
@@ -242,22 +257,61 @@
   function openCount() {
     var c = 0; Object.keys(HOURS).forEach(function (s) { var st = status(s); if (st && (st.cls === "is-open" || st.cls === "is-soon")) c++; }); return c;
   }
+  // 가게 이름·층·링크. 영어·중국어는 그 페이지의 층별 안내 글에서 가져와요
+  function place(slug) {
+    var spec = HOURS[slug];
+    if (LANG === "ko") return { name: spec.name, floor: spec.floor, href: "/floors/" + slug + "/" };
+    var row = document.querySelector('li[data-shop="' + slug + '"]'); if (!row) return null;
+    row.id = "s-" + slug;
+    return { name: row.querySelector("strong").textContent, floor: row.querySelector(".fl").textContent, href: "#s-" + slug };
+  }
+  function kind(slug) { return HOURS[slug].word === "진료" ? 0 : HOURS[slug].cat === "약국" ? 1 : 2; }
+  // 공휴일 달력: HOURS 의 hol·sp·off 와 HOLIDAYS 로 계산. 공휴일 규칙을 모르는 곳(null)은 "가게에 문의"
+  function holidays() {
+    var box = document.querySelector("[data-holidays]"); if (!box || box.children.length) return;
+    var today = seoulNow().ymd, year = "", first = true;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    HOLIDAYS.filter(function (y) { return y >= today; }).forEach(function (ymd) {
+      var wd = new Date(ymd + "T12:00:00Z").getUTCDay(), g = { open: [], ask: [], off: [] };
+      Object.keys(HOURS).reverse().sort(function (a, b) { return kind(a) - kind(b); }).forEach(function (slug) {
+        var pl = place(slug), rr = ranges(slug, ymd, wd); if (!pl) return;
+        pl.time = rr && rr.map(function (r) { return T.t(r[0]) + "~" + T.t(r[1]); }).join(", ");
+        g[rr === null ? "ask" : rr.length ? "open" : "off"].push(pl);
+      });
+      if (ymd.slice(0, 4) !== year) { year = ymd.slice(0, 4); box.appendChild(el("h2", "hol-year", T.year(year))); }
+      var d = el("details", "hol"), sm = el("summary"); d.id = "d-" + ymd; d.open = first; first = false;
+      sm.appendChild(el("span", "hol-date", T.date(ymd, wd)));
+      sm.appendChild(el("span", "hol-name", T.hol[HOLNAME[ymd] || HOLFIX[ymd.slice(5)] || "etc"]));
+      sm.appendChild(el("span", "hol-n", T.cal.count(g.open.length)));
+      d.appendChild(sm);
+      ["open", "ask", "off"].forEach(function (k) {
+        if (!g[k].length) return;
+        var sec = el("div", "hol-g is-" + k), ul = el("ul");
+        sec.appendChild(el("h3", "", T.cal[k]));
+        g[k].forEach(function (pl) {
+          var li = el("li"), a = el("a", "", pl.name); a.href = pl.href;
+          li.appendChild(el("span", "tn-fl", pl.floor)); li.appendChild(a);
+          if (k === "open") li.appendChild(el("span", "hol-t", pl.time));
+          ul.appendChild(li);
+        });
+        sec.appendChild(ul); d.appendChild(sec);
+      });
+      box.appendChild(d);
+    });
+    if (first) box.appendChild(el("p", "", T.cal.none));
+  }
   // 홈 맨 위 "오늘 밤 진료": 저녁 6시부터, 지금 연 병원·약국이 있을 때만. 데이터는 HOURS 그대로
   function tonight() {
     var hero = document.querySelector(".home-hero");
     if (!hero || document.querySelector(".tonight") || seoulNow().min < 18 * 60) return;
     var ul = document.createElement("ul");
     Object.keys(HOURS).reverse().sort(function (a, b) { return (HOURS[a].cat === "약국") - (HOURS[b].cat === "약국"); }).forEach(function (slug) {
-      var spec = HOURS[slug], st, li, a, row, name = spec.name, floor = spec.floor;
+      var spec = HOURS[slug], st, li, a, pl, name, floor;
       if (spec.word !== "진료" && spec.cat !== "약국") return;
       st = status(slug);
       if (!st || (st.cls !== "is-open" && st.cls !== "is-soon")) return;
-      a = document.createElement("a"); a.href = "/floors/" + slug + "/";
-      if (LANG !== "ko") {
-        row = document.querySelector('li[data-shop="' + slug + '"]'); if (!row) return;
-        row.id = "s-" + slug; a.href = "#s-" + slug;
-        name = row.querySelector("strong").textContent; floor = row.querySelector(".fl").textContent;
-      }
+      pl = place(slug); if (!pl) return;
+      a = document.createElement("a"); a.href = pl.href; name = pl.name; floor = pl.floor;
       [["tn-fl", floor], ["tn-name", name], ["tn-st " + st.cls, st.text]].forEach(function (x) {
         var e = document.createElement("span"); e.className = x[0]; e.textContent = x[1]; a.appendChild(e);
       });
@@ -271,6 +325,7 @@
   function run() {
     var n = 0;
     tonight();
+    holidays();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
     document.querySelectorAll("li[data-shop]").forEach(function (li) { if (badge(li, li.getAttribute("data-shop"))) n++; });
     var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/);
