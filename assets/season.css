@@ -174,3 +174,4 @@ html[data-season-art] .foot-in { position: relative; z-index: 1; }
 .sl strong { font-size: 18px; }
 .sl small { font-size: 15px; color: var(--muted); }
 @media print { .season-card, .season-back, html[data-season-art] .bm::before, html[data-season-art] .sec-tint::after { display: none; } }
+html[data-season-art] .park-map rect[fill="#1b2232"] { fill: var(--night); }
