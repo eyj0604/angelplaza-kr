@@ -112,3 +112,65 @@ html[data-season-art] .page-head h1::before {
 }
 @keyframes season-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @media print { .season-line, .season-mark { display: none; } }
+
+/* 2026-12-23 시즌 테마 넓히기: 메뉴·버튼·구역 제목·안내도·바닥글·다른 페이지까지 */
+html[data-season-art] .nav a[aria-current=page], html[data-season-art] .nav-more:has([aria-current=page]) summary, html[data-season-art] .btn-dark { background: var(--night); }
+html[data-season-art] .sec-head::before {
+  height: 38px;
+  background: var(--season-icon) left center / 38px 38px no-repeat, linear-gradient(90deg, var(--gold-l), transparent) 48px 50% / 160px 1px no-repeat;
+}
+html[data-season-art] .home-hero-kicker::before { width: 34px; height: 34px; background: var(--season-icon) no-repeat center / contain; }
+html[data-season-art] .home-hero-copy::before { right: -40px; top: -60px; width: min(360px, 80%); aspect-ratio: 1; background: var(--season-icon) no-repeat center / contain; opacity: .13; }
+html[data-season-art] .home-hero h1 em { background: linear-gradient(transparent 64%, color-mix(in srgb, var(--glow) 60%, transparent) 64%); }
+html[data-season-art] .sec-tint { position: relative; overflow: clip; }
+html[data-season-art] .sec-tint > .wrap { position: relative; z-index: 1; }
+html[data-season-art] .sec-tint::after {
+  content: ""; position: absolute; right: -28px; bottom: -28px; width: 230px; height: 230px;
+  background: var(--season-icon) no-repeat center / contain; opacity: .15; transform: rotate(-10deg); pointer-events: none;
+}
+html[data-season-art] .shop, html[data-season-art] .post, html[data-season-art] .pk li { border-top: 3px solid color-mix(in srgb, var(--season-accent) 75%, var(--gold)); }
+html[data-season-art="full"] .bm::before { content: ""; display: block; height: 58px; margin-bottom: 4px; background: var(--season-line) center top / 249px 58px repeat-x; }
+.season-line-sub { height: 63px; margin-bottom: -24px; background-size: 270px 63px; }
+html[data-season-art] .foot { position: relative; overflow: hidden; }
+html[data-season-art="full"] .foot { padding-top: 92px; }
+html[data-season-art="full"] .foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 74px; background: var(--season-line) center top / 318px 74px repeat-x; }
+html[data-season-art] .foot::after {
+  content: ""; position: absolute; right: 12px; bottom: 12px; width: 190px; height: 190px;
+  background: var(--season-icon) no-repeat center / contain; opacity: .2; pointer-events: none;
+}
+html[data-season-art] .foot-in { position: relative; z-index: 1; }
+
+/* 홈의 시즌 카드 */
+.season-card { padding: 40px 0; background: linear-gradient(135deg, var(--night), var(--night2)); color: var(--night-ink); }
+.season-card-in { display: grid; gap: 22px; justify-items: center; text-align: center; }
+.season-card-pic { width: 150px; height: 150px; padding: 16px; border-radius: 50%; background: var(--tint); }
+.season-card h2 { margin: 0 0 6px; color: var(--glow); font-size: clamp(26px, 4.6vw, 36px); line-height: 1.25; letter-spacing: -.03em; }
+.season-card p { margin: 0 0 14px; font-size: 18px; }
+.season-next { width: 100%; }
+.season-next h3 { margin: 0 0 10px; color: var(--glow); font-size: 16px; }
+.season-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.season-next li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 8px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: var(--r); text-align: left; }
+.season-next img { flex: none; padding: 5px; border-radius: 50%; background: var(--tint); }
+.season-next strong, .season-next small { display: block; line-height: 1.4; }
+.season-next strong { font-size: 17px; }
+.season-next small { font-size: 14.5px; color: var(--glow); }
+@media (min-width: 860px) {
+  .season-card-in { grid-template-columns: auto 1fr minmax(300px, 380px); gap: 36px; align-items: center; text-align: left; }
+  .season-card-pic { width: 190px; height: 190px; padding: 20px; }
+}
+.season-back { display: block; padding: 11px 16px; background: var(--tint); color: var(--ink); font-size: 15px; font-weight: 700; text-align: center; text-underline-offset: 3px; }
+
+/* /seasons/ 시즌 달력 */
+.sl { margin: 0 0 26px; }
+.sl h2 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; }
+.sl ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.sl li { margin: 0; }
+.sl a { display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); text-decoration: none; }
+.sl a:hover { border-color: var(--gold); }
+.sl a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sl a.is-now { border: 2px solid var(--gold); background: var(--tint); }
+.sl img { flex: none; }
+.sl strong, .sl small { display: block; line-height: 1.4; }
+.sl strong { font-size: 18px; }
+.sl small { font-size: 15px; color: var(--muted); }
+@media print { .season-card, .season-back, html[data-season-art] .bm::before, html[data-season-art] .sec-tint::after { display: none; } }

@@ -581,11 +581,13 @@ var AP_SEASONS = [{"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "e
     header.parentNode.insertBefore(ribbon, header.nextSibling);
   }
 
+  document.addEventListener("DOMContentLoaded", seasonList);
   if (active) {
     document.addEventListener("DOMContentLoaded", function () {
       var header = document.querySelector("header.top");
       if (header && active.decor.ribbon.show) addRibbon(header, active.decor.ribbon);
-      if (active.theme) dressHero();
+      if (active.theme) { dressHero(); dressPage(); seasonCard(); }
+      backLink(header);
       syncSnow();
     });
   }
@@ -602,5 +604,97 @@ var AP_SEASONS = [{"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "e
     var mark = document.createElement("img");
     mark.className = "season-mark"; mark.src = "/assets/season/icon-" + active.id + ".svg"; mark.alt = ""; mark.width = 132; mark.height = 132;
     hero.appendChild(mark);
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function icon(id, size) {
+    var pic = el("img");
+    pic.src = "/assets/season/icon-" + id + ".svg"; pic.alt = ""; pic.width = size; pic.height = size;
+    return pic;
+  }
+
+  // 다른 페이지: 제목 위 장식 줄, 브라우저 탭 아이콘. ART WALK 와 월간은 고유 디자인이라 그대로 둬요
+  function dressPage() {
+    var tab = document.querySelector('link[rel="icon"]');
+    if (tab) { tab.type = "image/svg+xml"; tab.href = "/assets/season/icon-" + active.id + ".svg"; }
+    var main = document.querySelector("main"), first = main && main.firstElementChild;
+    if (!active.line || !first || !/page-head|links-hub/.test(first.className) || /^\/(art|zine)\//.test(location.pathname)) return;
+    var line = el("div", "season-line season-line-sub");
+    line.setAttribute("aria-hidden", "true");
+    main.insertBefore(line, first);
+  }
+
+  // 오늘 다음에 올 시즌들: [{season, days}]
+  function comingSeasons(max) {
+    var base = previewTime(queryParam("season-date")), seen = {}, list = [], d, id;
+    seen[active ? active.id : ""] = 1;
+    for (d = 1; d <= 200 && list.length < max; d += 1) {
+      id = pickSeason(seasons, base + d * 864e5);
+      if (id && !seen[id]) { seen[id] = 1; list.push({ season: findSeason(id), days: d }); }
+    }
+    return list;
+  }
+
+  // 홈의 시즌 카드: 지금 시즌과 다음 시즌 3개
+  function seasonCard() {
+    var at = document.querySelector(".finder");
+    if (!at || !document.querySelector(".home-hero")) return;
+    var ribbon = active.decor.ribbon, text = (ribbon.i18n && ribbon.i18n[lang]) || ribbon;
+    var say = {
+      en: ["Coming up next", function (n) { return n === 1 ? "tomorrow" : "in " + n + " days"; }],
+      zh: ["接下来", function (n) { return n === 1 ? "明天" : n + "天后"; }],
+      ja: ["次のシーズン", function (n) { return n === 1 ? "明日" : "あと" + n + "日"; }]
+    }[lang] || ["다음에 찾아올 날", function (n) { return n === 1 ? "내일" : n + "일 뒤"; }];
+    var box = el("section", "season-card"), wrap = el("div", "wrap season-card-in"), copy = el("div", "season-card-copy"), next = el("div", "season-next"), ul = el("ul");
+    box.setAttribute("aria-labelledby", "season-now");
+    var big = icon(active.id, 150); big.className = "season-card-pic"; wrap.appendChild(big);
+    var h = el("h2", "", text.greeting); h.id = "season-now"; copy.appendChild(h); copy.appendChild(el("p", "", text.sub));
+    if (lang === "ko") { var a = el("a", "btn btn-gold", "시즌 달력 보기"); a.href = "/seasons/"; copy.appendChild(a); }
+    wrap.appendChild(copy);
+    next.appendChild(el("h3", "", say[0]));
+    comingSeasons(3).forEach(function (x) {
+      var r = x.season.decor.ribbon, li = el("li"), t = el("span");
+      li.appendChild(icon(x.season.id, 52));
+      t.appendChild(el("strong", "", lang === "ko" ? x.season.name.replace(/^20\d\d /, "") : ((r.i18n && r.i18n[lang]) || r).greeting)); t.appendChild(el("small", "", say[1](x.days)));
+      li.appendChild(t); ul.appendChild(li);
+    });
+    next.appendChild(ul); if (ul.children.length) wrap.appendChild(next);
+    box.appendChild(wrap); at.parentNode.insertBefore(box, at.nextSibling);
+  }
+
+  // ?season= 으로 다른 테마를 보고 있을 때 돌아가는 링크
+  function backLink(header) {
+    if (!header || !forced || !findSeason(forced) || lang !== "ko") return;
+    var a = el("a", "season-back", active.name + " 테마를 미리 보고 있어요. 오늘 테마로 돌아가기");
+    a.href = location.pathname; header.parentNode.insertBefore(a, header.nextSibling);
+  }
+
+  // /seasons/ 시즌 달력
+  function seasonList() {
+    var box = document.querySelector("[data-seasons]");
+    if (!box) return;
+    var now = new Date(Date.now() + KST_OFFSET).toISOString().slice(0, 10), today = pickSeason(seasons, Date.now()), by = {};
+    seasons.forEach(function (x) {
+      if (x.end.length === 10 && x.end < now) return;
+      var a = x.start.slice(-5), b = x.end.slice(-5), m = +a.slice(0, 2);
+      var when = m + "월 " + +a.slice(3) + "일" + (a === b ? "" : " ~ " + (b.slice(0, 2) === a.slice(0, 2) ? "" : +b.slice(0, 2) + "월 ") + +b.slice(3) + "일");
+      (by[m] = by[m] || []).push({ x: x, when: when, a: a });
+    });
+    Object.keys(by).sort(function (p, q) { return p - q; }).forEach(function (m) {
+      var sec = el("section", "sl"), ul = el("ul");
+      sec.appendChild(el("h2", "", m + "월"));
+      by[m].sort(function (p, q) { return p.a < q.a ? -1 : 1; }).forEach(function (o) {
+        var li = el("li"), a = el("a"), t = el("span"), on = o.x.id === today;
+        a.href = "/?season=" + o.x.id; if (on) a.className = "is-now";
+        t.appendChild(el("strong", "", o.x.name.replace(/^20\d\d /, "") + (on ? " · 지금" : ""))); t.appendChild(el("small", "", o.when));
+        a.appendChild(icon(o.x.id, 72)); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
+      });
+      sec.appendChild(ul); box.appendChild(sec);
+    });
   }
 }());
