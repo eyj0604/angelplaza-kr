@@ -588,3 +588,10 @@ article.shop[id],.i18n-list li[id]{scroll-margin-top:130px}
 .addhome summary{padding:14px 18px;font-size:17px;font-weight:700;cursor:pointer}
 .addhome>div{padding:0 18px 14px}
 @media (display-mode:minimal-ui),(display-mode:standalone){.addhome{display:none}}
+
+/* 2026-12-23 큰 글씨 보기 */
+html.big main,html.big .foot{zoom:1.22}
+.big-btn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;appearance:none;min-height:44px;padding:0 15px;border:1.5px solid var(--gold-l);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.big-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.foot{padding-bottom:76px}
+@media print{.big-btn{display:none}}

@@ -543,3 +543,20 @@ window.addEventListener("beforeinstallprompt", function (e) {
   var b = d.querySelector("button"); b.parentNode.hidden = false;
   b.onclick = function () { e.prompt(); b.parentNode.hidden = true; };
 });
+
+/* 2026-12-23 큰 글씨 보기: 왼쪽 아래 버튼. 고른 크기는 이 브라우저에 기억해요 */
+(function () {
+  var L = { ko: ["큰 글씨", "보통 글씨"], en: ["Larger text", "Normal text"], zh: ["大字", "正常字"] }[document.documentElement.lang.slice(0, 2)] || ["큰 글씨", "보통 글씨"];
+  function get() { try { return localStorage.getItem("ap-big") === "1"; } catch (e) { return false; } }
+  function start() {
+    if (!document.querySelector(".top") || !document.querySelector("main")) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "big-btn";
+    function set(on) { document.documentElement.classList.toggle("big", on); b.textContent = L[on ? 1 : 0]; }
+    b.addEventListener("click", function () {
+      var on = !document.documentElement.classList.contains("big"); set(on);
+      try { localStorage.setItem("ap-big", on ? "1" : "0"); } catch (e) {}
+    });
+    set(get()); document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
