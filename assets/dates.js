@@ -466,12 +466,49 @@
     }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
   }
+  // 누르면 공유 창(안 되는 브라우저는 복사). make 는 {title, text} 를 돌려줘요
+  function sendBtn(label, make) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "share"; b.textContent = label;
+    b.addEventListener("click", function () {
+      var o = make();
+      function done(ok) { b.textContent = ok ? "복사했어요. 카톡이나 문자에 붙여 넣으세요" : "복사하지 못했어요"; setTimeout(function () { b.textContent = label; }, 4000); }
+      if (navigator.share) navigator.share(o).catch(function (e) { if (e.name !== "AbortError") copyText(o.text, done); }); else copyText(o.text, done);
+    });
+    return b;
+  }
+  // 연휴 특집: <div data-days="날짜,날짜"> 에 가게별 시간표를 그려요. 추석 때는 날짜만 바꿔서 새 페이지를 만들면 돼요
+  function dayTable() {
+    var box = document.querySelector("[data-days]"); if (!box) return;
+    var days = box.getAttribute("data-days").split(","), wd = ["일", "월", "화", "수", "목", "금", "토"], lines = [];
+    function wdOf(y) { return new Date(y + "T12:00:00Z").getUTCDay(); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    var t = el("table", "dt"), th = el("thead"), tb = el("tbody"), tr = el("tr");
+    tr.appendChild(el("th", "", "가게")); tr.firstChild.scope = "col";
+    days.forEach(function (d) { var h = el("th", d === seoulNow().ymd ? "is-today" : ""); h.scope = "col"; h.appendChild(el("span", "", (+d.slice(5, 7)) + "/" + (+d.slice(8)) + "(" + wd[wdOf(d)] + ")")); h.appendChild(el("small", "", T.hol[HOLNAME[d] || HOLFIX[d.slice(5)] || "etc"].replace("설날 연휴", "연휴").replace("추석 연휴", "연휴").replace("대체공휴일", "대체휴일"))); tr.appendChild(h); });
+    th.appendChild(tr); t.appendChild(th);
+    Object.keys(HOURS).reverse().sort(function (a, b) { return kind(a) - kind(b); }).forEach(function (s) {
+      var r = el("tr"), h = el("th"), a = el("a", "", HOURS[s].name), txt = []; h.scope = "row"; a.href = "/floors/" + s + "/"; h.appendChild(a); h.appendChild(el("small", "", HOURS[s].floor)); r.appendChild(h);
+      days.forEach(function (d) {
+        var g = ranges(s, d, wdOf(d)), c = el("td", g === null ? "is-ask" : g.length ? "is-open" : "is-off");
+        if (g && g.length) g.forEach(function (x) { c.appendChild(el("span", "", hm(x[0]) + "~")); c.appendChild(el("span", "", hm(x[1]))); }); else c.textContent = g === null ? "문의" : "휴무";
+        txt.push(g === null ? null : g.length ? g.map(function (x) { return hm(x[0]) + "~" + hm(x[1]); }).join(",") : "휴무"); r.appendChild(c);
+      });
+      tb.appendChild(r);
+      if (txt.some(function (x) { return x && x !== "휴무"; })) lines.push("· " + HOURS[s].name + "(" + HOURS[s].floor + "): " + (txt.every(function (x) { return x === txt[0]; }) ? "나흘 모두 ".replace("나흘", days.length + "일") + txt[0] : txt.map(function (x, i) { return (+days[i].slice(5, 7)) + "/" + (+days[i].slice(8)) + " " + (x || "문의"); }).join(", ")));
+    });
+    t.appendChild(tb); box.textContent = ""; box.appendChild(t);
+    var acts = document.querySelector("[data-days-acts]");
+    if (acts) {
+      acts.textContent = "";
+      var name = document.querySelector("h1").textContent, p = el("button", "share", "인쇄하기"); p.type = "button"; p.addEventListener("click", function () { print(); });
+      acts.appendChild(sendBtn("카톡·문자로 보내기", function () { return { title: name, text: "[엔젤프라자] " + name + "\n" + lines.join("\n") + "\n방문 전에 전화로 확인해 주세요.\nhttps://angelplaza.kr" + location.pathname }; })); acts.appendChild(p);
+    }
+  }
   // 가게 페이지의 "가게 정보 보내기": 카드에 적힌 전화·시간을 그대로 묶어서 공유(안 되는 브라우저는 복사)
   function shareShop() {
     var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/), card = m && document.querySelector("#info ~ article.shop"), h1 = document.querySelector("h1");
     if (!card || !h1 || card.querySelector(".share")) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "share"; b.textContent = "가게 정보 보내기";
-    b.addEventListener("click", function () {
+    var b = sendBtn("가게 정보 보내기", function () {
       var name = h1.textContent.trim(), floor = "", lines = [];
       card.querySelectorAll(".shop-line").forEach(function (p) {
         var k = p.querySelector(".k"); if (!k) return;
@@ -479,8 +516,7 @@
         if (k.textContent === "위치") floor = v; else lines.push(k.textContent + ": " + v);
       });
       var text = ["[엔젤프라자] " + name + (floor ? " (" + floor + ")" : "")].concat(lines, "주소: 경기도 의왕시 평의길 34", "https://angelplaza.kr/floors/" + m[1] + "/").join("\n");
-      function done(ok) { b.textContent = ok ? "복사했어요. 카톡이나 문자에 붙여 넣으세요" : "복사하지 못했어요"; setTimeout(function () { b.textContent = "가게 정보 보내기"; }, 4000); }
-      if (navigator.share) navigator.share({ title: name, text: text }).catch(function (e) { if (e.name !== "AbortError") copyText(text, done); }); else copyText(text, done);
+      return { title: name, text: text };
     });
     var p = document.createElement("p"); p.className = "share-row"; p.setAttribute("aria-live", "polite"); p.appendChild(b); (card.querySelector(".shop-body") || card).appendChild(p);
     // "시간이 달라요": 문구를 복사하고 카카오톡 채널 채팅을 열어요. 시간이 적힌 가게만
@@ -556,6 +592,7 @@
     tonight();
     holidays();
     offCal();
+    dayTable();
     if (fresh) openDay();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
     document.querySelectorAll("li[data-shop]").forEach(function (li) { if (badge(li, li.getAttribute("data-shop"))) n++; });

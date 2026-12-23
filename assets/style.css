@@ -628,3 +628,20 @@ html.big main,html.big .foot{zoom:1.22}
 .oc-out .tn-fl{min-width:3.4em;align-self:center}
 .oc-k{font-size:14.5px;font-weight:700}
 .oc-k.is-off{color:#8a2a22}.oc-k.is-ask{color:#5a3f06}
+
+/* 2026-12-23 연휴 특집 시간표 */
+.seollal{padding-top:6px;padding-bottom:30px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.dt-wrap{margin:14px 0 18px}
+.dt{width:100%;max-width:860px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+.dt th,.dt td{padding:9px 3px;border:1px solid var(--line);text-align:center;font-weight:600}
+.dt thead th{background:var(--night);color:var(--glow);font-size:14.5px}
+.dt thead th:first-child{width:31%}
+.dt small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.dt tbody th{padding-left:8px;text-align:left}
+.dt tbody th a{color:var(--ink)}
+.dt tbody th small{color:var(--gold-ink)}
+.dt td span{display:inline-block;font-variant-numeric:tabular-nums}
+.dt .is-open{background:#e8f2ea;color:#1d5230}.dt .is-off{color:#8a2a22;background:#fbf0ef}.dt .is-ask{color:#5a3f06;background:#fdf7e8}
+.dt thead .is-today{background:var(--gold);color:#fff}
+@media print{.top,.banner,.foot,.season-bar,.no-print,.share-row,.kakao-dlg,.sec-head::before,.page-head h1::before,.skip{display:none!important}body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dt th,.dt td{padding:5px 3px}.page-head{padding:0 0 6px}}
