@@ -419,6 +419,25 @@
     });
     box.appendChild(wrap); hero.parentNode.insertBefore(box, hero);
   }
+  // 임시 휴무 알림: 홈(외국어 포함)과 밤·주말 진료 맨 위. 오늘부터 3일 안의 assets/shopinfo.json closures 만 (디스코드 봇이 넣어요)
+  function closedNotice() {
+    var at = document.querySelector(".home-hero") || (location.pathname === "/night/" && document.querySelector(".page-head"));
+    if (!at || document.querySelector(".clo")) return;
+    var W = { ko: ["임시 휴무 안내", "오늘 쉬어요"], en: ["Temporary closures", "closed today"], zh: ["临时休息通知", "今天休息"], ja: ["臨時休業のお知らせ", "本日休業"] }[LANG];
+    var n = seoulNow(), last = addDays(n.ymd, 3);
+    var list = CLOSURES.filter(function (c) { return HOURS[c.slug] && c.from <= last && (c.to || c.from) >= n.ymd; }); if (!list.length) return;
+    var box = document.createElement("section"), wrap = document.createElement("div"), h = document.createElement("h2"), ul = document.createElement("ul");
+    box.className = "clo"; wrap.className = "wrap"; h.textContent = W[0]; box.setAttribute("aria-label", W[0]);
+    list.forEach(function (c) {
+      var pl = place(c.slug); if (!pl) return;
+      var li = document.createElement("li"), a = document.createElement("a"), t = document.createElement("span"), to = c.to || c.from;
+      a.href = pl.href; a.textContent = pl.floor + " " + pl.name;
+      t.textContent = (c.from <= n.ymd ? W[1] + (to > n.ymd ? " (~" + T.md(to) + ")" : "") : T.md(c.from) + (to !== c.from ? "~" + T.md(to) : "") + (LANG === "ko" ? "에 쉬어요" : "")) + (LANG === "ko" && c.note ? " · " + c.note : "");
+      li.appendChild(a); li.appendChild(t); ul.appendChild(li);
+    });
+    if (!ul.children.length) return;
+    wrap.appendChild(h); wrap.appendChild(ul); box.appendChild(wrap); at.parentNode.insertBefore(box, at);
+  }
   // /holidays/#d-2026-12-25 처럼 날짜로 들어오면 그날을 펼쳐요
   function openDay() {
     var d = location.hash.indexOf("#d-") === 0 && document.getElementById(location.hash.slice(1));
@@ -612,6 +631,7 @@
     shareShop();
     finder();
     var fresh = !document.querySelector(".hol");
+    closedNotice();
     holidaySoon();
     tonight();
     holidays();
@@ -653,7 +673,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   setInterval(function () {
     var was = document.body.classList.contains("only-open");
-    document.querySelectorAll(".open-now, .open-sum, .tonight, .hol-soon").forEach(function (x) { x.remove(); });
+    document.querySelectorAll(".open-now, .open-sum, .tonight, .hol-soon, .clo").forEach(function (x) { x.remove(); });
     var f = document.querySelector(".open-filter"); if (f) { document.body.classList.remove("only-open"); f.remove(); }
     run();
     var b2 = document.querySelector(".open-filter button");

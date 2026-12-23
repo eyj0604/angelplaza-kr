@@ -676,3 +676,10 @@ html.big main,html.big .foot{zoom:1.22}
 /* 2026-12-23 일본어 페이지 */
 html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;word-break:normal;line-break:strict}
 @media (max-width:420px){.top-lang .jl{display:none}html[lang="ko"] .top-chat .ic{display:none}}
+
+/* 2026-12-23 임시 휴무 알림 */
+.clo{padding:12px 0;background:#fbeceb;border-bottom:1px solid #ecc9c5}
+.clo h2{margin:0 0 2px;font-size:16px;color:#8a2a22}
+.clo ul{list-style:none;margin:0;padding:0}
+.clo li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;font-size:16px}
+.clo a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);font-weight:700}
