@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가게별 QR 스티커 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* A4 한 장에 8개. 층별 가게 페이지(/floors/)를 읽어서 그려요 */
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9e5de;color:#1c1b19;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.bar{padding:16px;text-align:center}
+.bar button{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#1b2232;color:#f2d48a;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.bar p{margin:8px 0 0;font-size:14px;color:#5d5852}
+.view{overflow-x:auto}
+.sheet{width:210mm;height:297mm;margin:0 auto 8mm;padding:8.5mm 10mm;background:#fff;display:grid;grid-template-columns:95mm 95mm;grid-template-rows:repeat(4,70mm);break-after:page}
+.sheet:last-child{break-after:auto}
+.st{border:.2mm dashed #b9ae9a;padding:4mm}
+.in{height:100%;display:grid;grid-template-columns:36mm 1fr;gap:0 4.5mm;align-items:center;padding:4mm;border:.7mm solid #b08a4f;border-radius:4mm}
+.in svg{width:36mm;height:36mm;display:block}
+.fl{display:inline-block;padding:.6mm 3mm;border-radius:9mm;background:#1b2232;color:#f2d48a;font-size:3.9mm;font-weight:800}
+.nm{margin:2mm 0 1.6mm;font-size:5.6mm;font-weight:800;line-height:1.22;letter-spacing:-.03em}
+.tx{margin:0;font-size:3.6mm;line-height:1.4;color:#3a3834}
+.ft{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:center;font-size:3.2mm;color:#5d5852}
+.ft img{height:3.4mm;width:auto}
+@media print{body{background:#fff}.bar{display:none}.view{overflow:visible}.sheet{margin:0}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">인쇄하기</button><p>A4 세로, 여백 없음, 배율 100%로 인쇄한 뒤 점선을 따라 자르세요.</p></div>
+<div class="view" id="view"></div>
+<script src="/assets/qrcode.js"></script>
+<script>
+function qr(url) {
+  var q = qrcode(0, "M"), d = "", N = "http://www.w3.org/2000/svg", s = document.createElementNS(N, "svg"), p = document.createElementNS(N, "path"); q.addData(url); q.make();
+  var n = q.getModuleCount();
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) d += "M" + (x + 2) + " " + (y + 2) + "h1v1h-1z";
+  s.setAttribute("viewBox", "0 0 " + (n + 4) + " " + (n + 4)); s.setAttribute("shape-rendering", "crispEdges"); s.setAttribute("role", "img"); s.setAttribute("aria-label", url + " QR 코드");
+  p.setAttribute("d", d); s.appendChild(p); return s;
+}
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
+  var view = document.getElementById("view"), sheet, n = 0;
+  new DOMParser().parseFromString(h, "text/html").querySelectorAll("section.floor article.shop[id]").forEach(function (a) {
+    var link = a.querySelector(".shop-acts a[href^='/floors/']"); if (!link) return; // 가게 페이지가 있는 곳만
+    if (n++ % 8 === 0) view.appendChild(sheet = el("main", "sheet"));
+    var st = el("div", "st"), box = el("div", "in"), t = el("div"), ft = el("div", "ft"), img = el("img");
+    box.appendChild(qr("https://angelplaza.kr" + link.getAttribute("href")));
+    t.appendChild(el("span", "fl", a.closest("section.floor").querySelector("h2").textContent));
+    t.appendChild(el("p", "nm", a.querySelector("h3").textContent));
+    t.appendChild(el("p", "tx", "휴대폰 카메라로 비추면 가게 정보가 나와요"));
+    img.src = "/assets/img/logo.png"; img.alt = "ANGEL PLAZA"; ft.appendChild(img); ft.appendChild(el("span", "", "angelplaza.kr"));
+    box.appendChild(t); box.appendChild(ft); st.appendChild(box); sheet.appendChild(st);
+  });
+}).catch(function () { document.getElementById("view").textContent = "가게 목록을 불러오지 못했어요. 새로고침해 주세요."; });
+</script>
+</body>
+</html>
