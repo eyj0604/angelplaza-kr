@@ -725,3 +725,6 @@ html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothi
 @media (min-width:760px){.nav-more>div{right:auto;left:0}}
 @media (max-width:480px){.nav-wrap .nav5{justify-content:space-between;gap:0}.nav5>a span{display:none}.nav5>a,.nav-more summary{padding:0 10px;font-size:15.5px}}
 @media (max-width:350px){.nav5>a,.nav-more summary{padding:0 6px;font-size:14.5px}}
+
+/* 2026-12-23 머리글 언어 링크: 손가락으로 누르기 쉽게 */
+.top-lang a{min-width:24px;justify-content:center}
