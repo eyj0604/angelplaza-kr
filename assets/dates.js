@@ -672,21 +672,26 @@
       }
     }
   }
+  // 화면이 뜬 뒤 내용이 밀리지 않게, 적어 둔 시간으로 바로 그리고 임시 휴무가 있을 때만 다시 그려요
   function start() {
-    buildMap();
+    run();
     fetch("/assets/shopinfo.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (j) { CLOSURES = (j && j.closures) || []; }, function () {})
-      .then(run, run);
+      .then(function (j) { CLOSURES = (j && j.closures) || []; if (CLOSURES.length) refresh(); }, function () {});
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  setInterval(function () {
+  function refresh() {
     var was = document.body.classList.contains("only-open");
     document.querySelectorAll(".open-now, .open-sum, .tonight, .hol-soon, .clo").forEach(function (x) { x.remove(); });
+    document.querySelectorAll("[data-holidays]").forEach(function (x) { x.textContent = ""; });
     var f = document.querySelector(".open-filter"); if (f) { document.body.classList.remove("only-open"); f.remove(); }
     run();
     var b2 = document.querySelector(".open-filter button");
     if (was && b2) { document.body.classList.add("only-open"); b2.setAttribute("aria-pressed", "true"); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  setInterval(function () {
+    if (document.querySelector("[data-holidays] .hol[open]") && CLOSURES.length === 0 && !document.querySelector(".open-now")) return; // 달력만 보는 중이면 그대로
+    refresh();
   }, 5 * 60 * 1000);
 })();
 
