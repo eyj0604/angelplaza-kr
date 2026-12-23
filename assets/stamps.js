@@ -22,6 +22,7 @@
       sm.textContent = has ? "받았어요" : x.id === today ? "오늘 받을 수 있어요" : +a.slice(0, 2) + "/" + +a.slice(3) + (a === b ? "" : "~" + +b.slice(0, 2) + "/" + +b.slice(3)); li.appendChild(sm);
       li.className = has ? "is-got" + (x.id === fresh ? " is-new" : "") : x.id === today ? "is-today" : ""; grid.appendChild(li);
     });
+    next(day, got);
     $("st-left").textContent = st ? "지금 " + st.left + "개 남았어요." : "";
     $("st-keep").hidden = !token; $("st-prize").hidden = !(st && st.prize); go.disabled = false; go.hidden = false;
     if (st && st.prize) { $("st-code").textContent = st.prize.code; $("st-prize").classList.toggle("is-used", st.prize.used); if (st.prize.used) $("st-how").textContent = "이미 상품권을 받은 번호예요. 고맙습니다."; go.hidden = true; return "도장을 다 모았어요. 축하해요!"; }
@@ -29,6 +30,17 @@
     if (got.length >= need) { go.textContent = "상품권 번호 받기"; go.onclick = function () { act("/stamp/claim"); }; return st.left ? "도장을 다 모았어요!" : SAY.sold_out; }
     if (today && today !== "memorial" && got.indexOf(today) < 0) { go.textContent = "오늘 도장 받기"; go.onclick = function () { act("/stamp/collect"); }; return "오늘 받을 도장이 있어요."; }
     go.hidden = true; return got.length ? "앞으로 " + (need - got.length) + "개 남았어요. 다음 시즌에 또 들러 주세요." : SAY.no_season;
+  }
+  function next(day, got) { // 아직 안 받은 시즌 가운데 가장 먼저 오는 날. 오늘 시즌은 빼요
+    var box = $("st-cal"), pick = window.APSeason && window.APSeason.pick, end = (st && st.end) || "2027-06-30", iso = function (ms) { return new Date(ms + 324e5).toISOString().slice(0, 10); }, id, a, b;
+    box.hidden = true; if (!pick || (st && (st.prize || !st.left || got.length >= st.need))) return;
+    var base = Date.parse(day + "T12:00:00+09:00"), now = pick(base);
+    for (var t = base + 864e5; iso(t) <= end; t += 864e5) { var x = pick(t); if (!id && x && x !== now && x !== "memorial" && got.indexOf(x) < 0) { id = x; a = iso(t); } if (id && x === id) b = iso(t); }
+    if (!id) return;
+    var name = AP_SEASONS.filter(function (s) { return s.id === id; })[0].name.replace(/^20\d\d /, ""), ko = function (d) { return +d.slice(5, 7) + "월 " + +d.slice(8) + "일"; }, only = a === b;
+    $("st-next").textContent = name + " 도장 · " + ko(a) + (only ? " 하루만" : "부터 " + ko(b) + "까지");
+    $("st-gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "엔젤프라자 도장 받는 날: " + name, dates: a.replace(/-/g, "") + "/" + iso(Date.parse(a + "T12:00:00+09:00") + 864e5).replace(/-/g, ""), details: (only ? "오늘 하루만 받을 수 있어요." : ko(b) + "까지 받을 수 있어요.") + " https://angelplaza.kr/stamps/" });
+    box.hidden = false;
   }
   function show() { $("st-msg").textContent = draw(); }
   function act(path) { $("st-go").disabled = true; return call(path).then(function (j) { fresh = j.added ? j.today : ""; st = j; show(); }).catch(fail); }

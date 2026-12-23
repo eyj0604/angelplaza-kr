@@ -23,3 +23,6 @@
 .st-rule h2{font-size:20px;margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){.st-grid .is-new img{animation:st-pop .6s ease-out}}
 @keyframes st-pop{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{transform:scale(.92)}100%{transform:none;opacity:1}}
+.st-cal{margin:22px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);text-align:center}.st-cal[hidden]{display:none}
+.st-cal h2{margin:0;font-size:19px}.st-next{margin:4px 0 14px;font-size:20px;font-weight:700}.st-cal .muted{margin:12px 0 0;font-size:15px}
+.st-cal .btn:not(.btn-dark){border:1.5px solid var(--gold)}

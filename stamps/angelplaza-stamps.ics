@@ -1,0 +1,263 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Angel Plaza//Season Stamps//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:엔젤프라자 시즌 도장
+BEGIN:VEVENT
+UID:stamp-christmas-day-2026@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:엔젤프라자 도장 받는 날: 성탄절
+DESCRIPTION:12월 25일까지 받을 수 있어요. https://angelplaza.kr
+ /stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 성탄절
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-christmas-last-2026@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:엔젤프라자 도장 받는 날: 올해 마지막 날
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 올해 마지막 날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-newyear-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:엔젤프라자 도장 받는 날: 새해
+DESCRIPTION:1월 15일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 새해
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-winter-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:엔젤프라자 도장 받는 날: 겨울
+DESCRIPTION:2월 28일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 겨울
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-seollal-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:엔젤프라자 도장 받는 날: 설날
+DESCRIPTION:2월 9일까지 받을 수 있어요. https://angelplaza.kr/s
+ tamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 설날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-valentine-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:엔젤프라자 도장 받는 날: 밸런타인데이
+DESCRIPTION:2월 14일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 밸런타인데이
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-daeboreum-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:엔젤프라자 도장 받는 날: 정월대보름
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 정월대보름
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-samil-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:엔젤프라자 도장 받는 날: 삼일절
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 삼일절
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-whiteday-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:엔젤프라자 도장 받는 날: 화이트데이
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 화이트데이
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-spring-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:엔젤프라자 도장 받는 날: 봄
+DESCRIPTION:4월 20일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 봄
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-arbor-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:엔젤프라자 도장 받는 날: 식목일
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 식목일
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-children-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:엔젤프라자 도장 받는 날: 어린이날
+DESCRIPTION:5월 5일까지 받을 수 있어요. https://angelplaza.kr/s
+ tamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 어린이날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-parents-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:엔젤프라자 도장 받는 날: 어버이날
+DESCRIPTION:5월 8일까지 받을 수 있어요. https://angelplaza.kr/s
+ tamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 어버이날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-buddha-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:엔젤프라자 도장 받는 날: 부처님오신날
+DESCRIPTION:5월 13일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 부처님오신날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-teachers-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:엔젤프라자 도장 받는 날: 스승의 날
+DESCRIPTION:오늘 하루만 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 스승의 날
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stamp-early-summer-2027@angelplaza.kr
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:엔젤프라자 도장 받는 날: 초여름
+DESCRIPTION:6월 15일까지 받을 수 있어요. https://angelplaza.kr/
+ stamps/
+URL:https://angelplaza.kr/stamps/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:엔젤프라자 도장 받는 날: 초여름
+TRIGGER:PT10H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
