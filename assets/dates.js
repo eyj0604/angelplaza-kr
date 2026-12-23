@@ -752,3 +752,9 @@ document.addEventListener("click", function (e) {
 document.addEventListener("keydown", function (e) {
   var d = e.key === "Escape" && document.querySelector(".nav-more[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); }
 });
+/* PC: 위쪽 띠가 자리를 잡을 때까지 본문을 잠깐 감춰서 글이 밀리지 않게 해요 (늦어도 1.5초 뒤에는 보여요) */
+(function () {
+  if (document.readyState !== "loading") return;
+  var r = document.documentElement, off = function () { r.classList.remove("ap-pre"); };
+  r.classList.add("ap-pre"); document.addEventListener("DOMContentLoaded", off); setTimeout(off, 1500);
+})();
