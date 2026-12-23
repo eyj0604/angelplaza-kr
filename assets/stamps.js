@@ -1,6 +1,6 @@
 /* 시즌 도장 모으기 화면. 도장과 상품권은 모두 서버가 정해요. 여기서 숫자를 바꿔도 상품권은 나오지 않아요 */
 (function () {
-  var KEY = "ap-stamp", SITEKEY = ""; // SITEKEY: 로봇 확인(Turnstile) 공개 열쇠. 실제 서버를 만들 때 넣어요
+  var KEY = "ap-stamp", SITEKEY = "0x4AAAAAAG9jkF4WfgsvxSV1"; // SITEKEY: 로봇 확인(Turnstile) 공개 열쇠.
   var live = /(^|\.)angelplaza\.kr$/.test(location.hostname), $ = function (id) { return document.getElementById(id); };
   var q = live ? "" : (location.search.match(/[?&]day=(\d{4}-\d\d-\d\d)/) || [])[1], token = null, st = null, fresh = "";
   var SAY = { closed: "지금은 행사 기간이 아니에요.", no_season: "오늘은 도장 받는 시즌이 아니에요. 다음 시즌에 만나요.", not_enough: "아직 도장이 모자라요.", sold_out: "준비한 상품권이 모두 나갔어요. 함께해 주셔서 고마워요.", robot: "사람인지 확인하지 못했어요. 다시 눌러 주세요.", slow: "너무 많이 눌렀어요. 잠시 뒤에 다시 해 주세요.", no_token: "도장 정보를 찾지 못했어요. 새로 시작해 주세요." };
