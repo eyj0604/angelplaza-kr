@@ -1,4 +1,4 @@
-var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694."}, "particles": {"type": "snow", "density": "rich"}}}];
+var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694.", "i18n": {"en": {"greeting": "Warm wishes for the season", "sub": "Thank you for visiting Angel Plaza this year."}, "zh": {"greeting": "\u795d\u60a8\u5c81\u672b\u6e29\u99a8", "sub": "\u611f\u8c22\u60a8\u4eca\u5e74\u5149\u4e34 Angel Plaza\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u3044\u5e74\u672b\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044", "sub": "\u4eca\u5e74\u3082Angel Plaza\u306b\u304a\u8d8a\u3057\u3044\u305f\u3060\u304d\u3001\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}];
 
 (function () {
   "use strict";
@@ -6,6 +6,13 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
   var KST_OFFSET = 9 * 3600 * 1000;
   var seasons = AP_SEASONS || [];
   var root = document.documentElement;
+  // 외국어 페이지에서는 ribbon.i18n 의 인사말과 아래 버튼 글을 써요. 없으면 한국어 그대로
+  var lang = (root.lang || "ko").slice(0, 2);
+  var words = {
+    en: ["Turn snow off", "Turn snow on", "Seasonal greeting"],
+    zh: ["关闭飘雪", "开启飘雪", "节日问候"],
+    ja: ["雪を止める", "雪を降らせる", "季節のごあいさつ"]
+  }[lang] || ["눈 끄기", "눈 켜기", "시즌 인사"];
 
   function pickSeason(seasons, ms) {
     var date = new Date(ms + KST_OFFSET).toISOString().slice(0, 10);
@@ -355,7 +362,7 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
   function syncSnow() {
     if (button) {
       button.setAttribute("aria-pressed", String(snowEnabled));
-      button.textContent = snowEnabled ? "눈 끄기" : "눈 켜기";
+      button.textContent = snowEnabled ? words[0] : words[1];
     }
     if (snowEnabled && !canvas) {
       var layer = document.createElement("canvas");
@@ -426,7 +433,8 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     var ribbon = document.createElement("div");
     ribbon.className = "season-ribbon";
     ribbon.setAttribute("role", "note");
-    ribbon.setAttribute("aria-label", "시즌 인사");
+    ribbon.setAttribute("aria-label", words[2]);
+    var text = (config.i18n && config.i18n[lang]) || config;
 
     var inner = document.createElement("div");
     inner.className = "wrap season-ribbon-in";
@@ -435,9 +443,9 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     var greeting = document.createElement("p");
     greeting.className = "season-greet";
     var strong = document.createElement("strong");
-    strong.textContent = config.greeting;
+    strong.textContent = text.greeting;
     var sub = document.createElement("span");
-    sub.textContent = config.sub;
+    sub.textContent = text.sub;
     greeting.appendChild(strong);
     greeting.appendChild(document.createTextNode(" "));
     greeting.appendChild(sub);
