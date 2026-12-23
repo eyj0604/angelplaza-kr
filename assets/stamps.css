@@ -1,0 +1,25 @@
+/* 시즌 도장 모으기 /stamps/ */
+.st-wrap{padding-top:22px;padding-bottom:34px}
+.st-test{padding:12px 16px;border-radius:var(--r-s);background:var(--warn-bg);color:var(--warn-ink);font-weight:700}
+.st-card{padding:26px 20px;border-radius:var(--r);background:linear-gradient(135deg,var(--night),var(--night2));color:var(--night-ink);text-align:center}
+.st-card h2{margin:0;color:var(--glow);font-size:19px}
+.st-count{margin:2px 0 10px;font-size:26px;font-weight:700}.st-count strong{font-size:56px;line-height:1.1;color:var(--glow)}
+.st-bar{max-width:420px;height:12px;margin:0 auto 14px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.st-bar i{display:block;width:0;height:100%;border-radius:99px;background:var(--glow);transition:width .5s}
+.st-card>p{margin:0 0 12px;font-size:17.5px}
+.st-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.st-card .share{min-height:52px;padding:8px 26px;background:var(--glow);color:#2a2008;font-size:18px}.st-card .share[hidden]{display:none}.st-card .share[disabled]{opacity:.6}
+.st-card .st-sub{background:transparent;color:var(--night-ink);border:1.5px solid var(--gold-l);font-size:16px}
+#st-human{display:grid;justify-content:center}
+.st-prize{margin-top:14px;padding:18px;border-radius:var(--r);background:var(--paper);color:var(--ink)}.st-prize h3{margin:0;font-size:17px}.st-prize[hidden]{display:none}
+.st-code{margin:4px 0 8px;font-size:clamp(22px,6.4vw,34px);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.st-prize.is-used .st-code{text-decoration:line-through;opacity:.5}
+.st-grid{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.st-grid li{margin:0;padding:12px 6px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--paper);text-align:center;font-size:15px;font-weight:700;line-height:1.35}
+.st-grid img{display:block;margin:0 auto 6px;filter:grayscale(1);opacity:.38}
+.st-grid small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.st-grid .is-got{border:2px solid var(--gold);background:var(--tint)}.st-grid .is-got img{filter:none;opacity:1}
+.st-grid .is-today{border:2px solid var(--gold)}
+.st-grid .is-past{opacity:.6}
+.st-rule h2{font-size:20px;margin:0 0 6px}
+@media (prefers-reduced-motion:no-preference){.st-grid .is-new img{animation:st-pop .6s ease-out}}
+@keyframes st-pop{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{transform:scale(.92)}100%{transform:none;opacity:1}}

@@ -654,7 +654,7 @@ var AP_SEASONS = [{"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "e
     box.setAttribute("aria-labelledby", "season-now");
     var big = icon(active.id, 150); big.className = "season-card-pic"; wrap.appendChild(big);
     var h = el("h2", "", text.greeting); h.id = "season-now"; copy.appendChild(h); copy.appendChild(el("p", "", text.sub));
-    if (lang === "ko") { var a = el("a", "btn btn-gold", "시즌 달력 보기"); a.href = "/seasons/"; copy.appendChild(a); }
+    if (lang === "ko") { var a = el("a", "btn btn-gold", "시즌 달력 보기"); a.href = "/seasons/"; copy.appendChild(a); var st = el("a", "btn season-stamp", "도장 모으고 상품권 받기"); st.href = "/stamps/"; copy.appendChild(st); }
     wrap.appendChild(copy);
     next.appendChild(el("h3", "", say[0]));
     comingSeasons(3).forEach(function (x) {

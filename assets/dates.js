@@ -510,6 +510,7 @@
     }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
   }
+  window.apCopy = copyText;
   // 누르면 공유 창(안 되는 브라우저는 복사). make 는 {title, text} 를 돌려줘요
   function sendBtn(label, make) {
     var b = document.createElement("button"); b.type = "button"; b.className = "share"; b.textContent = label;

@@ -175,3 +175,5 @@ html[data-season-art] .foot-in { position: relative; z-index: 1; }
 .sl small { font-size: 15px; color: var(--muted); }
 @media print { .season-card, .season-back, html[data-season-art] .bm::before, html[data-season-art] .sec-tint::after { display: none; } }
 html[data-season-art] .park-map rect[fill="#1b2232"] { fill: var(--night); }
+.season-card .season-stamp { margin: 0 6px; border: 1.5px solid var(--gold-l); background: transparent; color: var(--night-ink); }
+@media (max-width: 480px) { .season-card .btn { display: flex; justify-content: center; margin: 0 0 10px; } }
