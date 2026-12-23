@@ -1,4 +1,4 @@
-var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694.", "i18n": {"en": {"greeting": "Warm wishes for the season", "sub": "Thank you for visiting Angel Plaza this year."}, "zh": {"greeting": "\u795d\u60a8\u5c81\u672b\u6e29\u99a8", "sub": "\u611f\u8c22\u60a8\u4eca\u5e74\u5149\u4e34 Angel Plaza\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u3044\u5e74\u672b\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044", "sub": "\u4eca\u5e74\u3082Angel Plaza\u306b\u304a\u8d8a\u3057\u3044\u305f\u3060\u304d\u3001\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}];
+var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694.", "i18n": {"en": {"greeting": "Warm wishes for the season", "sub": "Thank you for visiting Angel Plaza this year."}, "zh": {"greeting": "\u795d\u60a8\u5c81\u672b\u6e29\u99a8", "sub": "\u611f\u8c22\u60a8\u4eca\u5e74\u5149\u4e34 Angel Plaza\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u3044\u5e74\u672b\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044", "sub": "\u4eca\u5e74\u3082Angel Plaza\u306b\u304a\u8d8a\u3057\u3044\u305f\u3060\u304d\u3001\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}, {"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "end": "01-15", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "sun", "greeting": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\uc5d0\uc11c \ud3b8\ud558\uac8c \uc26c\uc5b4 \uac00\uc138\uc694.", "i18n": {"en": {"greeting": "Happy New Year", "sub": "We look forward to seeing you at Angel Plaza this year."}, "zh": {"greeting": "\u65b0\u5e74\u5feb\u4e50", "sub": "\u4eca\u5e74\u4e5f\u6b22\u8fce\u60a8\u6765 Angel Plaza\u3002"}, "ja": {"greeting": "\u660e\u3051\u307e\u3057\u3066\u304a\u3081\u3067\u3068\u3046\u3054\u3056\u3044\u307e\u3059", "sub": "\u4eca\u5e74\u3082Angel Plaza\u3067\u304a\u5f85\u3061\u3057\u3066\u3044\u307e\u3059\u3002"}}}, "particles": {"type": "none"}}}, {"id": "seollal-2027", "name": "2027 \uc124\ub0a0", "start": "2027-02-01", "end": "2027-02-09", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "moon", "greeting": "\uc124\ub0a0 \uc5f0\ud734\uc5d0 \uc5ec\ub294 \uacf3 \ubcf4\uae30", "sub": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Seollal (Lunar New Year)", "sub": "Please check holiday hours before you visit."}, "zh": {"greeting": "\u6625\u8282\u5feb\u4e50", "sub": "\u6765\u4e4b\u524d\u8bf7\u5148\u67e5\u770b\u516c\u4f11\u65e5\u8425\u4e1a\u65f6\u95f4\u3002"}, "ja": {"greeting": "\u3088\u3044\u30bd\u30eb\u30e9\u30eb\uff08\u65e7\u6b63\u6708\uff09\u3092", "sub": "\u304a\u8d8a\u3057\u306e\u524d\u306b\u795d\u65e5\u306e\u6642\u9593\u3092\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044\u3002"}}, "href": "/seollal/"}, "particles": {"type": "none"}}}];
 
 (function () {
   "use strict";
@@ -443,7 +443,14 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     var greeting = document.createElement("p");
     greeting.className = "season-greet";
     var strong = document.createElement("strong");
-    strong.textContent = text.greeting;
+    if (text.href) { // href 가 있으면 인사말을 누를 수 있게
+      var link = document.createElement("a");
+      link.href = text.href;
+      link.textContent = text.greeting;
+      strong.appendChild(link);
+    } else {
+      strong.textContent = text.greeting;
+    }
     var sub = document.createElement("span");
     sub.textContent = text.sub;
     greeting.appendChild(strong);
