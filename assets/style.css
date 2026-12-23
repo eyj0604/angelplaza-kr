@@ -672,3 +672,7 @@ html.big main,html.big .foot{zoom:1.22}
 .machine:target .steps li{margin:12px 0;font-size:19px;font-weight:600}
 .sec:has(#toki:target) .pick a[href="#toki"],.sec:has(#kkugi:target) .pick a[href="#kkugi"],.sec:has(#ssogi:target) .pick a[href="#ssogi"]{background:var(--night);border-color:var(--night);color:var(--glow)}
 .sec:has(#toki:target) .pick a[href="#toki"] span,.sec:has(#kkugi:target) .pick a[href="#kkugi"] span,.sec:has(#ssogi:target) .pick a[href="#ssogi"] span{color:var(--night-ink)}
+
+/* 2026-12-23 일본어 페이지 */
+html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;word-break:normal;line-break:strict}
+@media (max-width:420px){.top-lang .jl{display:none}html[lang="ko"] .top-chat .ic{display:none}}

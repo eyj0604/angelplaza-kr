@@ -103,7 +103,7 @@
   var CLOSURES = [];
 
   var LANG = (document.documentElement.lang || "ko").slice(0, 2);
-  if (LANG !== "en" && LANG !== "zh") LANG = "ko";
+  if (LANG !== "en" && LANG !== "zh" && LANG !== "ja") LANG = "ko";
   function hm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
   var T = {
     ko: {
@@ -174,6 +174,29 @@
       map: { clinic: "诊所·医院", pharm: "药店", shop: "店铺", rest: "休息", park: "停车", lease: "招租", open: "营业中" },
       tonight: ["今晚接诊", "现在开着的诊所和药店。", ""],
       note: "按下面写的时间（韩国时间）计算。公休日可能不同。"
+    },
+    ja: {
+      t: hm,
+      day: function (k, wd) { return k === 1 ? "明日" : ["日", "月", "火", "水", "木", "金", "土"][wd] + "曜日"; },
+      md: function (y) { return (+y.slice(5, 7)) + "月" + (+y.slice(8, 10)) + "日"; },
+      open: function (w, t) { return (w === "진료" ? "診療中" : "営業中") + " · " + t + "まで"; },
+      soonClose: function (t) { return "まもなく終了 · " + t + "まで"; },
+      soonBreak: function (t) { return "まもなく休憩 · " + t + "まで"; },
+      before: function (t) { return "開店前 · " + t + "から"; },
+      lunch: function (t) { return "昼休み · " + t + "に再開"; },
+      closed: function (n) { return "本日は終了" + (n ? " · " + n.day + " " + n.t + "から" : ""); },
+      regular: function (n) { return "本日は定休日" + (n ? " · " + n.day + " " + n.t + "から" : ""); },
+      temp: function () { return "本日は臨時休業"; },
+      upcoming: function (r) { return "臨時休業の予定 · " + r; },
+      title: "ここに書いてある時間（韓国時間）で計算しています。祝日やお店の都合で変わることがあります。",
+      filter: function (c) { return "今開いているところだけ見る（" + c + "か所）"; },
+      hol: { newyear: "元日", samil: "三一節", labor: "労働節", child: "こどもの日", buddha: "釈迦誕生日", memorial: "顕忠日", consti: "制憲節", liber: "光復節", found: "開天節", hangul: "ハングルの日", xmas: "クリスマス", seol: "ソルラル（旧正月）", seolE: "ソルラル連休", chu: "チュソク（秋夕）", chuE: "チュソク連休", sub: "振替休日", etc: "祝日" },
+      date: function (y, wd) { return T.md(y) + "（" + ["日", "月", "火", "水", "木", "金", "土"][wd] + "）"; },
+      year: function (y) { return y + "年"; },
+      cal: { open: "開いているところ", ask: "お店にご確認ください", off: "休み", count: function (n) { return n + "か所オープン"; }, none: "祝日の情報はまだありません。" },
+      map: { clinic: "病院", pharm: "薬局", shop: "お店", rest: "休憩", park: "駐車場", lease: "テナント募集", open: "営業中" },
+      tonight: ["今夜診てもらえるところ", "今開いている病院と薬局です。", ""],
+      note: "下に書いてある時間（韓国時間）で計算しています。祝日は異なることがあります。"
     }
   }[LANG];
 
@@ -380,7 +403,7 @@
   // 공휴일 미리 알림: 홈(영어·중국어 포함) 맨 위. 7일 안에 공휴일이 있을 때만, 날짜와 가게 수는 공휴일 달력과 같은 계산
   function holidaySoon() {
     var hero = document.querySelector(".home-hero"); if (!hero || document.querySelector(".hol-soon")) return;
-    var W = { ko: ["다가오는 공휴일", "오늘은 공휴일이에요"], en: ["Coming public holidays", "Today is a public holiday"], zh: ["即将到来的公休日", "今天是公休日"] }[LANG];
+    var W = { ko: ["다가오는 공휴일", "오늘은 공휴일이에요"], en: ["Coming public holidays", "Today is a public holiday"], zh: ["即将到来的公休日", "今天是公休日"], ja: ["もうすぐ祝日です", "今日は祝日です"] }[LANG];
     var today = seoulNow().ymd, last = addDays(today, 7);
     var days = HOLIDAYS.filter(function (y) { return y >= today && y <= last; }); if (!days.length) return;
     var box = document.createElement("section"), wrap = document.createElement("div"), h = document.createElement("h2");
@@ -404,20 +427,20 @@
   window.addEventListener("hashchange", openDay);
   // "어디로 가면 돼요?" 상황별 찾기: 진료과·가게만 안내해요. 가게가 바뀌면 아래 목록의 영문 이름(slug)만 고쳐요
   var FIND = [
-    ["아이가 아파요", "My child is sick", "孩子不舒服", ["kids365-clinic", "pharmacy-6f"]],
-    ["귀·코·목이 불편해요", "Ear, nose or throat trouble", "耳鼻喉不舒服", ["duri-ent"]],
-    ["허리·관절이 아파요", "Back or joint pain", "腰或关节疼", ["ortho", "oriental"]],
-    ["이가 아파요", "Toothache", "牙疼", ["dental"]],
-    ["한의원에 가고 싶어요", "Korean medicine", "想看韩医", ["oriental"]],
-    ["약이 필요해요", "I need a pharmacy", "想买药", ["pharmacy-6f", "pharmacy-4f"]],
-    ["머리·피부를 가꾸고 싶어요", "Hair or skin care", "美发、美容", ["hair", "beauty"]],
-    ["장을 보고 싶어요", "Shopping", "想购物", ["lotte", "daiso"]],
-    ["쉬고 싶어요", "I want to take a break", "想休息一下", ["chilling"]]
+    ["아이가 아파요", "My child is sick", "孩子不舒服", ["kids365-clinic", "pharmacy-6f"], "子どもの具合が悪い"],
+    ["귀·코·목이 불편해요", "Ear, nose or throat trouble", "耳鼻喉不舒服", ["duri-ent"], "耳・鼻・のどがつらい"],
+    ["허리·관절이 아파요", "Back or joint pain", "腰或关节疼", ["ortho", "oriental"], "腰や関節が痛い"],
+    ["이가 아파요", "Toothache", "牙疼", ["dental"], "歯が痛い"],
+    ["한의원에 가고 싶어요", "Korean medicine", "想看韩医", ["oriental"], "韓医院に行きたい"],
+    ["약이 필요해요", "I need a pharmacy", "想买药", ["pharmacy-6f", "pharmacy-4f"], "薬がほしい"],
+    ["머리·피부를 가꾸고 싶어요", "Hair or skin care", "美发、美容", ["hair", "beauty"], "髪・肌のお手入れ"],
+    ["장을 보고 싶어요", "Shopping", "想购物", ["lotte", "daiso"], "買い物がしたい"],
+    ["쉬고 싶어요", "I want to take a break", "想休息一下", ["chilling"], "ひと休みしたい"]
   ], findAt = -1, findTel = null;
   function telOf(root, sel, slug) { var a = root.querySelector(sel.replace("%", slug) + " a[href^='tel:']"); return a && a.getAttribute("href"); }
   function finder() {
     var box = document.querySelector("[data-finder]"); if (!box) return;
-    var W = { ko: ["공휴일 시간은 가게에 물어봐 주세요", "전화하기", "가게 정보"], en: ["Please ask about public holiday hours", "Call", "Details"], zh: ["公休日时间请向店家确认", "打电话", "详情"] }[LANG];
+    var W = { ko: ["공휴일 시간은 가게에 물어봐 주세요", "전화하기", "가게 정보"], en: ["Please ask about public holiday hours", "Call", "Details"], zh: ["公休日时间请向店家确认", "打电话", "详情"], ja: ["祝日の時間はお店にご確認ください", "電話する", "詳細"] }[LANG];
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     var btns = box.querySelector(".fd-btns"), out = box.querySelector(".fd-out");
     function show() {
@@ -437,7 +460,7 @@
     }
     if (!btns.children.length) {
       FIND.forEach(function (f, i) {
-        var b = el("button", "", f[LANG === "ko" ? 0 : LANG === "en" ? 1 : 2]); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        var b = el("button", "", f[{ ko: 0, en: 1, zh: 2, ja: 4 }[LANG]]); b.type = "button"; b.setAttribute("aria-pressed", "false");
         b.addEventListener("click", function () {
           findAt = findAt === i ? -1 : i;
           [].forEach.call(btns.children, function (c, k) { c.setAttribute("aria-pressed", k === findAt ? "true" : "false"); });
@@ -535,7 +558,8 @@
     var W = {
       ko: { m: function (y, m) { return y + "년 " + m + "월"; }, wd: ["일", "월", "화", "수", "목", "금", "토"], n: function (n) { return n + "곳"; }, none: "쉬는 곳이 없어요.", off: "쉬는 곳", ask: "가게에 문의 (공휴일 시간이 확인되지 않은 곳)", prev: "이번 달", next: "다음 달" },
       en: { m: function (y, m) { return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1] + " " + y; }, wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], n: function (n) { return String(n); }, none: "Nothing is closed.", off: "Closed", ask: "Ask the shop (holiday hours not confirmed)", prev: "This month", next: "Next month" },
-      zh: { m: function (y, m) { return y + "年" + m + "月"; }, wd: ["日", "一", "二", "三", "四", "五", "六"], n: function (n) { return n + "家"; }, none: "没有休息的店。", off: "休息", ask: "请向店家确认（公休日时间未确认）", prev: "本月", next: "下个月" }
+      zh: { m: function (y, m) { return y + "年" + m + "月"; }, wd: ["日", "一", "二", "三", "四", "五", "六"], n: function (n) { return n + "家"; }, none: "没有休息的店。", off: "休息", ask: "请向店家确认（公休日时间未确认）", prev: "本月", next: "下个月" },
+      ja: { m: function (y, m) { return y + "年" + m + "月"; }, wd: ["日", "月", "火", "水", "木", "金", "土"], n: function (n) { return n + "か所"; }, none: "休みのところはありません。", off: "休み", ask: "お店にご確認ください（祝日の時間が未確認）", prev: "今月", next: "来月" }
     }[LANG];
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     function wdOf(y) { return new Date(y + "T12:00:00Z").getUTCDay(); }
@@ -647,7 +671,7 @@ window.addEventListener("beforeinstallprompt", function (e) {
 
 /* 2026-12-23 큰 글씨 보기: 왼쪽 아래 버튼. 고른 크기는 이 브라우저에 기억해요 */
 (function () {
-  var L = { ko: ["큰 글씨", "보통 글씨"], en: ["Larger text", "Normal text"], zh: ["大字", "正常字"] }[document.documentElement.lang.slice(0, 2)] || ["큰 글씨", "보통 글씨"];
+  var L = { ko: ["큰 글씨", "보통 글씨"], en: ["Larger text", "Normal text"], zh: ["大字", "正常字"], ja: ["大きい文字", "標準の文字"] }[document.documentElement.lang.slice(0, 2)] || ["큰 글씨", "보통 글씨"];
   function get() { try { return localStorage.getItem("ap-big") === "1"; } catch (e) { return false; } }
   function start() {
     if (!document.querySelector(".top") || !document.querySelector("main")) return;
