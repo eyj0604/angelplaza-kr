@@ -24,7 +24,7 @@
       var wet = w.rain > 0, tip = wet ? W.wet : w.wind >= 9 ? W.wind : worst >= 3 ? A.tip : w.temp >= 28 ? W.hot : w.temp < 8 ? W.cold : W.good;
       var lv = wet || w.wind >= 9 || worst >= 4 || w.temp <= -5 || w.temp >= 33 ? 2 : worst >= 3 || w.wind >= 6 || w.temp < 8 || w.temp >= 28 ? 1 : 0;
       var H = window.apHours ? window.apHours("chilling") : null, o = H && H.open, clock = function (m) { return Math.floor(m / 60) + ":" + ("0" + m % 60).slice(-2); };
-      box.textContent = "";
+      box.textContent = ""; box.classList.remove("is-wait");
       box.appendChild(el("span", "wx-t", W.t)); box.appendChild(el("strong", "wx-v", Math.round(w.temp) + "° " + (wet ? (snowy(w) ? W.snow : W.rain) : W.sky[w.sky] || "")));
       if (dust.length) { var d = el("span", "wx-a", ""); dust.forEach(function (x) { d.appendChild(el("span", "", x[0] + " " + A.g[x[1]])); }); box.appendChild(d); }
       if (H && !o) box.appendChild(el("b", "wx-n n2", W.shut2));
@@ -41,12 +41,15 @@
     }
     var c = null; try { c = qs ? null : JSON.parse(sessionStorage.getItem(KEEP)); } catch (e) {}
     if (c && Date.now() - c.t < 10 * 60e3) { draw(c.w, c.a); bar(c.w, c.a); return; } // 10분 안에 받은 값은 다시 부르지 않아요
+    // 답이 오기 전에 자리를 먼저 잡아서 아래 글이 밀리지 않게 해요
+    box.textContent = ""; box.appendChild(el("span", "wx-t", W.t)); box.appendChild(el("span", "wx-m", "…")); box.classList.add("is-wait"); var h0 = window.apHours && window.apHours("chilling"); box.classList.toggle("is-shut", !h0 || !h0.open || h0.min < h0.open[0] || h0.min >= h0.open[1] - 60); box.hidden = false;
+    function none() { box.hidden = true; }
     var air = Promise.race([fetch(window.AP_API + "/air" + qs).then(function (r) { return r.json(); }).catch(function () { return {}; }), new Promise(function (ok) { setTimeout(ok, 3000, {}); })]); // 늦거나 없으면 날씨만
     Promise.all([fetch(window.AP_API + "/weather" + qs).then(function (r) { return r.json(); }), air]).then(function (all) {
-      var w = all[0], a = all[1]; if (!w.ok || typeof w.temp !== "number") return;
+      var w = all[0], a = all[1]; if (!w.ok || typeof w.temp !== "number") return none();
       try { if (a.ok && !w.sample) sessionStorage.setItem(KEEP, JSON.stringify({ t: Date.now(), w: w, a: a })); } catch (e) {}
       draw(w, a); bar(w, a);
-    }).catch(function () {});
+    }).catch(none);
   }
   function stampFlag() { // 띠가 생기기 전에 시작한 분: 받은 도장을 한 번만 물어봐요
     var t; try { t = localStorage.getItem("ap-stamp"); if (!t || localStorage.getItem("ap-stamp-got") || !document.querySelector(".home-hero") || document.documentElement.lang !== "ko") return; } catch (e) { return; }
