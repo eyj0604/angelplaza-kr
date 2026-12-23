@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄용 안내 포스터 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* A4 한 장. 층별 가게 페이지(/floors/)를 읽어서 그려요. 가게가 바뀌면 다시 인쇄만 하면 돼요 */
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9e5de;color:#1c1b19;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.bar{padding:16px;text-align:center}
+.bar button{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#1b2232;color:#f2d48a;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.bar p{margin:8px 0 0;font-size:14px;color:#5d5852}
+.view{overflow-x:auto}
+.sheet{width:210mm;height:297mm;margin:0 auto;padding:13mm 14mm 11mm;background:#fff;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:.8mm solid #b08a4f}
+.head h1{margin:0;font-size:12.5mm;line-height:1.1;letter-spacing:-.03em}
+.head img{width:58mm;height:auto;margin-bottom:2mm}
+.map{list-style:none;margin:6mm 0;padding:0;flex:1;display:flex;flex-direction:column;border:.5mm solid #1b2232;border-radius:4mm;overflow:hidden}
+.map>li{flex:1 1 auto;display:grid;grid-template-columns:27mm 1fr;border-bottom:.3mm solid #d9cdb6}
+.map>li:last-child{border-bottom:0;background:#f1efec}
+.fl{display:grid;place-items:center;background:#1b2232;color:#f2d48a;font-size:7mm;font-weight:800;text-align:center;line-height:1.2}
+.fl.long{font-size:5mm}
+.un{list-style:none;margin:0;padding:2mm 5mm;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 5mm;align-content:center}
+.un li{font-size:5.3mm;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.un li:only-child{grid-column:1/-1}
+.un small{display:block;font-size:3.5mm;font-weight:600;color:#7a5c2b;letter-spacing:0}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.q{display:flex;align-items:center;gap:5mm}
+.q svg{flex:none;width:33mm;height:33mm}
+.q strong{display:block;font-size:6mm;line-height:1.25;letter-spacing:-.02em}
+.q span{display:block;margin-top:1.5mm;font-size:4mm;line-height:1.4;color:#3a3834}
+.foot{display:flex;justify-content:space-between;margin:5mm 0 0;font-size:3.8mm;color:#5d5852}
+@media print{body{background:#fff}.bar{display:none}.view{overflow:visible}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">인쇄하기</button><p>A4 세로, 여백 없음, 배경 그래픽 켜기로 인쇄해 주세요.</p></div>
+<div class="view"><main class="sheet">
+  <header class="head"><h1>층별 안내</h1><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></header>
+  <ol class="map" id="map"></ol>
+  <div class="qrs">
+    <div class="q" data-qr="https://angelplaza.kr/floors/"><p style="margin:0"><strong>지금 문 연 곳</strong><span>휴대폰 카메라로 비추면 가게별 시간과 전화번호가 나와요</span></p></div>
+    <div class="q" data-qr="https://angelplaza.kr/night/"><p style="margin:0"><strong>밤·주말 진료</strong><span>저녁이나 주말에 여는 병원과 약국을 볼 수 있어요</span></p></div>
+  </div>
+  <p class="foot"><span>경기도 의왕시 평의길 34</span><span>angelplaza.kr</span></p>
+</main></div>
+<script src="/assets/qrcode.js"></script>
+<script>
+document.querySelectorAll("[data-qr]").forEach(function (b) {
+  var q = qrcode(0, "M"); q.addData(b.getAttribute("data-qr")); q.make();
+  var n = q.getModuleCount(), d = "", s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) d += "M" + (x + 2) + " " + (y + 2) + "h1v1h-1z";
+  s.setAttribute("viewBox", "0 0 " + (n + 4) + " " + (n + 4)); s.setAttribute("shape-rendering", "crispEdges"); s.setAttribute("role", "img"); s.setAttribute("aria-label", b.getAttribute("data-qr") + " QR 코드");
+  p.setAttribute("d", d); s.appendChild(p); b.insertBefore(s, b.firstChild);
+});
+fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
+  var map = document.getElementById("map");
+  new DOMParser().parseFromString(h, "text/html").querySelectorAll("section.floor").forEach(function (f) {
+    var li = document.createElement("li"), fl = document.createElement("span"), ul = document.createElement("ul"), t = f.querySelector("h2").textContent;
+    fl.className = "fl" + (t.length > 3 ? " long" : ""); fl.textContent = t; ul.className = "un";
+    f.querySelectorAll("article.shop[id]").forEach(function (a) {
+      if (a.id.indexOf("s-lease") === 0) return;
+      var u = document.createElement("li"), c = a.querySelector(".shop-cat"), k = document.createElement("small");
+      if (c && c.firstChild) k.textContent = c.firstChild.textContent;
+      u.appendChild(k); u.appendChild(document.createTextNode(a.querySelector("h3").textContent)); ul.appendChild(u);
+    });
+    li.appendChild(fl); li.appendChild(ul); map.appendChild(li);
+  });
+}).catch(function () { document.getElementById("map").textContent = "층별 가게를 불러오지 못했어요. 새로고침해 주세요."; });
+</script>
+</body>
+</html>
