@@ -11,7 +11,7 @@
 .st-card .st-sub{background:transparent;color:var(--night-ink);border:1.5px solid var(--gold-l);font-size:16px}
 #st-human{display:grid;justify-content:center}
 .st-prize{margin-top:14px;padding:18px;border-radius:var(--r);background:var(--paper);color:var(--ink)}.st-prize h3{margin:0;font-size:17px}.st-prize[hidden]{display:none}
-.st-code{margin:4px 0 8px;font-size:clamp(22px,6.4vw,34px);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.st-code{margin:4px 0 8px;font-size:clamp(17px,5.1vw,34px);font-weight:800;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .st-prize.is-used .st-code{text-decoration:line-through;opacity:.5}
 .st-grid{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .st-grid li{margin:0;padding:12px 6px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--paper);text-align:center;font-size:15px;font-weight:700;line-height:1.35}
