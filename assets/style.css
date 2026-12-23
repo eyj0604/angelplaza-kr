@@ -600,3 +600,31 @@ html.big main,html.big .foot{zoom:1.22}
 .wrong-time{margin:8px 0 0;font-size:15px}
 .wrong-time a{display:inline-flex;align-items:center;min-height:44px}
 .wrong-time span{display:block;color:var(--ink2)}
+
+/* 2026-12-23 이번 달 쉬는 날 */
+.offcal{margin:34px 0 22px;max-width:560px}
+.offcal>h2,.offcal>h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em;scroll-margin-top:130px}
+.offcal>p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+.oc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.oc-head h3{margin:0;font-size:19px}
+.oc-head .chip{appearance:none;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.oc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.oc-wd{padding:4px 0;text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+.oc-d{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:2px 0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer}
+.oc-d small{min-height:16px;font-size:12.5px;font-weight:700;color:#8a2a22}
+.oc-d.has-off{background:#fbf0ef;border-color:#ecd0cd}
+.oc-wd.is-sun,.oc-d.is-sun{color:#b3261e}
+.oc-d:disabled{opacity:.4;cursor:default}
+.oc-d[aria-current]{border:2px solid var(--gold)}
+.oc-d[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--paper)}
+.oc-d[aria-pressed=true] small{color:var(--glow)}
+.oc-d:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.oc-out{margin:12px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.oc-out h4{margin:0 0 6px;font-size:18px}
+.oc-out p{margin:0}
+.oc-out ul{list-style:none;margin:2px 0 8px;padding:0}
+.oc-out li{display:flex;gap:10px;margin:0}
+.oc-out li a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink)}
+.oc-out .tn-fl{min-width:3.4em;align-self:center}
+.oc-k{font-size:14.5px;font-weight:700}
+.oc-k.is-off{color:#8a2a22}.oc-k.is-ask{color:#5a3f06}

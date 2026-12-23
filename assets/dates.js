@@ -492,6 +492,59 @@
     });
     q.appendChild(a); q.appendChild(note); p.parentNode.appendChild(q);
   }
+  // 이번 달 쉬는 날: 날짜를 누르면 그날 쉬는 곳이 나와요. 영업 배지와 같은 HOURS·임시 휴무로 계산
+  var offYm = "", offDay = "";
+  function offCal() {
+    var box = document.querySelector("[data-offcal]"); if (!box) return;
+    var W = {
+      ko: { m: function (y, m) { return y + "년 " + m + "월"; }, wd: ["일", "월", "화", "수", "목", "금", "토"], n: function (n) { return n + "곳"; }, none: "쉬는 곳이 없어요.", off: "쉬는 곳", ask: "가게에 문의 (공휴일 시간이 확인되지 않은 곳)", prev: "이번 달", next: "다음 달" },
+      en: { m: function (y, m) { return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1] + " " + y; }, wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], n: function (n) { return String(n); }, none: "Nothing is closed.", off: "Closed", ask: "Ask the shop (holiday hours not confirmed)", prev: "This month", next: "Next month" },
+      zh: { m: function (y, m) { return y + "年" + m + "月"; }, wd: ["日", "一", "二", "三", "四", "五", "六"], n: function (n) { return n + "家"; }, none: "没有休息的店。", off: "休息", ask: "请向店家确认（公休日时间未确认）", prev: "本月", next: "下个月" }
+    }[LANG];
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function wdOf(y) { return new Date(y + "T12:00:00Z").getUTCDay(); }
+    function find(ymd) {
+      var g = { off: [], ask: [] };
+      Object.keys(HOURS).forEach(function (s) { var r = ranges(s, ymd, wdOf(ymd)); if (r === null) g.ask.push(s); else if (!r.length) g.off.push(s); });
+      return g;
+    }
+    var today = seoulNow().ymd, cur = today.slice(0, 7), nextYm = addDays(cur + "-28", 7).slice(0, 7);
+    if (offYm !== nextYm) offYm = cur;
+    if (offDay.slice(0, 7) !== offYm || offDay < today) offDay = offYm === cur ? today : offYm + "-01";
+    function draw(focus) {
+      box.textContent = "";
+      var head = el("div", "oc-head"), sw = el("button", "chip", offYm === cur ? W.next : W.prev); sw.type = "button";
+      head.appendChild(el("h3", "", W.m(+offYm.slice(0, 4), +offYm.slice(5)))); head.appendChild(sw); box.appendChild(head);
+      sw.addEventListener("click", function () { offYm = offYm === cur ? nextYm : cur; offDay = offYm === cur ? today : offYm + "-01"; draw("sw"); });
+      var grid = el("div", "oc-grid"), first = offYm + "-01", i, d;
+      W.wd.forEach(function (w, k) { grid.appendChild(el("span", "oc-wd" + (k === 0 ? " is-sun" : ""), w)); });
+      for (i = 0; i < wdOf(first); i++) grid.appendChild(el("span"));
+      for (d = first; d.slice(0, 7) === offYm; d = addDays(d, 1)) (function (ymd) {
+        var g = find(ymd), b = el("button", "oc-d"), hol = HOLIDAYS.indexOf(ymd) >= 0; b.type = "button";
+        if (hol || wdOf(ymd) === 0) b.className += " is-sun";
+        if (ymd < today) { b.disabled = true; } else if (g.off.length) b.className += " has-off";
+        b.setAttribute("aria-pressed", ymd === offDay ? "true" : "false");
+        b.setAttribute("aria-label", T.date(ymd, wdOf(ymd)) + ", " + W.off + " " + W.n(g.off.length));
+        if (ymd === today) b.setAttribute("aria-current", "date");
+        b.appendChild(el("span", "", String(+ymd.slice(8)))); b.appendChild(el("small", "", ymd >= today && g.off.length ? W.n(g.off.length) : ""));
+        b.addEventListener("click", function () { offDay = ymd; draw(ymd); });
+        b.setAttribute("data-d", ymd); grid.appendChild(b);
+      })(d);
+      box.appendChild(grid);
+      var out = el("div", "oc-out"), g = find(offDay), hn = HOLIDAYS.indexOf(offDay) >= 0 ? " " + T.hol[HOLNAME[offDay] || HOLFIX[offDay.slice(5)] || "etc"] : "";
+      out.setAttribute("aria-live", "polite"); out.appendChild(el("h4", "", T.date(offDay, wdOf(offDay)) + hn));
+      if (!g.off.length && !g.ask.length) out.appendChild(el("p", "", W.none));
+      ["off", "ask"].forEach(function (k) {
+        if (!g[k].length) return;
+        out.appendChild(el("p", "oc-k is-" + k, W[k])); var ul = el("ul");
+        g[k].forEach(function (s) { var pl = place(s), li, a; if (!pl) return; li = el("li"); a = el("a", "", pl.name); a.href = pl.href; li.appendChild(el("span", "tn-fl", pl.floor)); li.appendChild(a); ul.appendChild(li); });
+        out.appendChild(ul);
+      });
+      box.appendChild(out);
+      if (focus) { var f = focus === "sw" ? sw : grid.querySelector('[data-d="' + focus + '"]'); if (f) f.focus({ preventScroll: true }); }
+    }
+    draw();
+  }
   function run() {
     var n = 0;
     buildMap();
@@ -502,6 +555,7 @@
     holidaySoon();
     tonight();
     holidays();
+    offCal();
     if (fresh) openDay();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
     document.querySelectorAll("li[data-shop]").forEach(function (li) { if (badge(li, li.getAttribute("data-shop"))) n++; });
