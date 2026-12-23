@@ -535,3 +535,11 @@
     if (was && b2) { document.body.classList.add("only-open"); b2.setAttribute("aria-pressed", "true"); }
   }, 5 * 60 * 1000);
 })();
+
+/* 2026-12-23 휴대폰 홈 화면에 두기: 브라우저가 바로 추가를 지원하면 버튼을 보여 줘요 */
+window.addEventListener("beforeinstallprompt", function (e) {
+  var d = document.querySelector(".addhome"); if (!d) return;
+  e.preventDefault();
+  var b = d.querySelector("button"); b.parentNode.hidden = false;
+  b.onclick = function () { e.prompt(); b.parentNode.hidden = true; };
+});
