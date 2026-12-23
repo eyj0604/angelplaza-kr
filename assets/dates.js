@@ -402,10 +402,67 @@
     if (d) { d.open = true; d.scrollIntoView(); }
   }
   window.addEventListener("hashchange", openDay);
+  // "어디로 가면 돼요?" 상황별 찾기: 진료과·가게만 안내해요. 가게가 바뀌면 아래 목록의 영문 이름(slug)만 고쳐요
+  var FIND = [
+    ["아이가 아파요", "My child is sick", "孩子不舒服", ["kids365-clinic", "pharmacy-6f"]],
+    ["귀·코·목이 불편해요", "Ear, nose or throat trouble", "耳鼻喉不舒服", ["duri-ent"]],
+    ["허리·관절이 아파요", "Back or joint pain", "腰或关节疼", ["ortho", "oriental"]],
+    ["이가 아파요", "Toothache", "牙疼", ["dental"]],
+    ["한의원에 가고 싶어요", "Korean medicine", "想看韩医", ["oriental"]],
+    ["약이 필요해요", "I need a pharmacy", "想买药", ["pharmacy-6f", "pharmacy-4f"]],
+    ["머리·피부를 가꾸고 싶어요", "Hair or skin care", "美发、美容", ["hair", "beauty"]],
+    ["장을 보고 싶어요", "Shopping", "想购物", ["lotte", "daiso"]],
+    ["쉬고 싶어요", "I want to take a break", "想休息一下", ["chilling"]]
+  ], findAt = -1, findTel = null;
+  function telOf(root, sel, slug) { var a = root.querySelector(sel.replace("%", slug) + " a[href^='tel:']"); return a && a.getAttribute("href"); }
+  function finder() {
+    var box = document.querySelector("[data-finder]"); if (!box) return;
+    var W = { ko: ["공휴일 시간은 가게에 물어봐 주세요", "전화하기", "가게 정보"], en: ["Please ask about public holiday hours", "Call", "Details"], zh: ["公休日时间请向店家确认", "打电话", "详情"] }[LANG];
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    var btns = box.querySelector(".fd-btns"), out = box.querySelector(".fd-out");
+    function show() {
+      out.textContent = ""; if (findAt < 0) return;
+      var list = FIND[findAt][3].map(function (slug, i) {
+        var st = status(slug); return { slug: slug, st: st, i: i, on: st && (st.cls === "is-open" || st.cls === "is-soon") ? 0 : 1 };
+      }).sort(function (a, b) { return a.on - b.on || a.i - b.i; });
+      list.forEach(function (x) {
+        var pl = place(x.slug); if (!pl) return;
+        var li = el("li"), acts = el("p", "fd-acts"), tel = LANG === "ko" ? findTel && findTel[x.slug] : telOf(document, "#s-%", x.slug), a;
+        var nm = el("p", "fd-name"); nm.appendChild(el("span", "tn-fl", pl.floor)); nm.appendChild(el("strong", "", pl.name)); li.appendChild(nm);
+        li.appendChild(el("p", "fd-st " + (x.st ? x.st.cls : ""), x.st ? x.st.text : W[0]));
+        if (tel) { a = el("a", "chip", W[1]); a.href = tel; a.setAttribute("aria-label", pl.name + " " + W[1]); acts.appendChild(a); }
+        a = el("a", "chip", W[2]); a.href = pl.href; a.setAttribute("aria-label", pl.name + " " + W[2]); acts.appendChild(a);
+        li.appendChild(acts); out.appendChild(li);
+      });
+    }
+    if (!btns.children.length) {
+      FIND.forEach(function (f, i) {
+        var b = el("button", "", f[LANG === "ko" ? 0 : LANG === "en" ? 1 : 2]); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          findAt = findAt === i ? -1 : i;
+          [].forEach.call(btns.children, function (c, k) { c.setAttribute("aria-pressed", k === findAt ? "true" : "false"); });
+          show();
+          // 한국어 홈에는 전화번호가 없어서 층별 가게 페이지에서 한 번만 읽어 와요
+          if (LANG === "ko" && !findTel) {
+            findTel = {};
+            fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
+              var d = new DOMParser().parseFromString(h, "text/html");
+              Object.keys(HOURS).forEach(function (s) { findTel[s] = telOf(d, "#s-%", s); });
+              show();
+            }).catch(function () { findTel = null; });
+          }
+        });
+        btns.appendChild(b);
+      });
+      box.hidden = false;
+    }
+    show();
+  }
   function run() {
     var n = 0;
     buildMap();
     markMap();
+    finder();
     var fresh = !document.querySelector(".hol");
     holidaySoon();
     tonight();
