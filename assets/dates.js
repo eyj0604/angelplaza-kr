@@ -624,6 +624,13 @@
     }
     draw();
   }
+  // <a data-copy="문구"> : 문구를 복사하고 링크(카톡 채팅)를 열어요. 문구의 | 는 줄바꿈
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-copy]"); if (!a) return;
+    var note = a.parentNode.querySelector(".copy-note");
+    if (!note) { note = document.createElement("span"); note.className = "copy-note"; note.setAttribute("role", "status"); a.parentNode.appendChild(note); }
+    copyText(a.getAttribute("data-copy").split("|").join("\n"), function (ok) { note.textContent = ok ? "문구를 복사했어요. 채팅창에 붙여 넣고 채워 주세요." : "복사하지 못했어요. 아래 내용을 채팅창에 직접 적어 주세요."; });
+  });
   function run() {
     var n = 0;
     buildMap();

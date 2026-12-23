@@ -44,9 +44,11 @@ function qr(url) {
 }
 function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
 fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
-  var view = document.getElementById("view"), sheet, n = 0;
+  var view = document.getElementById("view"), sheet, n = 0, only = new URLSearchParams(location.search).get("shop"); // ?shop=hair 면 그 가게만 8장
   new DOMParser().parseFromString(h, "text/html").querySelectorAll("section.floor article.shop[id]").forEach(function (a) {
     var link = a.querySelector(".shop-acts a[href^='/floors/']"); if (!link) return; // 가게 페이지가 있는 곳만
+    if (only && a.id !== "s-" + only) return;
+    for (var k = 0; k < (only ? 8 : 1); k++) {
     if (n++ % 8 === 0) view.appendChild(sheet = el("main", "sheet"));
     var st = el("div", "st"), box = el("div", "in"), t = el("div"), ft = el("div", "ft"), img = el("img");
     box.appendChild(qr("https://angelplaza.kr" + link.getAttribute("href")));
@@ -55,6 +57,7 @@ fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
     t.appendChild(el("p", "tx", "휴대폰 카메라로 비추면 가게 정보가 나와요"));
     img.src = "/assets/img/logo.png"; img.alt = "ANGEL PLAZA"; ft.appendChild(img); ft.appendChild(el("span", "", "angelplaza.kr"));
     box.appendChild(t); box.appendChild(ft); st.appendChild(box); sheet.appendChild(st);
+    }
   });
 }).catch(function () { document.getElementById("view").textContent = "가게 목록을 불러오지 못했어요. 새로고침해 주세요."; });
 </script>

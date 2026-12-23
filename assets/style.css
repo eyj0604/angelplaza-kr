@@ -683,3 +683,13 @@ html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothi
 .clo ul{list-style:none;margin:0;padding:0}
 .clo li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;font-size:16px}
 .clo a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);font-weight:700}
+
+/* 2026-12-23 입주 가게 안내 */
+.fs{list-style:none;margin:22px 0;padding:0;display:grid;gap:12px}
+.fs li{padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.fs h2,.fs-st h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.fs p{margin:0 0 10px}
+.fs .copy-form{margin:0;padding:10px 14px;border-radius:var(--r-s);background:var(--tint);font-size:15px;color:var(--ink2)}
+.copy-note{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#215c36}
+.fs-st{margin:0 0 18px}
+@media (min-width:760px){.fs{grid-template-columns:1fr 1fr}}
