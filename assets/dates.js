@@ -125,6 +125,7 @@
       date: function (y, wd) { return (+y.slice(5, 7)) + "월 " + (+y.slice(8, 10)) + "일(" + ["일", "월", "화", "수", "목", "금", "토"][wd] + ")"; },
       year: function (y) { return y + "년"; },
       cal: { open: "여는 곳", ask: "가게에 문의", off: "쉬는 곳", count: function (n) { return "여는 곳 " + n + "곳"; }, none: "아직 올라온 공휴일이 없어요." },
+      map: { clinic: "병원", pharm: "약국", shop: "가게", rest: "쉼터", park: "주차", lease: "임대", open: "지금 열림" },
       tonight: ["오늘 밤 진료", "지금 문 연 병원과 약국이에요.", '<a class="text-link" href="/night/">밤·주말 진료 전체 보기</a>'],
       note: '시간을 적어 둔 가게만 계산해요. 공휴일은 다를 수 있어요. <a class="text-link" href="/night/">밤·주말 진료 보기</a>'
     },
@@ -147,6 +148,7 @@
       date: function (y, wd) { return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wd] + ", " + T.md(y); },
       year: function (y) { return y; },
       cal: { open: "Open", ask: "Ask the shop", off: "Closed", count: function (n) { return n + " open"; }, none: "No public holidays listed yet." },
+      map: { clinic: "Clinic", pharm: "Pharmacy", shop: "Shop", rest: "Relax", park: "Parking", lease: "For lease", open: "Open now" },
       tonight: ["Open tonight", "Clinics and pharmacies open right now.", ""],
       note: "Worked out from the hours listed below, in Korea time. Public holidays may differ."
     },
@@ -169,6 +171,7 @@
       date: function (y, wd) { return T.md(y) + "（" + ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][wd] + "）"; },
       year: function (y) { return y + "年"; },
       cal: { open: "营业·接诊", ask: "请向店家确认", off: "休息", count: function (n) { return n + "家营业"; }, none: "还没有公休日信息。" },
+      map: { clinic: "诊所·医院", pharm: "药店", shop: "店铺", rest: "休息", park: "停车", lease: "招租", open: "营业中" },
       tonight: ["今晚接诊", "现在开着的诊所和药店。", ""],
       note: "按下面写的时间（韩国时间）计算。公休日可能不同。"
     }
@@ -322,8 +325,62 @@
     box.innerHTML = '<div class="wrap"><div class="tn-head"><h2>' + T.tonight[0] + "</h2><p>" + T.tonight[1] + "</p>" + T.tonight[2] + "</div></div>";
     box.firstChild.appendChild(ul); hero.parentNode.insertBefore(box, hero);
   }
+  // 건물 안내도: 이 페이지의 층별 가게 카드(영어·중국어는 목록)를 읽어서 그려요. 가게가 바뀌면 저절로 따라가요
+  function mapKind(id, cat) {
+    var spec = HOURS[id];
+    if (id.indexOf("lease") === 0) return "lease";
+    if (id === "parking") return "park";
+    if (id === "chilling" || id === "garden") return "rest";
+    if (spec && spec.word === "진료" || id.indexOf("kids365") === 0) return "clinic";
+    if (spec && spec.cat === "약국" || /약국/.test(cat)) return "pharm";
+    return /과$|과 |의원|병원|병동/.test(cat) ? "clinic" : "shop";
+  }
+  function buildMap() {
+    var box = document.querySelector("[data-bmap]"); if (!box || box.querySelector(".bm-row")) return;
+    var rows = [], used = {};
+    function add(floor, id, name, cat) {
+      var r = rows[rows.length - 1];
+      if (!r || r.floor !== floor) rows.push(r = { floor: floor, units: [] });
+      r.units.push({ id: id, name: name, kind: mapKind(id, cat) });
+    }
+    document.querySelectorAll("section.floor article.shop[id^='s-']").forEach(function (a) {
+      var c = a.querySelector(".shop-cat");
+      add(a.closest("section.floor").querySelector("h2").textContent, a.id.slice(2), a.querySelector("h3").textContent, c ? c.textContent : "");
+    });
+    if (!rows.length) document.querySelectorAll(".i18n-list li[id^='s-']").forEach(function (li) {
+      add(li.querySelector(".fl").textContent, li.id.slice(2), li.querySelector("strong").textContent, "");
+    });
+    if (!rows.length) return;
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    var ol = el("ol", "bm");
+    rows.forEach(function (r) {
+      var li = el("li", "bm-row"), ul = el("ul", "bm-units");
+      if (r.units.some(function (u) { return u.id === "chilling" || u.id === "garden"; })) li.className += " is-roof";
+      if (r.units.some(function (u) { return u.id === "parking"; })) li.className += " is-under";
+      li.appendChild(el("span", "bm-fl", r.floor));
+      r.units.forEach(function (u) {
+        var it = el("li"), a = el("a", "bm-u k-" + u.kind); used[u.kind] = 1;
+        a.href = "#s-" + u.id; a.setAttribute("data-st", u.id);
+        a.appendChild(el("span", "bm-k", T.map[u.kind])); a.appendChild(el("span", "bm-n", u.name));
+        it.appendChild(a); ul.appendChild(it);
+      });
+      li.appendChild(ul); ol.appendChild(li);
+    });
+    // "지금 연 곳만 보기"로 숨은 카드도 안내도에서 누르면 보이게
+    ol.addEventListener("click", function () { var b = document.querySelector(".open-filter button[aria-pressed='true']"); if (b) b.click(); });
+    box.appendChild(ol); box.hidden = false;
+  }
+  function markMap() {
+    document.querySelectorAll(".bm-u").forEach(function (a) {
+      var old = a.querySelector(".bm-st"), st = status(a.getAttribute("data-st")); if (old) old.remove();
+      if (!st || (st.cls !== "is-open" && st.cls !== "is-soon")) return;
+      var e = document.createElement("span"); e.className = "bm-st"; e.textContent = T.map.open; a.appendChild(e);
+    });
+  }
   function run() {
     var n = 0;
+    buildMap();
+    markMap();
     tonight();
     holidays();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
@@ -352,6 +409,7 @@
     }
   }
   function start() {
+    buildMap();
     fetch("/assets/shopinfo.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { CLOSURES = (j && j.closures) || []; }, function () {})
