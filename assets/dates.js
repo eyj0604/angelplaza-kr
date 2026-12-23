@@ -403,6 +403,29 @@
     });
   }
   // 공휴일 미리 알림: 홈(영어·중국어 포함) 맨 위. 7일 안에 공휴일이 있을 때만, 날짜와 가게 수는 공휴일 달력과 같은 계산
+  window.apHours = function (slug) { // 오늘 여는 시간(분). 옥상 날씨 상자가 써요
+    var n = seoulNow(), r = ranges(slug, n.ymd, n.wd); return { min: n.min, ymd: n.ymd, open: r && r.length ? r[0] : null };
+  };
+  // 홈 위쪽 "오늘" 띠: 도장 받는 날(여기)과 공기·비·눈(api.js)이 같이 써요
+  window.apToday = function (cls, text, href, onClose) {
+    var hero = document.querySelector(".home-hero"); if (!hero) return;
+    var box = document.querySelector(".td-bar"); if (!box) { box = document.createElement("section"); box.className = "td-bar"; box.setAttribute("aria-label", { ko: "오늘 알림", en: "Today", zh: "今日提示", ja: "今日のお知らせ" }[LANG]); hero.parentNode.insertBefore(box, document.querySelector(".hol-soon") || hero); }
+    var old = box.querySelector("." + cls); if (old) old.remove();
+    var row = document.createElement("div"), t = document.createElement(href ? "a" : "p"); row.className = "wrap " + cls; t.className = "td-t"; t.textContent = text; if (href) t.href = href; row.appendChild(t);
+    if (onClose) { var b = document.createElement("button"); b.type = "button"; b.textContent = "닫기"; b.setAttribute("aria-label", text + " 닫기"); b.addEventListener("click", function () { onClose(); row.remove(); if (!box.children.length) box.remove(); }); row.appendChild(b); }
+    if (cls === "td-wx") box.insertBefore(row, box.firstChild); else box.appendChild(row);
+  };
+  window.apStampToday = function () { // 받을 도장이 있는 날만. 이미 받았거나 닫았으면 안 보여요
+    if (LANG !== "ko" || !document.querySelector(".home-hero") || !window.APSeason || !window.AP_SEASONS) return;
+    var END = "2027-06-30", LATE = "2027-03-01", day = seoulNow().ymd, at = function (d) { return Date.parse(d + "T12:00:00+09:00"); }, token, got = null, hide;
+    if (day < "2026-12-23" || day > END) return;
+    try { token = localStorage.getItem("ap-stamp"); got = JSON.parse(localStorage.getItem("ap-stamp-got") || "null"); hide = localStorage.getItem("ap-stamp-hide"); } catch (e) { return; }
+    if (token ? !got || got.done : day >= LATE) return; // LATE 부터 새로 시작하면 10개를 모을 수 없어서 권하지 않아요
+    var id = window.APSeason.pick(at(day)); if (!id || id === "memorial" || hide === id || (token && got.s.indexOf(id) >= 0)) return;
+    var last = day, n = day; while (n < END) { n = addDays(n, 1); if (window.APSeason.pick(at(n)) === id) last = n; }
+    var name = AP_SEASONS.filter(function (s) { return s.id === id; })[0].name.replace(/^20\d\d /, "");
+    window.apToday("td-st", name + " 도장 받는 날이에요 · " + (last === day ? "오늘까지" : +last.slice(5, 7) + "월 " + +last.slice(8) + "일까지"), "/stamps/", function () { try { localStorage.setItem("ap-stamp-hide", id); } catch (e) {} });
+  };
   function holidaySoon() {
     var hero = document.querySelector(".home-hero"); if (!hero || document.querySelector(".hol-soon")) return;
     var W = { ko: ["다가오는 공휴일", "오늘은 공휴일이에요"], en: ["Coming public holidays", "Today is a public holiday"], zh: ["即将到来的公休日", "今天是公休日"], ja: ["もうすぐ祝日です", "今日は祝日です"] }[LANG];
@@ -643,6 +666,7 @@
     var fresh = !document.querySelector(".hol");
     closedNotice();
     holidaySoon();
+    window.apStampToday();
     tonight();
     holidays();
     offCal();

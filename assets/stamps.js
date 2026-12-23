@@ -42,7 +42,8 @@
     $("st-gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "엔젤프라자 도장 받는 날: " + name, dates: a.replace(/-/g, "") + "/" + iso(Date.parse(a + "T12:00:00+09:00") + 864e5).replace(/-/g, ""), details: (only ? "오늘 하루만 받을 수 있어요." : ko(b) + "까지 받을 수 있어요.") + " https://angelplaza.kr/stamps/" });
     box.hidden = false;
   }
-  function show() { $("st-msg").textContent = draw(); }
+  function keep() { try { if (st && token) localStorage.setItem("ap-stamp-got", JSON.stringify({ s: st.stamps, done: !!st.prize || !st.left })); else if (!token) localStorage.removeItem("ap-stamp-got"); } catch (e) {} } // 홈의 도장 띠가 읽어요
+  function show() { keep(); $("st-msg").textContent = draw(); }
   function act(path) { $("st-go").disabled = true; return call(path).then(function (j) { fresh = j.added ? j.today : ""; st = j; show(); }).catch(fail); }
   function begin() {
     $("st-go").disabled = true;

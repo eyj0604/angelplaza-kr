@@ -737,3 +737,15 @@ html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothi
 .wx-m{font-size:16.5px}
 .wx-a{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:16.5px;font-weight:700}
 .wx small{font-size:13px;opacity:.8}
+.wx-n{justify-self:start;margin:6px 0 0;font-size:18px}.wx-n.n0{color:#a9e2b4}.wx-n.n1{color:var(--glow)}.wx-n.n2{color:#f3b9a8}
+.wx-h{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 6px}.wx-h>span{display:grid;justify-items:center;min-width:56px;padding:6px 8px;border-radius:var(--r-s);background:rgba(255,255,255,.08)}.wx-h small{font-size:13px;opacity:.9}.wx-h b{font-size:17px}
+.wx .wx-t:not(:first-child){margin-top:8px}
+
+/* 2026-12-23 홈 위쪽 오늘 띠 */
+.td-bar{background:var(--tint);border-bottom:1px solid var(--line);color:var(--ink)}
+.td-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.td-bar .wrap+.wrap{border-top:1px solid var(--line)}
+.td-t{margin:0;padding:10px 0;color:inherit;font-size:16px;font-weight:700;line-height:1.4}
+a.td-t{text-decoration:underline;text-underline-offset:3px}
+.td-wx .td-t::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--warn-ink);color:#fff;font-size:14px}
+.td-bar button{flex:none;min-width:52px;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
