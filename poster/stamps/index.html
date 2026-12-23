@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄용 시즌 도장 포스터 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/poster.css">
+<style>
+.sheet{padding:14mm 14mm 10mm;background:linear-gradient(170deg,#1b2232,#2b3a63);color:#f5f1e8;text-align:center}
+.logo{align-self:center;padding:2.5mm 6mm;border-radius:99mm;background:#fffdf8}.logo img{display:block;width:44mm}
+h1{margin-top:7mm;font-size:21mm;line-height:1.1;letter-spacing:-.05em;color:#f2d48a}
+.lead{margin-top:4mm;font-size:8.6mm;font-weight:700;line-height:1.35;letter-spacing:-.03em}
+.ic{list-style:none;margin:7mm 0 0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:2mm}
+.ic li{font-size:3.5mm;font-weight:600;letter-spacing:-.04em;white-space:nowrap}.ic img{display:block;width:19mm;height:19mm;margin:0 auto 1.5mm;padding:2mm;border-radius:50%;background:#f8f2e4}
+.card{flex:1;display:grid;grid-template-columns:72mm 1fr;align-items:center;gap:8mm;margin:7mm 0 6mm;padding:7mm 8mm;border-radius:7mm;background:#fffdf8;color:#1c1b19;text-align:left}
+.q{display:block}.q>svg{display:block;width:72mm;height:72mm}.q p{text-align:center;font-size:5.4mm;font-weight:800;letter-spacing:-.03em}
+.how{list-style:none;counter-reset:s;display:grid;gap:6mm}.how li{counter-increment:s;display:flex;gap:4mm;font-size:6.6mm;font-weight:700;line-height:1.35;letter-spacing:-.03em}
+.how li::before{content:counter(s);flex:none;display:grid;place-items:center;width:11mm;height:11mm;border-radius:50%;background:#1b2232;color:#f2d48a;font-size:6mm;font-weight:800}
+.note{list-style:none;margin:0;padding:0;display:grid;gap:1.4mm;font-size:4.7mm;font-weight:500;line-height:1.4;letter-spacing:-.02em}.note strong{color:#f2d48a}
+.foot{color:#d9d3c6}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">인쇄하기</button><p>A4 세로, 여백 없음, 배경 그래픽 켜기로 인쇄해 주세요. 3월부터 새로 시작하면 10개를 모을 수 없으니 2월 28일이 지나면 떼어 주세요.</p></div>
+<div class="view"><main class="sheet">
+<p class="logo"><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></p>
+<h1>시즌 도장 모으기</h1>
+<p class="lead">도장 10개를 모으면<br>다이소 상품권 1만 원을 드려요</p>
+<ul class="ic"><li><img src="/assets/season/icon-newyear.svg" alt="">새해</li><li><img src="/assets/season/icon-seollal-2027.svg" alt="">설날</li><li><img src="/assets/season/icon-valentine.svg" alt="">밸런타인데이</li><li><img src="/assets/season/icon-spring.svg" alt="">봄</li><li><img src="/assets/season/icon-children.svg" alt="">어린이날</li><li><img src="/assets/season/icon-parents.svg" alt="">어버이날</li><li><img src="/assets/season/icon-teachers.svg" alt="">스승의 날</li><li><img src="/assets/season/icon-early-summer.svg" alt="">초여름</li></ul>
+<section class="card"><div class="q" data-qr="https://angelplaza.kr/stamps/"><p>카메라로 비추세요</p></div>
+<ol class="how"><li>QR을 찍고 [시작하고 첫 도장 받기]를 눌러요.</li><li>새 시즌이 되면 다시 들어와 도장을 받아요.</li><li>10개를 모으면 상품권 번호가 나와요. 카카오톡 채널로 알려 주세요.</li></ol></section>
+<ul class="note"><li><strong>2027년 2월 28일까지 시작해야</strong> 10개를 모을 수 있어요. 행사는 6월 30일까지예요.</li><li>상품권은 <strong>모두 10장</strong>, 한 분께 하나예요. 다 나가면 끝나요.</li><li>이름과 전화번호는 받지 않아요. 다이소가 아니라 엔젤프라자가 여는 행사예요.</li></ul>
+<p class="foot"><span>경기도 의왕시 평의길 34</span><span>angelplaza.kr/stamps</span></p>
+</main></div>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/poster.js"></script>
+</body>
+</html>
