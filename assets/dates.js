@@ -458,6 +458,14 @@
     }
     show();
   }
+  function copyText(text, done) {
+    function old() {
+      var t = document.createElement("textarea"), ok = false; t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      t.remove(); done(ok);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
+  }
   // 가게 페이지의 "가게 정보 보내기": 카드에 적힌 전화·시간을 그대로 묶어서 공유(안 되는 브라우저는 복사)
   function shareShop() {
     var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/), card = m && document.querySelector("#info ~ article.shop"), h1 = document.querySelector("h1");
@@ -472,15 +480,17 @@
       });
       var text = ["[엔젤프라자] " + name + (floor ? " (" + floor + ")" : "")].concat(lines, "주소: 경기도 의왕시 평의길 34", "https://angelplaza.kr/floors/" + m[1] + "/").join("\n");
       function done(ok) { b.textContent = ok ? "복사했어요. 카톡이나 문자에 붙여 넣으세요" : "복사하지 못했어요"; setTimeout(function () { b.textContent = "가게 정보 보내기"; }, 4000); }
-      function old() {
-        var t = document.createElement("textarea"), ok = false; t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
-        try { ok = document.execCommand("copy"); } catch (e) {}
-        t.remove(); done(ok);
-      }
-      function copy() { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old(); }
-      if (navigator.share) navigator.share({ title: name, text: text }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+      if (navigator.share) navigator.share({ title: name, text: text }).catch(function (e) { if (e.name !== "AbortError") copyText(text, done); }); else copyText(text, done);
     });
     var p = document.createElement("p"); p.className = "share-row"; p.setAttribute("aria-live", "polite"); p.appendChild(b); (card.querySelector(".shop-body") || card).appendChild(p);
+    // "시간이 달라요": 문구를 복사하고 카카오톡 채널 채팅을 열어요. 시간이 적힌 가게만
+    if (!HOURS[m[1]]) return;
+    var q = document.createElement("p"), a = document.createElement("a"), note = document.createElement("span");
+    q.className = "wrong-time"; q.setAttribute("aria-live", "polite"); a.className = "text-link"; a.href = "https://pf.kakao.com/_gmHNX/chat"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "시간이 달라요, 알려 주기";
+    a.addEventListener("click", function () {
+      copyText("[시간이 달라요] " + h1.textContent.trim() + "\n실제 시간: ", function (ok) { note.textContent = ok ? "문구를 복사했어요. 채팅창에 붙여 넣고 실제 시간을 적어 주세요." : "채팅창에 가게 이름과 실제 시간을 적어 주세요."; });
+    });
+    q.appendChild(a); q.appendChild(note); p.parentNode.appendChild(q);
   }
   function run() {
     var n = 0;

@@ -595,3 +595,8 @@ html.big main,html.big .foot{zoom:1.22}
 .big-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .foot{padding-bottom:76px}
 @media print{.big-btn{display:none}}
+
+/* 2026-12-23 시간이 달라요 */
+.wrong-time{margin:8px 0 0;font-size:15px}
+.wrong-time a{display:inline-flex;align-items:center;min-height:44px}
+.wrong-time span{display:block;color:var(--ink2)}
