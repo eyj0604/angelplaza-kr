@@ -377,12 +377,40 @@
       var e = document.createElement("span"); e.className = "bm-st"; e.textContent = T.map.open; a.appendChild(e);
     });
   }
+  // 공휴일 미리 알림: 홈(영어·중국어 포함) 맨 위. 7일 안에 공휴일이 있을 때만, 날짜와 가게 수는 공휴일 달력과 같은 계산
+  function holidaySoon() {
+    var hero = document.querySelector(".home-hero"); if (!hero || document.querySelector(".hol-soon")) return;
+    var W = { ko: ["다가오는 공휴일", "오늘은 공휴일이에요"], en: ["Coming public holidays", "Today is a public holiday"], zh: ["即将到来的公休日", "今天是公休日"] }[LANG];
+    var today = seoulNow().ymd, last = addDays(today, 7);
+    var days = HOLIDAYS.filter(function (y) { return y >= today && y <= last; }); if (!days.length) return;
+    var box = document.createElement("section"), wrap = document.createElement("div"), h = document.createElement("h2");
+    box.className = "hol-soon"; wrap.className = "wrap"; h.textContent = days[0] === today ? W[1] : W[0]; box.setAttribute("aria-label", h.textContent); wrap.appendChild(h);
+    days.forEach(function (ymd) {
+      var wd = new Date(ymd + "T12:00:00Z").getUTCDay(), a = document.createElement("a");
+      var c = Object.keys(HOURS).filter(function (s) { var r = ranges(s, ymd, wd); return r && r.length; }).length;
+      a.href = (LANG === "ko" ? "/holidays/" : "") + "#d-" + ymd;
+      [["", T.date(ymd, wd) + " " + T.hol[HOLNAME[ymd] || HOLFIX[ymd.slice(5)] || "etc"]], ["hs-n", T.cal.count(c)]].forEach(function (x) {
+        var e = document.createElement("span"); e.className = x[0]; e.textContent = x[1]; a.appendChild(e);
+      });
+      wrap.appendChild(a);
+    });
+    box.appendChild(wrap); hero.parentNode.insertBefore(box, hero);
+  }
+  // /holidays/#d-2026-12-25 처럼 날짜로 들어오면 그날을 펼쳐요
+  function openDay() {
+    var d = location.hash.indexOf("#d-") === 0 && document.getElementById(location.hash.slice(1));
+    if (d) { d.open = true; d.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openDay);
   function run() {
     var n = 0;
     buildMap();
     markMap();
+    var fresh = !document.querySelector(".hol");
+    holidaySoon();
     tonight();
     holidays();
+    if (fresh) openDay();
     document.querySelectorAll("article.shop[id^='s-']").forEach(function (a) { if (badge(a, a.id.slice(2))) n++; });
     document.querySelectorAll("li[data-shop]").forEach(function (li) { if (badge(li, li.getAttribute("data-shop"))) n++; });
     var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/);
@@ -418,7 +446,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   setInterval(function () {
     var was = document.body.classList.contains("only-open");
-    document.querySelectorAll(".open-now, .open-sum, .tonight").forEach(function (x) { x.remove(); });
+    document.querySelectorAll(".open-now, .open-sum, .tonight, .hol-soon").forEach(function (x) { x.remove(); });
     var f = document.querySelector(".open-filter"); if (f) { document.body.classList.remove("only-open"); f.remove(); }
     run();
     var b2 = document.querySelector(".open-filter button");
