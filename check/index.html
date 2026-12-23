@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월간 점검표 | 엔젤프라자</title>
+<meta name="description" content="엔젤프라자 홈페이지에서 이번 달에 확인할 것을 모은 점검표예요.">
+
+<link rel="canonical" href="https://angelplaza.kr/check/">
+<meta property="og:title" content="월간 점검표 | 엔젤프라자">
+<meta property="og:description" content="엔젤프라자 홈페이지에서 이번 달에 확인할 것을 모은 점검표예요.">
+<meta property="og:url" content="https://angelplaza.kr/check/">
+<meta property="og:image" content="https://angelplaza.kr/assets/img/og_rooftop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="엔젤프라자">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월간 점검표 | 엔젤프라자">
+<meta name="twitter:description" content="엔젤프라자 홈페이지에서 이번 달에 확인할 것을 모은 점검표예요.">
+<meta name="twitter:image" content="https://angelplaza.kr/assets/img/og_rooftop.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b2232">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/season.css">
+<script src="/assets/season.js"></script>
+<script src="/assets/dates.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="/"><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자" width="186" height="24"></a>
+    <p class="top-lang"><a href="/en/" hreflang="en" lang="en">EN</a> · <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a> · <a href="/ja/" hreflang="ja" lang="ja" aria-label="日本語">日<span class="jl">本語</span></a></p>
+    <button type="button" class="top-chat" data-kakao-open="1"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5h15v9h-8l-4 3.5v-3.5h-3z"/></svg>카톡 문의</button>
+  </div>
+  <div class="nav-wrap wrap">
+    <p class="nav-hint" hidden>메뉴를 밀어 보세요</p>
+    <nav class="nav" aria-label="주요 메뉴"><a href="/#visit">방문 안내</a><a href="/floors/">층별 가게</a><a href="/night/">밤·주말 진료</a><a href="/holidays/">공휴일 진료</a><a href="/chilling/">루프탑 칠링</a><a href="/news/">소식</a><a href="/notices/">공지</a><a href="/lease/">임대 안내</a><a href="/faq/">자주 묻는 질문</a><a href="/art/">ART WALK</a><a href="/zine/">평의길 34 월간</a></nav>
+  </div>
+</header>
+<aside class="banner is-collapsed" data-start="2026-11-21" data-end="2026-12-31" aria-label="공사 안내"><div class="wrap banner-in"><svg class="ic banner-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg><div class="banner-txt"><p class="banner-title"><strong>바닥 공사를 하고 있어요</strong> <span class="banner-date">11월 24일부터 12월 중 완료 예정</span><button type="button" class="banner-toggle" aria-expanded="false">자세히 보기</button></p><div class="banner-more"><p>자세한 내용은 공지판에서 봐 주세요. <em>일정이 바뀔 수 있어요.</em></p></div></div><a class="banner-link" href="/notices/#floor-works">공지판 보기</a></div></aside>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <h1>월간 점검표</h1>
+  <p class="lead" id="ck-lead">사이트를 읽어서 이번 달에 확인할 것을 모으고 있어요.</p>
+</div></section>
+<div class="wrap">
+<p class="share-row"><button type="button" class="share" onclick="print()">인쇄하기</button></p>
+<div id="ck"></div>
+<p class="muted">이 페이지를 열 때마다 새로 만들어요. 체크한 표시는 이 브라우저에 이번 달만 남아요.</p>
+</div>
+<script>
+(function () {
+  var now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10), ym = now.slice(0, 7), KEY = "ap-check-" + ym, box = document.getElementById("ck");
+  function days(a, b) { return Math.round((new Date(b + "T00:00Z") - new Date(a + "T00:00Z")) / 864e5); }
+  function kd(y) { return +y.slice(5, 7) + "월 " + +y.slice(8, 10) + "일"; }
+  function get(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); }); }
+  function doc(h) { return new DOMParser().parseFromString(h, "text/html"); }
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var PAGES = ["/", "/notices/", "/chilling/", "/faq/", "/lease/", "/holidays/"];
+  Promise.all([get("/floors/"), get("/assets/dates.js"), get("/assets/shopinfo.json")].concat(PAGES.map(get))).then(function (r) {
+    var fl = doc(r[0]), H = JSON.parse(r[1].match(/var HOURS = (\{.*\});/)[1]), HOL = JSON.parse(r[1].match(/var HOLIDAYS = (\[.*?\]);/)[1]), clo = JSON.parse(r[2]).closures || [];
+    var g = { time: [], tel: [], hol: [], end: [], site: [] };
+    fl.querySelectorAll("article.shop[id]").forEach(function (a) {
+      var s = a.id.slice(2), nm = a.querySelector("h3").textContent, link = "/floors/" + s + "/"; if (!H[s]) return;
+      var m = a.textContent.match(/확인일 (\d{4})년 (\d+)월 (\d+)일/), d = m && m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+      if (!d) g.time.push([nm + ": 확인일이 적혀 있지 않아요. 시간이 그대로인지 물어보기", link, 9999]);
+      else if (days(d, now) >= 30) g.time.push([nm + ": 마지막 확인 " + kd(d) + " (" + days(d, now) + "일 전)", link, days(d, now)]);
+      if (!a.querySelector("a[href^='tel:']")) g.tel.push([nm + ": 전화번호가 없어요", link]);
+      if (H[s].hol === null) g.hol.push([nm + ": 공휴일 시간을 몰라요", link]);
+    });
+    g.time.sort(function (a, b) { return b[2] - a[2]; });
+    var next = HOL.filter(function (y) { return y >= now && days(now, y) <= 45; });
+    if (next.length) g.hol.unshift(["45일 안의 공휴일: " + next.map(kd).join(", ") + ". 여는 곳이 맞는지 달력 보기", "/holidays/"]);
+    clo.filter(function (c) { return (c.to || c.from) >= now; }).forEach(function (c) { g.hol.push([(c.name || c.slug) + ": 임시 휴무 " + kd(c.from) + (c.to && c.to !== c.from ? "~" + kd(c.to) : "") + " 이 맞는지 확인", "/floors/" + c.slug + "/"]); });
+    var seen = {};
+    PAGES.forEach(function (p, i) {
+      doc(r[3 + i]).querySelectorAll("[data-end]").forEach(function (e) {
+        if (e.parentNode.closest("[data-end]") && e.parentNode.closest("[data-end]").getAttribute("data-end") === e.getAttribute("data-end")) return;
+        var y = e.getAttribute("data-end"), n = days(now, y); if (n > 45) return;
+        var h = e.querySelector("h1,h2,h3,strong") || e, t = h.textContent.replace(/\s+/g, " ").trim().slice(0, 40), k = t + y; if (seen[k]) return; seen[k] = 1;
+        g.end.push([t + ": " + (n < 0 ? kd(y) + "에 끝났어요. 지워도 되는지 확인" : kd(y) + "까지예요. 끝나는지, 늘리는지 확인"), p + (e.id ? "#" + e.id : ""), n]);
+      });
+    });
+    g.end.sort(function (a, b) { return a[2] - b[2]; });
+    var lastH = HOL[HOL.length - 1];
+    g.site.push([days(now, lastH) < 150 ? "공휴일 목록이 " + lastH.slice(0, 4) + "년까지만 있어요. 다음 해 공휴일 넣기" : "공휴일 목록은 " + lastH.slice(0, 4) + "년까지 있어요. 새로 정해진 임시공휴일이 있는지 확인", "/holidays/"]);
+    g.site.push(["버스 노선이 그대로인지 지도 앱에서 확인", "/#transit"]);
+    g.site.push(["QR 스티커와 안내문이 떨어지거나 낡지 않았는지 보기", "/poster/stickers/"]);
+    g.site.push(["휴대폰으로 홈을 열어 전화 버튼 하나 눌러 보기", "/"]);
+    document.getElementById("ck-lead").textContent = +ym.slice(0, 4) + "년 " + +ym.slice(5) + "월에 확인할 것이에요. 오늘은 " + kd(now) + "이에요.";
+    [["time", "가게 시간 (확인한 지 30일 넘은 곳)"], ["tel", "전화번호"], ["hol", "공휴일과 휴무"], ["end", "곧 끝나는 안내와 행사"], ["site", "사이트와 건물"]].forEach(function (x) {
+      if (!g[x[0]].length) return;
+      var s = document.createElement("section"), h = document.createElement("h2"), ul = document.createElement("ul"); s.className = "ck"; h.textContent = x[1]; s.appendChild(h);
+      g[x[0]].forEach(function (it) {
+        var li = document.createElement("li"), l = document.createElement("label"), c = document.createElement("input"), a = document.createElement("a"); c.type = "checkbox"; c.checked = !!saved[it[0]];
+        c.addEventListener("change", function () { saved[it[0]] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} });
+        l.appendChild(c); l.appendChild(document.createTextNode(it[0])); a.href = it[1]; a.className = "text-link no-print"; a.textContent = "보기"; a.setAttribute("aria-label", it[0] + " 보기"); li.appendChild(l); li.appendChild(a); ul.appendChild(li);
+      });
+      s.appendChild(ul); box.appendChild(s);
+    });
+  }).catch(function (e) { document.getElementById("ck-lead").textContent = "점검표를 만들지 못했어요. 새로고침해 주세요. (" + e.message + ")"; });
+})();
+</script>
+
+</main>
+<dialog class="kakao-dlg" id="kakao-dlg">
+  <p class="kakao-dlg-h">어떤 일로 문의하실까요?</p>
+  <div class="kakao-box"><p class="kakao-lead">유형을 고르면 카카오톡 채널이 열려요. 채팅창에 고르신 유형을 함께 적어 주세요.</p><p class="kakao-types"><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="방문 문의">방문</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="입점 문의">입점</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="칠링 문의">칠링</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="불편신고">불편신고</button></p><p class="kakao-echo" hidden></p></div>
+  <form method="dialog"><button type="submit" class="kakao-dlg-close">닫기</button></form>
+</dialog>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-name">엔젤프라자 <span>ANGEL PLAZA</span></p>
+      <p>경기도 의왕시 평의길 34</p>
+    </div>
+    <div>
+      <p class="foot-h">문의</p>
+      <p><a href="https://pf.kakao.com/_gmHNX/chat" target="_blank" rel="noopener">카카오톡 채널 채팅</a></p>
+      <p><a href="https://pf.kakao.com/_gmHNX/friend" target="_blank" rel="noopener">＋ 카카오톡 채널 친구 추가</a> <span class="muted" data-start="2026-12-14" data-end="2027-02-28">친구 추가하면 칠링 커피 1잔 🎁 (2027년 2월 28일까지, 쿠폰 20장이 다 나가면 끝, 1인 1회)</span></p>
+      <p class="muted">평일 오전 10시부터 오후 6시까지 답해 드려요</p>
+      <div class="kakao-box compact"><p class="kakao-lead">유형을 고르면 카카오톡 채널이 열려요. 채팅창에 고르신 유형을 함께 적어 주세요.</p><p class="kakao-types"><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="방문 문의">방문</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="입점 문의">입점</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="칠링 문의">칠링</button><button type="button" class="kakao-type" data-kakao-url="https://pf.kakao.com/_gmHNX/chat" data-kakao-type="불편신고">불편신고</button></p><p class="kakao-echo" hidden></p></div>
+    </div>
+    <div>
+      <p class="foot-h">소식</p>
+      <p class="foot-links"><a href="https://www.instagram.com/angelplaza_uiwang" target="_blank" rel="noopener">인스타그램</a> · <a href="https://www.threads.com/@angelplaza_uiwang" target="_blank" rel="noopener">스레드</a> · <a href="https://www.youtube.com/@angelplaza_uiwang" target="_blank" rel="noopener">유튜브</a> · <a href="/discord/">디스코드</a> · <a href="/links/">링크 모음</a></p>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2db7277e971949ebae20dbd5c8b939df"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
