@@ -1,0 +1,20 @@
+/* 인쇄용 A4 안내물 공통 */
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9e5de;color:#1c1b19;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+p,h1,h2,ol{margin:0;padding:0}
+.bar{padding:16px;text-align:center}
+.bar button{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#1b2232;color:#f2d48a;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.bar p{margin:8px 0 0;font-size:14px;color:#5d5852}
+.view{overflow-x:auto}
+.sheet{width:210mm;height:297mm;margin:0 auto 8mm;padding:13mm 14mm 11mm;background:#fff;display:flex;flex-direction:column;break-after:page}
+.sheet:last-child{break-after:auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:.8mm solid #b08a4f}
+.head h1{font-size:12.5mm;line-height:1.1;letter-spacing:-.03em}
+.head img{width:52mm;height:auto;margin-bottom:2mm}
+.q{display:flex;align-items:center;gap:6mm}
+.q>svg{flex:none;width:36mm;height:36mm}
+.q strong{display:block;font-size:6.5mm;line-height:1.25;letter-spacing:-.02em}
+.q span{display:block;margin-top:1.5mm;font-size:4.3mm;line-height:1.4;color:#3a3834}
+.foot{display:flex;justify-content:space-between;margin-top:5mm;font-size:3.8mm;color:#5d5852}
+@media print{body{background:#fff}.bar{display:none}.view{overflow:visible}.sheet{margin:0}}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄용 주차 안내 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/poster.css">
+<style>
+.lead{margin:6mm 0 0;font-size:8mm;font-weight:800;color:#c4491d;letter-spacing:-.02em}
+ol{list-style:none;flex:1;display:grid;gap:4.5mm;margin:6mm 0;grid-auto-rows:1fr}
+ol li{display:grid;grid-template-columns:38mm 1fr;gap:8mm;align-items:center;padding:3mm 7mm;border:.5mm solid #d9cdb6;border-radius:5mm;background:#faf8f4}
+ol svg{width:36mm;height:36mm}
+h2{font-size:8.6mm;letter-spacing:-.03em;line-height:1.25}
+h2 b{color:#b08a4f}
+ol p{margin-top:1.8mm;font-size:5.4mm;line-height:1.42;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">인쇄하기</button><p>A4 세로, 여백 없음, 배경 그래픽 켜기로 인쇄해 주세요.</p></div>
+<div class="view"><main class="sheet"><header class="head"><h1>주차 정산 안내</h1><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></header><p class="lead">나가기 전에 여기서 미리 정산해 주세요</p><ol><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="8" width="38" height="48" rx="5" fill="#1b2232"/><rect x="18" y="14" width="28" height="36" rx="2" fill="#fff"/><path d="M23 24h18M23 31h18" stroke="#b9ae9a" stroke-width="3"/><path d="m24 41 5 5 11-11" fill="none" stroke="#2e8b57" stroke-width="4.5"/></svg><div><h2><b>1</b> 무료 주차 등록하기</h2><p>365키즈병원에서 등록하면 1시간 무료예요. 건물 안 다른 가게도 이용하면 1시간 더 무료예요.</p></div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="5" width="32" height="54" rx="5" fill="#1b2232"/><rect x="21" y="11" width="22" height="16" rx="2" fill="#eef2f8"/><path d="M29.500 23.500v-9h3.200a2.900 2.900 0 0 1 0 5.800h-3.200" fill="none" stroke="#2a6fc9" stroke-width="2.500"/><rect x="21" y="31" width="22" height="6" rx="1.500" fill="#f7c913"/><g fill="#9aa5b8"><path d="M22 41h5v4h-5zM29.500 41h5v4h-5zM37 41h5v4h-5zM22 48h5v4h-5zM29.500 48h5v4h-5zM37 48h5v4h-5z"/></g></svg><div><h2><b>2</b> 미리 정산하기</h2><p>지하 주차장에서 노란 카카오T주차 스티커가 붙은 사전정산기를 찾아 차량번호를 넣고 정산하세요.</p></div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="24" width="8" height="32" rx="2" fill="#1b2232"/><path d="M14 27 54 10" stroke="#f7c913" stroke-width="6"/><path d="M22 23.500l7-3M36 17.500l7-3" stroke="#c4491d" stroke-width="6"/><path d="M26 44h24m-9-9 9 9-9 9" fill="none" stroke="#2e8b57" stroke-width="5"/></svg><div><h2><b>3</b> 나가기</h2><p>미리 정산하면 출구에서 기다리는 시간이 줄어요.</p></div></li></ol><div class="q" data-qr="https://angelplaza.kr/parking/"><p><strong>휴대폰으로 보기</strong><span>카메라로 비추면 주차 안내가 나와요</span></p></div><p class="foot"><span>경기도 의왕시 평의길 34</span><span>angelplaza.kr</span></p></main></div>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/poster.js"></script>
+</body>
+</html>

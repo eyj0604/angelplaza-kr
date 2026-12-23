@@ -645,3 +645,12 @@ html.big main,html.big .foot{zoom:1.22}
 .dt .is-open{background:#e8f2ea;color:#1d5230}.dt .is-off{color:#8a2a22;background:#fbf0ef}.dt .is-ask{color:#5a3f06;background:#fdf7e8}
 .dt thead .is-today{background:var(--gold);color:#fff}
 @media print{.top,.banner,.foot,.season-bar,.no-print,.share-row,.kakao-dlg,.sec-head::before,.page-head h1::before,.skip{display:none!important}body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dt th,.dt td{padding:5px 3px}.page-head{padding:0 0 6px}}
+
+/* 2026-12-23 주차 안내 */
+.pk{list-style:none;counter-reset:p;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.pk li{counter-increment:p;position:relative;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.pk svg{width:92px;height:92px;padding:8px;border-radius:var(--r-s);background:var(--tint)}
+.pk h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.pk h2::before{content:counter(p) ". ";color:var(--gold-ink)}
+.pk p{margin:0}
+@media (min-width:760px){.pk{grid-template-columns:1fr 1fr}}
