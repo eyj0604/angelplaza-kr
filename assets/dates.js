@@ -714,3 +714,11 @@ window.addEventListener("beforeinstallprompt", function (e) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* 2026-12-23 메뉴 "더보기": 바깥을 누르거나 Esc 를 누르면 닫아요 */
+document.addEventListener("click", function (e) {
+  var d = document.querySelector(".nav-more[open]"); if (d && (!d.contains(e.target) || e.target.closest(".nav-more a"))) d.open = false;
+});
+document.addEventListener("keydown", function (e) {
+  var d = e.key === "Escape" && document.querySelector(".nav-more[open]"); if (d) { d.open = false; d.querySelector("summary").focus(); }
+});
