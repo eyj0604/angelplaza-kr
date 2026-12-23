@@ -710,6 +710,8 @@ html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothi
 
 /* 2026-12-23 메뉴 정리: 자주 찾는 4개 + 더보기 */
 .nav-wrap .nav5{position:relative;overflow:visible}
+.nav-wrap .nav5::after{content:none}
+.nav5>a span{white-space:pre}
 .nav-more{position:relative;flex:none}
 .nav-more summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer;list-style:none}
 .nav-more summary::-webkit-details-marker{display:none}
