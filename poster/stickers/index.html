@@ -19,10 +19,11 @@ body{margin:0;background:#e9e5de;color:#1c1b19;font-family:"Pretendard Variable"
 .sheet{width:210mm;height:297mm;margin:0 auto 8mm;padding:8.5mm 10mm;background:#fff;display:grid;grid-template-columns:95mm 95mm;grid-template-rows:repeat(4,70mm);break-after:page}
 .sheet:last-child{break-after:auto}
 .st{border:.2mm dashed #b9ae9a;padding:4mm}
-.in{height:100%;display:grid;grid-template-columns:36mm 1fr;gap:0 4.5mm;align-items:center;padding:4mm;border:.7mm solid #b08a4f;border-radius:4mm}
+.in{height:100%;display:grid;grid-template-columns:36mm minmax(0,1fr);gap:0 4.5mm;align-items:center;padding:4mm;border:.7mm solid #b08a4f;border-radius:4mm}
 .in svg{width:36mm;height:36mm;display:block}
 .fl{display:inline-block;padding:.6mm 3mm;border-radius:9mm;background:#1b2232;color:#f2d48a;font-size:3.9mm;font-weight:800}
 .nm{margin:2mm 0 1.6mm;font-size:5.6mm;font-weight:800;line-height:1.22;letter-spacing:-.03em}
+.nm.long{font-size:4mm}
 .tx{margin:0;font-size:3.6mm;line-height:1.4;color:#3a3834}
 .ft{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:center;font-size:3.2mm;color:#5d5852}
 .ft img{height:3.4mm;width:auto}
@@ -50,7 +51,7 @@ fetch("/floors/").then(function (r) { return r.text(); }).then(function (h) {
     var st = el("div", "st"), box = el("div", "in"), t = el("div"), ft = el("div", "ft"), img = el("img");
     box.appendChild(qr("https://angelplaza.kr" + link.getAttribute("href")));
     t.appendChild(el("span", "fl", a.closest("section.floor").querySelector("h2").textContent));
-    t.appendChild(el("p", "nm", a.querySelector("h3").textContent));
+    var nm = a.querySelector("h3").textContent; t.appendChild(el("p", "nm" + (nm.split(" ").some(function (w) { return w.length > 7; }) ? " long" : ""), nm));
     t.appendChild(el("p", "tx", "휴대폰 카메라로 비추면 가게 정보가 나와요"));
     img.src = "/assets/img/logo.png"; img.alt = "ANGEL PLAZA"; ft.appendChild(img); ft.appendChild(el("span", "", "angelplaza.kr"));
     box.appendChild(t); box.appendChild(ft); st.appendChild(box); sheet.appendChild(st);
