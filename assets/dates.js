@@ -458,10 +458,35 @@
     }
     show();
   }
+  // 가게 페이지의 "가게 정보 보내기": 카드에 적힌 전화·시간을 그대로 묶어서 공유(안 되는 브라우저는 복사)
+  function shareShop() {
+    var m = location.pathname.match(/^\/floors\/([^\/]+)\/?$/), card = m && document.querySelector("#info ~ article.shop"), h1 = document.querySelector("h1");
+    if (!card || !h1 || card.querySelector(".share")) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "share"; b.textContent = "가게 정보 보내기";
+    b.addEventListener("click", function () {
+      var name = h1.textContent.trim(), floor = "", lines = [];
+      card.querySelectorAll(".shop-line").forEach(function (p) {
+        var k = p.querySelector(".k"); if (!k) return;
+        var v = p.textContent.replace(k.textContent, "").trim();
+        if (k.textContent === "위치") floor = v; else lines.push(k.textContent + ": " + v);
+      });
+      var text = ["[엔젤프라자] " + name + (floor ? " (" + floor + ")" : "")].concat(lines, "주소: 경기도 의왕시 평의길 34", "https://angelplaza.kr/floors/" + m[1] + "/").join("\n");
+      function done(ok) { b.textContent = ok ? "복사했어요. 카톡이나 문자에 붙여 넣으세요" : "복사하지 못했어요"; setTimeout(function () { b.textContent = "가게 정보 보내기"; }, 4000); }
+      function old() {
+        var t = document.createElement("textarea"), ok = false; t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        t.remove(); done(ok);
+      }
+      function copy() { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old(); }
+      if (navigator.share) navigator.share({ title: name, text: text }).catch(function (e) { if (e.name !== "AbortError") copy(); }); else copy();
+    });
+    var p = document.createElement("p"); p.className = "share-row"; p.setAttribute("aria-live", "polite"); p.appendChild(b); (card.querySelector(".shop-body") || card).appendChild(p);
+  }
   function run() {
     var n = 0;
     buildMap();
     markMap();
+    shareShop();
     finder();
     var fresh = !document.querySelector(".hol");
     holidaySoon();
