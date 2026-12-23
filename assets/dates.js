@@ -348,6 +348,8 @@
     box.innerHTML = '<div class="wrap"><div class="tn-head"><h2>' + T.tonight[0] + "</h2><p>" + T.tonight[1] + "</p>" + T.tonight[2] + "</div></div>";
     box.firstChild.appendChild(ul); hero.parentNode.insertBefore(box, hero);
   }
+  // 예약제 가게: 문을 열었어도 예약이 필요해서 안내도와 "어디로 가면 돼요?"에 같이 적어요. 가게가 바뀌면 여기와 가게 카드를 고쳐요
+  var RSV = ["hair", "beauty"], RSVT = { ko: "예약제", en: "By appointment", zh: "需预约", ja: "予約制" }[LANG];
   // 건물 안내도: 이 페이지의 층별 가게 카드(영어·중국어는 목록)를 읽어서 그려요. 가게가 바뀌면 저절로 따라가요
   function mapKind(id, cat) {
     var spec = HOURS[id];
@@ -384,7 +386,7 @@
       r.units.forEach(function (u) {
         var it = el("li"), a = el("a", "bm-u k-" + u.kind); used[u.kind] = 1;
         a.href = "#s-" + u.id; a.setAttribute("data-st", u.id);
-        a.appendChild(el("span", "bm-k", T.map[u.kind])); a.appendChild(el("span", "bm-n", u.name));
+        a.appendChild(el("span", "bm-k", T.map[u.kind])); a.appendChild(el("span", "bm-n", u.name)); if (RSV.indexOf(u.id) >= 0) a.appendChild(el("span", "bm-r", RSVT));
         it.appendChild(a); ul.appendChild(it);
       });
       li.appendChild(ul); ol.appendChild(li);
@@ -470,7 +472,7 @@
       list.forEach(function (x) {
         var pl = place(x.slug); if (!pl) return;
         var li = el("li"), acts = el("p", "fd-acts"), tel = LANG === "ko" ? findTel && findTel[x.slug] : telOf(document, "#s-%", x.slug), a;
-        var nm = el("p", "fd-name"); nm.appendChild(el("span", "tn-fl", pl.floor)); nm.appendChild(el("strong", "", pl.name)); li.appendChild(nm);
+        var nm = el("p", "fd-name"); nm.appendChild(el("span", "tn-fl", pl.floor)); nm.appendChild(el("strong", "", pl.name)); if (RSV.indexOf(x.slug) >= 0) nm.appendChild(el("span", "bm-r", RSVT)); li.appendChild(nm);
         li.appendChild(el("p", "fd-st " + (x.st ? x.st.cls : ""), x.st ? x.st.text : W[0]));
         if (tel) { a = el("a", "chip", W[1]); a.href = tel; a.setAttribute("aria-label", pl.name + " " + W[1]); acts.appendChild(a); }
         a = el("a", "chip", W[2]); a.href = pl.href; a.setAttribute("aria-label", pl.name + " " + W[2]); acts.appendChild(a);
