@@ -1,4 +1,5 @@
-var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694.", "i18n": {"en": {"greeting": "Warm wishes for the season", "sub": "Thank you for visiting Angel Plaza this year."}, "zh": {"greeting": "\u795d\u60a8\u5c81\u672b\u6e29\u99a8", "sub": "\u611f\u8c22\u60a8\u4eca\u5e74\u5149\u4e34 Angel Plaza\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u3044\u5e74\u672b\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044", "sub": "\u4eca\u5e74\u3082Angel Plaza\u306b\u304a\u8d8a\u3057\u3044\u305f\u3060\u304d\u3001\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}, {"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "end": "01-15", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "sun", "greeting": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\uc5d0\uc11c \ud3b8\ud558\uac8c \uc26c\uc5b4 \uac00\uc138\uc694.", "i18n": {"en": {"greeting": "Happy New Year", "sub": "We look forward to seeing you at Angel Plaza this year."}, "zh": {"greeting": "\u65b0\u5e74\u5feb\u4e50", "sub": "\u4eca\u5e74\u4e5f\u6b22\u8fce\u60a8\u6765 Angel Plaza\u3002"}, "ja": {"greeting": "\u660e\u3051\u307e\u3057\u3066\u304a\u3081\u3067\u3068\u3046\u3054\u3056\u3044\u307e\u3059", "sub": "\u4eca\u5e74\u3082Angel Plaza\u3067\u304a\u5f85\u3061\u3057\u3066\u3044\u307e\u3059\u3002"}}}, "particles": {"type": "none"}}}, {"id": "seollal-2027", "name": "2027 \uc124\ub0a0", "start": "2027-02-01", "end": "2027-02-09", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "moon", "greeting": "\uc124\ub0a0 \uc5f0\ud734\uc5d0 \uc5ec\ub294 \uacf3 \ubcf4\uae30", "sub": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Seollal (Lunar New Year)", "sub": "Please check holiday hours before you visit."}, "zh": {"greeting": "\u6625\u8282\u5feb\u4e50", "sub": "\u6765\u4e4b\u524d\u8bf7\u5148\u67e5\u770b\u516c\u4f11\u65e5\u8425\u4e1a\u65f6\u95f4\u3002"}, "ja": {"greeting": "\u3088\u3044\u30bd\u30eb\u30e9\u30eb\uff08\u65e7\u6b63\u6708\uff09\u3092", "sub": "\u304a\u8d8a\u3057\u306e\u524d\u306b\u795d\u65e5\u306e\u6642\u9593\u3092\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044\u3002"}}, "href": "/seollal/"}, "particles": {"type": "none"}}}];
+var AP_SEASONS = [{"id": "newyear", "name": "\uc0c8\ud574", "start": "01-01", "end": "01-15", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "sun", "greeting": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\uc5d0\uc11c \ud3b8\ud558\uac8c \uc26c\uc5b4 \uac00\uc138\uc694.", "i18n": {"en": {"greeting": "Happy New Year", "sub": "We look forward to seeing you at Angel Plaza this year."}, "zh": {"greeting": "\u65b0\u5e74\u5feb\u4e50", "sub": "\u4eca\u5e74\u4e5f\u6b22\u8fce\u60a8\u6765 Angel Plaza\u3002"}, "ja": {"greeting": "\u660e\u3051\u307e\u3057\u3066\u304a\u3081\u3067\u3068\u3046\u3054\u3056\u3044\u307e\u3059", "sub": "\u4eca\u5e74\u3082Angel Plaza\u3067\u304a\u5f85\u3061\u3057\u3066\u3044\u307e\u3059\u3002"}}}, "particles": {"type": "confetti-gold", "density": "light"}}}, {"id": "seollal-2027", "name": "2027 \uc124\ub0a0", "start": "2027-02-01", "end": "2027-02-09", "theme_color": "#1b2232", "decor": {"ribbon": {"show": true, "icon": "moon", "greeting": "\uc124\ub0a0 \uc5f0\ud734\uc5d0 \uc5ec\ub294 \uacf3 \ubcf4\uae30", "sub": "\uc0c8\ud574 \ubcf5 \ub9ce\uc774 \ubc1b\uc73c\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Seollal (Lunar New Year)", "sub": "Please check holiday hours before you visit."}, "zh": {"greeting": "\u6625\u8282\u5feb\u4e50", "sub": "\u6765\u4e4b\u524d\u8bf7\u5148\u67e5\u770b\u516c\u4f11\u65e5\u8425\u4e1a\u65f6\u95f4\u3002"}, "ja": {"greeting": "\u3088\u3044\u30bd\u30eb\u30e9\u30eb\uff08\u65e7\u6b63\u6708\uff09\u3092", "sub": "\u304a\u8d8a\u3057\u306e\u524d\u306b\u795d\u65e5\u306e\u6642\u9593\u3092\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044\u3002"}}, "href": "/seollal/"}, "particles": {"type": "sparkle", "density": "light"}}}, {"id": "daeboreum-2027", "name": "2027 \uc815\uc6d4\ub300\ubcf4\ub984", "start": "2027-02-21", "end": "2027-02-21", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "moon", "greeting": "\uc815\uc6d4\ub300\ubcf4\ub984\uc774\uc5d0\uc694", "sub": "\ub465\uadfc \ub2ec\uc744 \ubcf4\uba70 \uc18c\uc6d0\uc744 \ube4c\uc5b4 \ubcf4\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Daeboreum", "sub": "It\u2019s the first full moon of the lunar year. Make a wish."}, "zh": {"greeting": "\u6b63\u6708\u5341\u4e94\u5feb\u4e50", "sub": "\u5bf9\u7740\u5706\u6708\u8bb8\u4e2a\u613f\u5427\u3002"}, "ja": {"greeting": "\u30c6\u30dc\u30eb\u30e0\uff08\u5c0f\u6b63\u6708\uff09\u3067\u3059", "sub": "\u4e38\u3044\u6708\u306b\u9858\u3044\u3054\u3068\u3092\u3057\u3066\u307f\u3066\u304f\u3060\u3055\u3044\u3002"}}}, "particles": {"type": "sparkle", "density": "light"}}}, {"id": "valentine", "name": "\ubc38\ub7f0\ud0c0\uc778\ub370\uc774", "start": "02-13", "end": "02-14", "theme_color": "#6b2a3f", "colors": {"bg": "#6b2a3f", "ink": "#fdeef2", "accent": "#f7bccb"}, "decor": {"ribbon": {"show": true, "icon": "heart", "greeting": "\ub2ec\ucf64\ud55c \ubc38\ub7f0\ud0c0\uc778\ub370\uc774 \ubcf4\ub0b4\uc138\uc694", "sub": "\uace0\ub9c8\uc6b4 \ubd84\uacfc \ub530\ub73b\ud55c \ucee4\ud53c \ud55c \uc794 \uc5b4\ub5a0\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Valentine\u2019s Day", "sub": "Share a warm cup of coffee with someone special."}, "zh": {"greeting": "\u60c5\u4eba\u8282\u5feb\u4e50", "sub": "\u548c\u91cd\u8981\u7684\u4eba\u4e00\u8d77\u559d\u676f\u70ed\u5496\u5561\u5427\u3002"}, "ja": {"greeting": "\u3059\u3066\u304d\u306a\u30d0\u30ec\u30f3\u30bf\u30a4\u30f3\u30c7\u30fc\u3092", "sub": "\u5927\u5207\u306a\u4eba\u3068\u3042\u305f\u305f\u304b\u3044\u30b3\u30fc\u30d2\u30fc\u3092\u3069\u3046\u305e\u3002"}}}, "particles": {"type": "hearts", "density": "light"}}}, {"id": "samil", "name": "\uc0bc\uc77c\uc808", "start": "03-01", "end": "03-01", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uc0bc\uc77c\uc808\uc774\uc5d0\uc694", "sub": "\uadf8\ub0a0\uc758 \uc6a9\uae30\ub97c \uae30\uc5b5\ud574\uc694.", "i18n": {"en": {"greeting": "Independence Movement Day", "sub": "We remember the courage of that day."}, "zh": {"greeting": "\u4e09\u4e00\u8282", "sub": "\u94ed\u8bb0\u90a3\u4e00\u5929\u7684\u52c7\u6c14\u3002"}, "ja": {"greeting": "\u4e09\u4e00\u7bc0\u3067\u3059", "sub": "\u3042\u306e\u65e5\u306e\u52c7\u6c17\u3092\u5fd8\u308c\u307e\u305b\u3093\u3002"}}}, "particles": {"type": "mugunghwa", "density": "light"}}}, {"id": "whiteday", "name": "\ud654\uc774\ud2b8\ub370\uc774", "start": "03-14", "end": "03-14", "theme_color": "#43305f", "colors": {"bg": "#43305f", "ink": "#f5effb", "accent": "#dcc3f2"}, "decor": {"ribbon": {"show": true, "icon": "heart", "greeting": "\ub2ec\ucf64\ud55c \ud654\uc774\ud2b8\ub370\uc774 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc625\uc0c1\uc815\uc6d0\uc5d0\uc11c \uc7a0\uae50 \uc26c\uc5b4 \uac00\uc138\uc694.", "i18n": {"en": {"greeting": "Happy White Day", "sub": "Take a break in our rooftop garden."}, "zh": {"greeting": "\u767d\u8272\u60c5\u4eba\u8282\u5feb\u4e50", "sub": "\u6765\u5c4b\u9876\u82b1\u56ed\u4f11\u606f\u4e00\u4e0b\u5427\u3002"}, "ja": {"greeting": "\u3059\u3066\u304d\u306a\u30db\u30ef\u30a4\u30c8\u30c7\u30fc\u3092", "sub": "\u5c4b\u4e0a\u5ead\u5712\u3067\u3072\u3068\u4f11\u307f\u3057\u307e\u305b\u3093\u304b\u3002"}}}, "particles": {"type": "hearts-soft", "density": "light"}}}, {"id": "arbor", "name": "\uc2dd\ubaa9\uc77c", "start": "04-05", "end": "04-05", "theme_color": "#1f4632", "colors": {"bg": "#1f4632", "ink": "#eef6ea", "accent": "#bfe0a0"}, "decor": {"ribbon": {"show": true, "icon": "leaf", "greeting": "\uc2dd\ubaa9\uc77c\uc774\uc5d0\uc694", "sub": "\uc625\uc0c1\uc815\uc6d0\uc5d0\uc11c \ucd08\ub85d\uc744 \ub9cc\ub098 \ubcf4\uc138\uc694.", "i18n": {"en": {"greeting": "Arbor Day", "sub": "Enjoy some green in our rooftop garden."}, "zh": {"greeting": "\u690d\u6811\u8282", "sub": "\u6765\u5c4b\u9876\u82b1\u56ed\u770b\u770b\u7eff\u8272\u5427\u3002"}, "ja": {"greeting": "\u690d\u6a39\u306e\u65e5\u3067\u3059", "sub": "\u5c4b\u4e0a\u5ead\u5712\u3067\u7dd1\u3092\u697d\u3057\u3093\u3067\u304f\u3060\u3055\u3044\u3002"}}}, "particles": {"type": "green-leaf", "density": "light"}}}, {"id": "children", "name": "\uc5b4\ub9b0\uc774\ub0a0", "start": "05-04", "end": "05-05", "theme_color": "#184a66", "colors": {"bg": "#184a66", "ink": "#e9f5fb", "accent": "#9fdcf2"}, "decor": {"ribbon": {"show": true, "icon": "gift", "greeting": "\uc5b4\ub9b0\uc774\ub0a0\uc744 \ucd95\ud558\ud574\uc694", "sub": "\uc544\uc774\ub4e4\uc774 \ud65c\uc9dd \uc6c3\ub294 \ud558\ub8e8 \ub418\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Children\u2019s Day", "sub": "Wishing every child a day full of smiles."}, "zh": {"greeting": "\u513f\u7ae5\u8282\u5feb\u4e50", "sub": "\u613f\u6bcf\u4e2a\u5b69\u5b50\u90fd\u7b11\u5bb9\u6ee1\u9762\u3002"}, "ja": {"greeting": "\u3053\u3069\u3082\u306e\u65e5\u304a\u3081\u3067\u3068\u3046", "sub": "\u5b50\u3069\u3082\u305f\u3061\u304c\u7b11\u9854\u3067\u904e\u3054\u305b\u307e\u3059\u3088\u3046\u306b\u3002"}}}, "particles": {"type": "confetti", "density": "light"}}}, {"id": "parents", "name": "\uc5b4\ubc84\uc774\ub0a0", "start": "05-06", "end": "05-08", "theme_color": "#5a2027", "colors": {"bg": "#5a2027", "ink": "#fbeee0", "accent": "#f4cf8d"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uc5b4\ubc84\uc774\ub0a0, \uace0\ub9c8\uc6b4 \ub9c8\uc74c\uc744 \uc804\ud574 \ubcf4\uc138\uc694", "sub": "\ub298 \uac74\uac15\ud558\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Parents\u2019 Day", "sub": "Tell your parents how much they mean to you."}, "zh": {"greeting": "\u7236\u6bcd\u8282\u5feb\u4e50", "sub": "\u5411\u7236\u6bcd\u8bf4\u4e00\u58f0\u8c22\u8c22\u5427\u3002"}, "ja": {"greeting": "\u4e21\u89aa\u306e\u65e5\u3067\u3059", "sub": "\u3054\u4e21\u89aa\u306b\u611f\u8b1d\u306e\u6c17\u6301\u3061\u3092\u4f1d\u3048\u3066\u307f\u307e\u305b\u3093\u304b\u3002"}}}, "particles": {"type": "carnation", "density": "light"}}}, {"id": "buddha-2027", "name": "2027 \ubd80\ucc98\ub2d8\uc624\uc2e0\ub0a0", "start": "2027-05-12", "end": "2027-05-13", "theme_color": "#5b3413", "colors": {"bg": "#5b3413", "ink": "#fdf1df", "accent": "#f6c36b"}, "decor": {"ribbon": {"show": true, "icon": "sun", "greeting": "\ubd80\ucc98\ub2d8\uc624\uc2e0\ub0a0\uc774\uc5d0\uc694", "sub": "\ub9c8\uc74c\uae4c\uc9c0 \ud658\ud55c \ud558\ub8e8 \ubcf4\ub0b4\uc138\uc694.", "i18n": {"en": {"greeting": "Buddha\u2019s Birthday", "sub": "Have a bright and peaceful day."}, "zh": {"greeting": "\u4f5b\u8bde\u8282", "sub": "\u613f\u60a8\u5ea6\u8fc7\u5e73\u9759\u660e\u4eae\u7684\u4e00\u5929\u3002"}, "ja": {"greeting": "\u91c8\u8fe6\u8a95\u751f\u65e5\u3067\u3059", "sub": "\u304a\u3060\u3084\u304b\u306a\u4e00\u65e5\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044\u3002"}}}, "particles": {"type": "lantern", "density": "light"}}}, {"id": "teachers", "name": "\uc2a4\uc2b9\uc758 \ub0a0", "start": "05-15", "end": "05-15", "theme_color": "#5a2027", "colors": {"bg": "#5a2027", "ink": "#fbeee0", "accent": "#f4cf8d"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uc2a4\uc2b9\uc758 \ub0a0\uc774\uc5d0\uc694", "sub": "\uac00\ub974\uccd0 \uc8fc\uc2e0 \ubaa8\ub4e0 \ubd84\uaed8 \uace0\ub9d9\uc2b5\ub2c8\ub2e4.", "i18n": {"en": {"greeting": "Teachers\u2019 Day", "sub": "Thank you to everyone who has taught us."}, "zh": {"greeting": "\u6559\u5e08\u8282", "sub": "\u611f\u8c22\u6240\u6709\u6559\u5bfc\u8fc7\u6211\u4eec\u7684\u4eba\u3002"}, "ja": {"greeting": "\u5148\u751f\u306e\u65e5\u3067\u3059", "sub": "\u6559\u3048\u3066\u304f\u3060\u3055\u3063\u305f\u3059\u3079\u3066\u306e\u65b9\u306b\u611f\u8b1d\u3057\u307e\u3059\u3002"}}}, "particles": {"type": "carnation", "density": "light"}}}, {"id": "memorial", "name": "\ud604\ucda9\uc77c", "start": "06-06", "end": "06-06", "theme_color": "#2f3237", "colors": {"bg": "#2f3237", "ink": "#eceded", "accent": "#d5d7da"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\ud604\ucda9\uc77c\uc774\uc5d0\uc694", "sub": "\ub098\ub77c\ub97c \uc704\ud574 \ud76c\uc0dd\ud558\uc2e0 \ubd84\ub4e4\uc744 \uae30\uc5b5\ud569\ub2c8\ub2e4.", "i18n": {"en": {"greeting": "Memorial Day", "sub": "We remember those who gave their lives for the country."}, "zh": {"greeting": "\u663e\u5fe0\u65e5", "sub": "\u7f05\u6000\u4e3a\u56fd\u727a\u7272\u7684\u4eba\u4eec\u3002"}, "ja": {"greeting": "\u9855\u5fe0\u65e5\u3067\u3059", "sub": "\u56fd\u306e\u305f\u3081\u306b\u72a0\u7272\u306b\u306a\u3063\u305f\u65b9\u3005\u3092\u8ffd\u60bc\u3057\u307e\u3059\u3002"}}}, "particles": {"type": "none", "density": "light"}}}, {"id": "constitution", "name": "\uc81c\ud5cc\uc808", "start": "07-17", "end": "07-17", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uc81c\ud5cc\uc808\uc774\uc5d0\uc694", "sub": "\ud5cc\ubc95\uc774 \ub9cc\ub4e4\uc5b4\uc9c4 \ub0a0\uc744 \uae30\ub150\ud574\uc694.", "i18n": {"en": {"greeting": "Constitution Day", "sub": "Today marks the founding of Korea\u2019s constitution."}, "zh": {"greeting": "\u5236\u5baa\u8282", "sub": "\u7eaa\u5ff5\u97e9\u56fd\u5baa\u6cd5\u9881\u5e03\u3002"}, "ja": {"greeting": "\u5236\u61b2\u7bc0\u3067\u3059", "sub": "\u97d3\u56fd\u306e\u61b2\u6cd5\u304c\u516c\u5e03\u3055\u308c\u305f\u65e5\u3067\u3059\u3002"}}}, "particles": {"type": "mugunghwa", "density": "light"}}}, {"id": "liberation", "name": "\uad11\ubcf5\uc808", "start": "08-15", "end": "08-15", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uad11\ubcf5\uc808\uc774\uc5d0\uc694", "sub": "\ub418\ucc3e\uc740 \ube5b\uc744 \uae30\uc5b5\ud574\uc694.", "i18n": {"en": {"greeting": "Liberation Day", "sub": "We remember the day Korea regained its freedom."}, "zh": {"greeting": "\u5149\u590d\u8282", "sub": "\u7eaa\u5ff5\u97e9\u56fd\u91cd\u83b7\u81ea\u7531\u7684\u65e5\u5b50\u3002"}, "ja": {"greeting": "\u5149\u5fa9\u7bc0\u3067\u3059", "sub": "\u97d3\u56fd\u304c\u5149\u3092\u53d6\u308a\u623b\u3057\u305f\u65e5\u3067\u3059\u3002"}}}, "particles": {"type": "mugunghwa", "density": "light"}}}, {"id": "chuseok-2027", "name": "2027 \ucd94\uc11d", "start": "2027-09-10", "end": "2027-09-16", "theme_color": "#5b3413", "colors": {"bg": "#5b3413", "ink": "#fdf1df", "accent": "#f6c36b"}, "decor": {"ribbon": {"show": true, "icon": "moon", "greeting": "\ucd94\uc11d \uc5f0\ud734\uc5d0 \uc5ec\ub294 \uacf3 \ubcf4\uae30", "sub": "\ub109\ub109\ud55c \ud55c\uac00\uc704 \ubcf4\ub0b4\uc138\uc694.", "i18n": {"en": {"greeting": "Happy Chuseok", "sub": "Please check holiday hours before you visit."}, "zh": {"greeting": "\u4e2d\u79cb\u8282\u5feb\u4e50", "sub": "\u6765\u4e4b\u524d\u8bf7\u5148\u67e5\u770b\u516c\u4f11\u65e5\u8425\u4e1a\u65f6\u95f4\u3002"}, "ja": {"greeting": "\u3088\u3044\u30c1\u30e5\u30bd\u30af\uff08\u79cb\u5915\uff09\u3092", "sub": "\u304a\u8d8a\u3057\u306e\u524d\u306b\u795d\u65e5\u306e\u6642\u9593\u3092\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044\u3002"}}, "href": "/holidays/#d-2027-09-15"}, "particles": {"type": "sparkle", "density": "light"}}}, {"id": "foundation", "name": "\uac1c\ucc9c\uc808", "start": "10-03", "end": "10-03", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "flower", "greeting": "\uac1c\ucc9c\uc808\uc774\uc5d0\uc694", "sub": "\uc6b0\ub9ac\ub098\ub77c\uc758 \uc2dc\uc791\uc744 \uae30\ub150\ud574\uc694.", "i18n": {"en": {"greeting": "National Foundation Day", "sub": "Today celebrates the founding of Korea."}, "zh": {"greeting": "\u5f00\u5929\u8282", "sub": "\u7eaa\u5ff5\u97e9\u56fd\u7684\u5f00\u56fd\u3002"}, "ja": {"greeting": "\u958b\u5929\u7bc0\u3067\u3059", "sub": "\u97d3\u56fd\u306e\u59cb\u307e\u308a\u3092\u795d\u3046\u65e5\u3067\u3059\u3002"}}}, "particles": {"type": "mugunghwa", "density": "light"}}}, {"id": "hangul", "name": "\ud55c\uae00\ub0a0", "start": "10-09", "end": "10-09", "theme_color": "#43305f", "colors": {"bg": "#43305f", "ink": "#f5effb", "accent": "#dcc3f2"}, "decor": {"ribbon": {"show": true, "icon": "star", "greeting": "\ud55c\uae00\ub0a0\uc774\uc5d0\uc694", "sub": "\uace0\uc6b4 \uc6b0\ub9ac\ub9d0\ub85c \uc778\uc0ac\ud574 \ubcf4\uc138\uc694.", "i18n": {"en": {"greeting": "Hangeul Day", "sub": "A day to celebrate the Korean alphabet."}, "zh": {"greeting": "\u97e9\u6587\u8282", "sub": "\u5e86\u795d\u97e9\u6587\u8bde\u751f\u7684\u65e5\u5b50\u3002"}, "ja": {"greeting": "\u30cf\u30f3\u30b0\u30eb\u306e\u65e5\u3067\u3059", "sub": "\u97d3\u56fd\u306e\u6587\u5b57\u30cf\u30f3\u30b0\u30eb\u3092\u8a18\u5ff5\u3059\u308b\u65e5\u3067\u3059\u3002"}}}, "particles": {"type": "hangul", "density": "light"}}}, {"id": "suneung-2027", "name": "2028\ud559\ub144\ub3c4 \uc218\ub2a5", "start": "2027-11-15", "end": "2027-11-18", "theme_color": "#22304f", "colors": {"bg": "#22304f", "ink": "#f3ecd8", "accent": "#f2d48a"}, "decor": {"ribbon": {"show": true, "icon": "star", "greeting": "\uc218\ud5d8\uc0dd \uc5ec\ub7ec\ubd84, \uc751\uc6d0\ud574\uc694", "sub": "\uc900\ube44\ud55c \ub9cc\ud07c \ud3b8\uc548\ud558\uac8c \ubcf4\uace0 \uc624\uc138\uc694.", "i18n": {"en": {"greeting": "Good luck to all exam takers", "sub": "Korea\u2019s college entrance exam is on November 18."}, "zh": {"greeting": "\u795d\u8003\u751f\u4eec\u4e00\u5207\u987a\u5229", "sub": "\u97e9\u56fd\u9ad8\u8003\u572811\u670818\u65e5\u4e3e\u884c\u3002"}, "ja": {"greeting": "\u53d7\u9a13\u751f\u306e\u307f\u306a\u3055\u3093\u3001\u5fdc\u63f4\u3057\u3066\u3044\u307e\u3059", "sub": "\u97d3\u56fd\u306e\u5927\u5b66\u5165\u8a66\u306f11\u670818\u65e5\u3067\u3059\u3002"}}}, "particles": {"type": "sparkle", "density": "light"}}}, {"id": "christmas-day", "name": "\uc131\ud0c4\uc808", "start": "12-24", "end": "12-25", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\uba54\ub9ac \ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "sub": "\ub530\ub73b\ud558\uace0 \uc990\uac70\uc6b4 \uc131\ud0c4\uc808 \ubcf4\ub0b4\uc138\uc694.", "i18n": {"en": {"greeting": "Merry Christmas", "sub": "Have a warm and happy Christmas."}, "zh": {"greeting": "\u5723\u8bde\u5feb\u4e50", "sub": "\u795d\u60a8\u5ea6\u8fc7\u6e29\u6696\u6109\u5feb\u7684\u5723\u8bde\u8282\u3002"}, "ja": {"greeting": "\u30e1\u30ea\u30fc\u30af\u30ea\u30b9\u30de\u30b9", "sub": "\u3042\u305f\u305f\u304b\u304f\u697d\u3057\u3044\u30af\u30ea\u30b9\u30de\u30b9\u3092\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}, {"id": "christmas-last", "name": "\uc62c\ud574 \ub9c8\uc9c0\ub9c9 \ub0a0", "start": "12-31", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\uc62c\ud574 \ub9c8\uc9c0\ub9c9 \ub0a0\uc774\uc5d0\uc694", "sub": "\ud55c \ud574 \ub3d9\uc548 \uace0\ub9c8\uc6e0\uc5b4\uc694. \uc0c8\ud574\uc5d0 \ub9cc\ub098\uc694.", "i18n": {"en": {"greeting": "It\u2019s the last day of the year", "sub": "Thank you for this year. See you in the new one."}, "zh": {"greeting": "\u4eca\u5929\u662f\u4eca\u5e74\u7684\u6700\u540e\u4e00\u5929", "sub": "\u611f\u8c22\u60a8\u8fd9\u4e00\u5e74\u7684\u966a\u4f34\uff0c\u65b0\u5e74\u518d\u89c1\u3002"}, "ja": {"greeting": "\u4eca\u5e74\u6700\u5f8c\u306e\u65e5\u3067\u3059", "sub": "\u4e00\u5e74\u9593\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002\u307e\u305f\u6765\u5e74\u304a\u4f1a\u3044\u3057\u307e\u3057\u3087\u3046\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}, {"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", "start": "12-01", "end": "12-31", "theme_color": "#16291f", "decor": {"ribbon": {"show": true, "icon": "tree", "greeting": "\ub530\ub73b\ud55c \uc5f0\ub9d0 \ubcf4\ub0b4\uc138\uc694", "sub": "\uc62c\ud574\ub3c4 \uc5d4\uc824\ud504\ub77c\uc790\ub97c \ucc3e\uc544 \uc8fc\uc154\uc11c \uace0\ub9c8\uc6cc\uc694.", "i18n": {"en": {"greeting": "Warm wishes for the season", "sub": "Thank you for visiting Angel Plaza this year."}, "zh": {"greeting": "\u795d\u60a8\u5c81\u672b\u6e29\u99a8", "sub": "\u611f\u8c22\u60a8\u4eca\u5e74\u5149\u4e34 Angel Plaza\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u3044\u5e74\u672b\u3092\u304a\u904e\u3054\u3057\u304f\u3060\u3055\u3044", "sub": "\u4eca\u5e74\u3082Angel Plaza\u306b\u304a\u8d8a\u3057\u3044\u305f\u3060\u304d\u3001\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3057\u305f\u3002"}}}, "particles": {"type": "snow", "density": "rich"}}}, {"id": "winter", "name": "\uaca8\uc6b8", "start": "01-16", "end": "02-28", "theme_color": "#184a66", "colors": {"bg": "#184a66", "ink": "#e9f5fb", "accent": "#9fdcf2"}, "decor": {"ribbon": {"show": true, "icon": "snowflake", "greeting": "\ub530\ub73b\ud558\uac8c \uc785\uace0 \uc624\uc138\uc694", "sub": "\uc625\uc0c1\uc740 \ubc14\ub78c\uc774 \ucc28\uc694.", "i18n": {"en": {"greeting": "Dress warmly", "sub": "It can be windy on the roof."}, "zh": {"greeting": "\u8bf7\u6ce8\u610f\u4fdd\u6696", "sub": "\u5c4b\u9876\u98ce\u6bd4\u8f83\u51c9\u3002"}, "ja": {"greeting": "\u3042\u305f\u305f\u304b\u304f\u3057\u3066\u304a\u8d8a\u3057\u304f\u3060\u3055\u3044", "sub": "\u5c4b\u4e0a\u306f\u98a8\u304c\u51b7\u305f\u3044\u3067\u3059\u3002"}}}, "particles": {"type": "snow", "density": "light"}}}, {"id": "spring", "name": "\ubd04", "start": "03-20", "end": "04-20", "theme_color": "#6b2a3f", "colors": {"bg": "#6b2a3f", "ink": "#fdeef2", "accent": "#f7bccb"}, "decor": {"ribbon": {"show": true, "icon": "blossom", "greeting": "\ubd04\uc774 \uc654\uc5b4\uc694", "sub": "\uc625\uc0c1\uc815\uc6d0\uc5d0\uc11c \ubd04\ubc14\ub78c\uc744 \uc42c\uc5b4 \ubcf4\uc138\uc694.", "i18n": {"en": {"greeting": "Spring is here", "sub": "Enjoy the breeze in our rooftop garden."}, "zh": {"greeting": "\u6625\u5929\u6765\u4e86", "sub": "\u6765\u5c4b\u9876\u82b1\u56ed\u5439\u5439\u6625\u98ce\u5427\u3002"}, "ja": {"greeting": "\u6625\u304c\u6765\u307e\u3057\u305f", "sub": "\u5c4b\u4e0a\u5ead\u5712\u3067\u6625\u98a8\u3092\u611f\u3058\u3066\u307f\u3066\u304f\u3060\u3055\u3044\u3002"}}}, "particles": {"type": "blossom", "density": "light"}}}, {"id": "early-summer", "name": "\ucd08\uc5ec\ub984", "start": "05-16", "end": "06-15", "theme_color": "#1f4632", "colors": {"bg": "#1f4632", "ink": "#eef6ea", "accent": "#bfe0a0"}, "decor": {"ribbon": {"show": true, "icon": "leaf", "greeting": "\ucd08\ub85d\uc774 \uc9d9\uc5b4\uc9c0\ub294 \uacc4\uc808\uc774\uc5d0\uc694", "sub": "\uc625\uc0c1\uc815\uc6d0\uc5d0\uc11c \uc7a0\uae50 \uc26c\uc5b4 \uac00\uc138\uc694.", "i18n": {"en": {"greeting": "The season of deep green", "sub": "Take a break in our rooftop garden."}, "zh": {"greeting": "\u7eff\u610f\u6b63\u6d53\u7684\u5b63\u8282", "sub": "\u6765\u5c4b\u9876\u82b1\u56ed\u4f11\u606f\u4e00\u4e0b\u5427\u3002"}, "ja": {"greeting": "\u7dd1\u304c\u6df1\u307e\u308b\u5b63\u7bc0\u3067\u3059", "sub": "\u5c4b\u4e0a\u5ead\u5712\u3067\u3072\u3068\u4f11\u307f\u3057\u307e\u305b\u3093\u304b\u3002"}}}, "particles": {"type": "green-leaf", "density": "light"}}}, {"id": "summer", "name": "\uc5ec\ub984", "start": "07-01", "end": "08-31", "theme_color": "#184a66", "colors": {"bg": "#184a66", "ink": "#e9f5fb", "accent": "#9fdcf2"}, "decor": {"ribbon": {"show": true, "icon": "sun", "greeting": "\ub354\uc6b4 \ub0a0\uc5d4 \uc2dc\uc6d0\ud55c \ucee4\ud53c \ud55c \uc794", "sub": "\ub8e8\ud504\ud0d1 \uce60\ub9c1\uc740 \ubc24 10\uc2dc\uae4c\uc9c0 \uc5f4\uc5b4\uc694.", "i18n": {"en": {"greeting": "Cool down with an iced coffee", "sub": "Our rooftop caf\u00e9 Chilling is open until 22:00."}, "zh": {"greeting": "\u5929\u70ed\u6765\u676f\u51b0\u5496\u5561\u5427", "sub": "\u5c4b\u9876\u5496\u5561\u9986 Chilling \u8425\u4e1a\u523022:00\u3002"}, "ja": {"greeting": "\u6691\u3044\u65e5\u306f\u51b7\u305f\u3044\u30b3\u30fc\u30d2\u30fc\u3092", "sub": "\u5c4b\u4e0a\u30ab\u30d5\u30a7Chilling\u306f22:00\u307e\u3067\u55b6\u696d\u3057\u3066\u3044\u307e\u3059\u3002"}}, "href": "/chilling/"}, "particles": {"type": "bubble", "density": "light"}}}, {"id": "autumn", "name": "\uac00\uc744", "start": "09-23", "end": "11-20", "theme_color": "#5b3413", "colors": {"bg": "#5b3413", "ink": "#fdf1df", "accent": "#f6c36b"}, "decor": {"ribbon": {"show": true, "icon": "leaf", "greeting": "\uac00\uc744\uc774 \uae4a\uc5b4 \uac00\uc694", "sub": "\uc625\uc0c1\uc815\uc6d0\uc5d0\uc11c \ud558\ub298\uc744 \uc62c\ub824\ub2e4\ubcf4\uc138\uc694.", "i18n": {"en": {"greeting": "Autumn is here", "sub": "Look up at the sky from our rooftop garden."}, "zh": {"greeting": "\u79cb\u610f\u6e10\u6d53", "sub": "\u6765\u5c4b\u9876\u82b1\u56ed\u770b\u770b\u5929\u7a7a\u5427\u3002"}, "ja": {"greeting": "\u79cb\u304c\u6df1\u307e\u3063\u3066\u304d\u307e\u3057\u305f", "sub": "\u5c4b\u4e0a\u5ead\u5712\u3067\u7a7a\u3092\u898b\u4e0a\u3052\u3066\u307f\u3066\u304f\u3060\u3055\u3044\u3002"}}}, "particles": {"type": "autumn-leaf", "density": "light"}}}];
+// 시즌 목록(윗줄): 위에서부터 먼저 맞는 것 하나만 보여요. MM-DD 는 해마다, YYYY-MM-DD 는 그해만(설날·대보름·부처님오신날·추석·수능은 해마다 날짜를 새로 넣어요). 미리보기: ?season=영문이름 또는 ?season-date=2027-04-01
 
 (function () {
   "use strict";
@@ -13,6 +14,7 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     zh: ["关闭飘雪", "开启飘雪", "节日问候"],
     ja: ["雪を止める", "雪を降らせる", "季節のごあいさつ"]
   }[lang] || ["눈 끄기", "눈 켜기", "시즌 인사"];
+  var fxWords = { en: ["Turn effect off", "Turn effect on"], zh: ["关闭动画", "开启动画"], ja: ["効果を止める", "効果をつける"] }[lang] || ["효과 끄기", "효과 켜기"];
 
   function pickSeason(seasons, ms) {
     var date = new Date(ms + KST_OFFSET).toISOString().slice(0, 10);
@@ -70,11 +72,34 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     root.setAttribute("data-season", active.id);
     var theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", active.theme_color);
+    if (active.colors) { // 띠 색은 목록의 colors 로
+      root.style.setProperty("--season-ribbon-bg", active.colors.bg);
+      root.style.setProperty("--season-ribbon-ink", active.colors.ink);
+      root.style.setProperty("--season-accent", active.colors.accent);
+    }
   } else {
     root.removeAttribute("data-season");
   }
 
-  var hasSnow = !!(active && active.decor.particles.type === "snow");
+  // 떨어지는 효과 종류: 모양:색 목록. up 은 위로 떠오르는 것. snow 는 아래의 눈 그림을 그대로 써요
+  var EFFECTS = {
+    "blossom": { kinds: ["petal:#f4a9bd", "petal:#f9ccd8", "petal:#f7bccb"] },
+    "carnation": { kinds: ["petal:#d8475f", "petal:#e9788b", "petal:#f2a6b3"] },
+    "mugunghwa": { kinds: ["petal:#cf86b4", "petal:#e6b3d3", "petal:#b9689c"] },
+    "green-leaf": { kinds: ["leaf:#6fae5a", "leaf:#93c574", "leaf:#4f9150"] },
+    "autumn-leaf": { kinds: ["maple:#d2562c", "maple:#b83a2a", "ginkgo:#eab52f", "ginkgo:#d99a1c"] },
+    "hearts": { kinds: ["heart:#e2576f", "heart:#f190a2"] },
+    "hearts-soft": { kinds: ["heart:#b79be0", "heart:#f3b6cb"] },
+    "confetti": { kinds: ["paper:#f2b632", "paper:#3f9bd6", "paper:#e8606b", "paper:#58b368"] },
+    "confetti-gold": { kinds: ["paper:#e3b04b", "paper:#f2d48a", "paper:#c9585f"] },
+    "sparkle": { kinds: ["spark:#e8bd4f", "spark:#f0cf7c"], twinkle: true },
+    "lantern": { kinds: ["lantern:#f0709a", "lantern:#f3b13c", "lantern:#7cc08a"], up: true },
+    "bubble": { kinds: ["bubble:#58b7dc", "bubble:#8fd0ea"], up: true },
+    "hangul": { kinds: ["text:#7d5bb0:\u3131", "text:#4d8fc2:\u3134", "text:#c9743e:\u3137", "text:#5a9f6b:\u314e", "text:#b85a86:\u314f"] }
+  };
+  var fxType = active ? active.decor.particles.type : "none";
+  var effect = EFFECTS[fxType] || null;
+  var hasSnow = fxType === "snow" || !!effect;
   var snowEnabled = hasSnow && snowPreference();
   var canvas, context, frame, button, flakes, width, height, sprites, lastTime, wind, windPhase, quiet;
 
@@ -212,6 +237,66 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     return { dot: dot, bokeh: bokeh, star: crystalPaint(true), plain: crystalPaint(false) };
   }
 
+  // 눈이 아닌 효과의 그림. "모양:색(:글자)" 하나를 한 번만 그려 둬요. 흰 바탕에서도 보이게 옅은 그림자를 넣어요
+  function paintKind(key) {
+    var part = key.split(":"), shape = part[0], color = part[1];
+    return makeSprite(96, function (ctx) {
+      var i, g;
+      ctx.translate(48, 48);
+      ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(60,50,40,.28)"; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+      ctx.beginPath();
+      if (shape === "petal") {
+        ctx.moveTo(0, 34); ctx.bezierCurveTo(-34, 12, -26, -30, -7, -34); ctx.lineTo(0, -25); ctx.lineTo(7, -34); ctx.bezierCurveTo(26, -30, 34, 12, 0, 34); ctx.fill();
+      } else if (shape === "leaf") {
+        ctx.moveTo(0, -38); ctx.bezierCurveTo(26, -18, 24, 18, 0, 34); ctx.bezierCurveTo(-24, 18, -26, -18, 0, -38); ctx.fill();
+        ctx.shadowColor = "transparent"; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(0, 40); ctx.stroke();
+      } else if (shape === "maple") {
+        [[0, -40], [8, -20], [24, -28], [20, -10], [40, -6], [24, 8], [28, 20], [8, 16], [3, 22], [3, 42], [-3, 42], [-3, 22], [-8, 16], [-28, 20], [-24, 8], [-40, -6], [-20, -10], [-24, -28], [-8, -20]].forEach(function (p, k) { if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+        ctx.closePath(); ctx.fill();
+      } else if (shape === "ginkgo") {
+        ctx.moveTo(0, 20); ctx.quadraticCurveTo(-30, 8, -38, -14); ctx.quadraticCurveTo(-22, -34, -3, -28); ctx.lineTo(0, -14); ctx.lineTo(3, -28); ctx.quadraticCurveTo(22, -34, 38, -14); ctx.quadraticCurveTo(30, 8, 0, 20); ctx.fill();
+        ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(3, 42); ctx.stroke();
+      } else if (shape === "heart") {
+        ctx.moveTo(0, 32); ctx.bezierCurveTo(-48, 0, -32, -36, -12, -30); ctx.bezierCurveTo(-4, -28, 0, -20, 0, -16); ctx.bezierCurveTo(0, -20, 4, -28, 12, -30); ctx.bezierCurveTo(32, -36, 48, 0, 0, 32); ctx.fill();
+      } else if (shape === "paper") {
+        ctx.fillRect(-14, -24, 28, 48);
+      } else if (shape === "spark") {
+        g = ctx.createRadialGradient(0, 0, 0, 0, 0, 44); g.addColorStop(0, "rgba(240,200,90,.55)"); g.addColorStop(1, "rgba(240,200,90,0)");
+        ctx.shadowColor = "transparent"; ctx.fillStyle = g; ctx.arc(0, 0, 44, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = color; ctx.beginPath();
+        for (i = 0; i < 4; i += 1) { ctx.rotate(Math.PI / 2); ctx.moveTo(0, -38); ctx.quadraticCurveTo(4, -4, 38, 0); ctx.lineTo(0, 0); }
+        ctx.fill();
+      } else if (shape === "bubble") {
+        ctx.shadowColor = "transparent"; ctx.globalAlpha = 0.22; ctx.arc(0, 0, 36, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 0.9; ctx.lineWidth = 4; ctx.stroke();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 24, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke();
+      } else if (shape === "lantern") {
+        g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34); g.addColorStop(0, "#fff3cf"); g.addColorStop(1, color); ctx.fillStyle = g;
+        ctx.ellipse(0, 0, 32, 26, 0, 0, 2 * Math.PI); ctx.fill(); ctx.shadowColor = "transparent"; ctx.strokeStyle = "rgba(120,60,30,.4)"; ctx.lineWidth = 2;
+        [32, 18, 5].forEach(function (w) { ctx.beginPath(); ctx.ellipse(0, 0, w, 26, 0, 0, 2 * Math.PI); ctx.stroke(); });
+        ctx.fillStyle = color; ctx.fillRect(-10, -33, 20, 6); ctx.fillRect(-10, 27, 20, 6); ctx.fillRect(-1.5, 33, 3, 12);
+      } else if (shape === "text") {
+        ctx.font = "800 64px Pretendard, 'Malgun Gothic', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(part[2], 0, 2);
+      }
+    });
+  }
+  function buildEffect() {
+    var made = {};
+    effect.kinds.forEach(function (k) { made[k] = paintKind(k); });
+    return made;
+  }
+  function makePiece(layer, initial) {
+    var f = { layer: layer, kind: effect.kinds[Math.floor(Math.random() * effect.kinds.length)] };
+    f.size = [rand(12, 17), rand(18, 26), rand(28, 38)][layer];
+    f.speed = [rand(18, 28), rand(26, 42), rand(40, 58)][layer] * (effect.up ? -0.8 : 1) * (effect.twinkle ? 0.5 : 1);
+    f.alpha = rand(0.7, 0.95); f.sway = [rand(8, 16), rand(16, 30), rand(24, 44)][layer];
+    f.phase = rand(0, 6.283); f.freq = rand(0.5, 1.2);
+    var upright = effect.up || effect.twinkle || f.kind.indexOf("heart") === 0 || f.kind.indexOf("text") === 0;
+    f.rot = upright ? 0 : rand(0, 6.283); f.spin = upright || quiet ? 0 : rand(-0.9, 0.9);
+    f.flip = !upright; f.up = !!effect.up;
+    placeFlake(f, initial);
+    return f;
+  }
+
   function rand(min, max) {
     return min + Math.random() * (max - min);
   }
@@ -244,12 +329,15 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
       f.x = rand(0, width);
       tries += 1;
     } while (tries < 3 && f.layer === 2 && width >= 700 && f.x > width * 0.16 && f.x < width * 0.52 && Math.random() < 0.6);
-    f.y = initial ? rand(-20, height) : -f.size - rand(0, 80);
+    f.y = initial ? rand(-20, height) : f.up ? height + f.size + rand(0, 80) : -f.size - rand(0, 80);
   }
 
   function snowCounts() {
     var rich = !(active && active.decor && active.decor.particles && active.decor.particles.density === "light");
     var small = width < 700;
+    if (effect) { // 눈보다 훨씬 적게
+      return (small ? [6, 5, 2] : [12, 10, 5]).map(function (n) { return quiet ? Math.ceil(n * 0.35) : n; });
+    }
     var base = rich ? (small ? [22, 14, 6] : [44, 34, 14]) : (small ? [12, 4, 0] : [24, 8, 2]);
     var scale = Math.min(1, Math.max(0.5, width / 1280)) * (small ? 1 : 1);
     if (!small) base = base.map(function (n) { return Math.round(n * (0.6 + 0.4 * scale)); });
@@ -265,13 +353,13 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (!sprites) sprites = buildSprites();
+    if (!sprites) sprites = effect ? buildEffect() : buildSprites();
     if (flakes && previousWidth === width) return; // 주소창이 접히는 높이 변화에는 눈을 새로 만들지 않는다
     var counts = snowCounts();
     flakes = [];
     counts.forEach(function (n, layer) {
       var i;
-      for (i = 0; i < n; i += 1) flakes.push(makeFlake(layer, true));
+      for (i = 0; i < n; i += 1) flakes.push(effect ? makePiece(layer, true) : makeFlake(layer, true));
     });
   }
 
@@ -294,18 +382,19 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
       f.x += (wind * (0.4 + f.layer * 0.4) * speedScale + Math.cos(f.phase) * f.sway * 0.5) * dt;
       f.rot += f.spin * dt;
       half = f.size / 2;
-      if (f.y - half > height) {
+      if (f.up ? f.y + half < 0 : f.y - half > height) {
         placeFlake(f, false);
       }
       if (f.x > width + f.size) f.x = -f.size;
       else if (f.x < -f.size) f.x = width + f.size;
       x = f.x;
       image = sprites[f.kind];
-      context.globalAlpha = f.alpha * (f.layer === 0 ? 1 : textFade(x, f.y, half));
-      if (f.spin) {
+      context.globalAlpha = f.alpha * (f.layer === 0 && !effect ? 1 : textFade(x, f.y, half)) * (effect && effect.twinkle ? 0.55 + 0.45 * Math.sin(f.phase * 3) : 1);
+      if (f.spin || f.rot && f.flip) {
         context.save();
         context.translate(x, f.y);
         context.rotate(f.rot);
+        if (f.flip) context.scale(0.35 + 0.65 * Math.abs(Math.cos(f.phase * 1.3)), 1); // 팔랑이는 느낌
         context.drawImage(image, -half, -half, f.size, f.size);
         context.restore();
       } else {
@@ -362,7 +451,7 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
   function syncSnow() {
     if (button) {
       button.setAttribute("aria-pressed", String(snowEnabled));
-      button.textContent = snowEnabled ? words[0] : words[1];
+      button.textContent = (effect ? fxWords : words)[snowEnabled ? 0 : 1];
     }
     if (snowEnabled && !canvas) {
       var layer = document.createElement("canvas");
@@ -408,6 +497,8 @@ var AP_SEASONS = [{"id": "christmas", "name": "\ud06c\ub9ac\uc2a4\ub9c8\uc2a4", 
       star: "m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8-5.1-4.7 6.9-.8z",
       snowflake: "M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.3L7 6M20 14l-4 .3 1 3.7M4 14l4 .3-1 3.7M20 10l-4-.3L17 6",
       blossom: "M12 10C4 1 20 1 12 10 24 5 23 20 13 14 20 24 4 24 11 14 1 20 0 5 12 10Z",
+      heart: "M12 20C2 13 4 4 9 5c2 .400 3 2 3 3 0-1 1-2.6 3-3 5-1 7 8-3 15Z",
+      flower: "M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M12 9.5C8 5 10 2 12 2s4 3 0 7.5M14.4 11.2C16 5.5 20 6 20.7 8s-1.2 5-6.3 3.2M13.5 14c5.3 2.5 4.6 6.2 3 7.4s-5.2-1-3-7.4M10.5 14c2.2 6.4-1.4 8.6-3 7.4s-2.3-4.9 3-7.4M9.6 11.2C4.5 13 2.6 10 3.3 8s4.7-2.5 6.3 3.2",
       moon: "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z",
       leaf: "M4 20 17 7M6 17C1 5 15 4 21 3c-1 7-3 20-15 14Z",
       sun: "M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2",

@@ -1,4 +1,4 @@
-html[data-season="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--gold-btn-hover:#f5e2b0;--tint:#f6f1e7;--shade-0:rgba(12,26,19,0);--shade-55:rgba(12,26,19,.55);--shade-92:rgba(12,26,19,.92);--season-ribbon-bg:#14261c;--season-ribbon-ink:#f3e7c6;--season-accent:#d9b56a;--season-berry:#a3343b;--season-snow:rgba(255,255,255,.96);--season-snow-edge:rgba(120,150,195,.6);}
+html[data-season^="christmas"]{--night:#16291f;--night2:#1f3a2c;--glow:#ecd08a;--gold-btn-hover:#f5e2b0;--tint:#f6f1e7;--shade-0:rgba(12,26,19,0);--shade-55:rgba(12,26,19,.55);--shade-92:rgba(12,26,19,.92);--season-ribbon-bg:#14261c;--season-ribbon-ink:#f3e7c6;--season-accent:#d9b56a;--season-berry:#a3343b;--season-snow:rgba(255,255,255,.96);--season-snow-edge:rgba(120,150,195,.6);}
 html[data-season="newyear"]{--season-ribbon-bg:#22304f;--season-ribbon-ink:#f3ecd8;--season-accent:#f2d48a}
 html[data-season="seollal-2027"]{--season-ribbon-bg:#5a2027;--season-ribbon-ink:#fbeee0;--season-accent:#f4cf8d}
 .season-ribbon {

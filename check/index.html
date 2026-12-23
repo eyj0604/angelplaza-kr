@@ -94,7 +94,7 @@
     });
     g.end.sort(function (a, b) { return a[2] - b[2]; });
     var lastH = HOL[HOL.length - 1];
-    g.site.push([days(now, lastH) < 150 ? "공휴일 목록이 " + lastH.slice(0, 4) + "년까지만 있어요. 다음 해 공휴일 넣기" : "공휴일 목록은 " + lastH.slice(0, 4) + "년까지 있어요. 새로 정해진 임시공휴일이 있는지 확인", "/holidays/"]);
+    g.site.push([days(now, lastH) < 150 ? "공휴일 목록이 " + lastH.slice(0, 4) + "년까지만 있어요. 다음 해 공휴일과 설날·대보름·부처님오신날·추석·수능 인사 띠 날짜 넣기" : "공휴일 목록은 " + lastH.slice(0, 4) + "년까지 있어요. 새로 정해진 임시공휴일이 있는지 확인", "/holidays/"]);
     g.site.push(["버스 노선이 그대로인지 지도 앱에서 확인", "/#transit"]);
     g.site.push(["QR 스티커와 안내문이 떨어지거나 낡지 않았는지 보기", "/poster/stickers/"]);
     g.site.push(["휴대폰으로 홈을 열어 전화 버튼 하나 눌러 보기", "/"]);
