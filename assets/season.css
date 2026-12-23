@@ -76,7 +76,7 @@ html:not([data-season]) .season-snow {
 .season-greet a { display: inline-flex; align-items: center; min-height: 40px; color: inherit; text-underline-offset: 4px; }
 
 /* 2026-12-23 시즌 테마: 아이콘·장식 줄·큰 그림. 색은 season.js 목록의 theme */
-.season-pic { flex: 0 0 40px; width: 40px; height: 40px; margin: -2px 0; }
+.season-pic { flex: 0 0 40px; width: 40px; height: 40px; padding: 4px; border-radius: 50%; background: var(--tint); }
 html[data-season-art] .page-head h1::before {
   height: 46px;
   background: var(--season-icon) left center / 46px 46px no-repeat, linear-gradient(90deg, var(--gold-l), transparent) 56px 50% / 160px 1px no-repeat;
