@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="/assets/hero-home.css">
 <script src="/assets/season.js"></script>
 <script src="/assets/dates.js"></script>
+<script src="/assets/guide.js" defer></script>
 <script src="/assets/api.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ShoppingCenter","name":"Angel Plaza","alternateName":"엔젤프라자","url":"https://angelplaza.kr/en/","inLanguage":"en","address":{"@type":"PostalAddress","streetAddress":"34 Pyeongui-gil","addressLocality":"Uiwang-si","addressRegion":"Gyeonggi-do","addressCountry":"KR"},"sameAs":["https://www.instagram.com/angelplaza_uiwang","https://www.threads.com/@angelplaza_uiwang","https://www.youtube.com/@angelplaza_uiwang","https://pf.kakao.com/_gmHNX","https://discord.gg/7bhx5JvEyu"]}</script>
 
@@ -77,13 +78,26 @@
 </section>
 
 <section class="sec sec-tint finder" data-finder hidden aria-labelledby="finder"><div class="wrap">
-  <div class="sec-head"><h2 id="finder">Where should I go?</h2><p class="lead">Pick what you need to see the right place and whether it’s open now.</p></div>
+  <div class="sec-head"><h2 id="finder">Where should I go?</h2><p class="lead">Search for a place, or pick what you need, to see the floor, phone number and whether it’s open now.</p></div>
+  <div data-search hidden></div>
+  <p class="fd-or">Or pick what you need</p>
   <div class="fd-btns" role="group" aria-labelledby="finder"></div>
   <ul class="fd-out" aria-live="polite"></ul>
   <p class="muted">This only points you to a type of clinic. It isn’t medical advice. In an emergency, call 119.</p>
 </div></section>
 
-<section class="sec" aria-labelledby="address"><div class="wrap">
+<section class="sec" aria-labelledby="sick-day"><div class="wrap">
+  <div class="sec-head"><h2 id="sick-day">When your child is sick</h2><p class="lead">Follow these three steps in order.</p></div>
+  <ol class="sk">
+    <li><h3>Park on B1–B2</h3><p>Open 24 hours. Take the elevator to 6F. You get 1 hour free when you register at 365 Kids Hospital.</p></li>
+    <li><h3>365 Kids Hospital, 6F</h3><p class="open-now" data-live="kids365-clinic" hidden></p><p class="sk-t" data-week="kids365-clinic"></p><p>Weekday evenings 18:00–23:00 it runs as a night-time children’s clinic (<span lang="ko">달빛어린이병원</span>).</p><p class="fd-acts"><a class="sk-tel" href="tel:0314235575">031-423-5575</a></p></li>
+    <li><h3>Pharmacy <span lang="ko">365천사약국</span>, 6F</h3><p class="open-now" data-live="pharmacy-6f" hidden></p><p class="sk-t" data-week="pharmacy-6f"></p><p>Next to 365 Kids Hospital.</p><p class="fd-acts"><a class="sk-tel" href="tel:0314254253">031-425-4253</a></p></li>
+  </ol>
+  <p data-share="sick" hidden></p>
+  <p class="muted">Please call the hospital before you come to check the last check-in time and booking. In an emergency, call 119.</p>
+</div></section>
+
+<section class="sec sec-tint" aria-labelledby="address"><div class="wrap">
   <div class="sec-head"><h2 id="address">Address</h2></div>
   <ul class="i18n-list">
     <li><strong>34 Pyeongui-gil, Uiwang-si, Gyeonggi-do, Republic of Korea</strong></li>
@@ -91,9 +105,9 @@
   </ul>
 </div></section>
 
-<section class="sec sec-tint" aria-labelledby="floors"><div class="wrap">
+<section class="sec" aria-labelledby="floors"><div class="wrap">
   <div class="sec-head"><h2 id="floors">Floor guide</h2><p class="lead">Korean names are shown so you can match the signs. Hours can change, so please check with each shop before you go.</p></div>
-  <section class="bmap" data-bmap hidden aria-labelledby="bmap"><h3 id="bmap">Building at a glance</h3><p>Tap a place to jump to its details. This only shows which floor each place is on, not where it is on the floor or how big it is.</p></section>
+  <section class="bmap" data-bmap hidden aria-labelledby="bmap"><h3 id="bmap">Building at a glance</h3><p>Tap a floor to see its shops and phone numbers. This only shows which floor each place is on, not where it is on the floor or how big it is.</p></section>
   <ul class="i18n-list">
     <li id="s-chilling" data-shop="chilling"><span class="fl">Rooftop</span> <strong>Chilling, self-service café</strong> <span class="ko" lang="ko">무인카페 칠링</span><p>09:00–22:00, open every day</p></li>
     <li id="s-garden"><span class="fl">Rooftop</span> <strong>Rooftop garden</strong> <span class="ko" lang="ko">옥상정원</span><p>Open until 22:00. Anyone is welcome to take a break here.</p></li>
@@ -105,7 +119,7 @@
     <li id="s-pharmacy-4f" data-shop="pharmacy-4f"><span class="fl">4F</span> <strong>Pharmacy</strong> <span class="ko" lang="ko">내손우리약국</span><p>Mon and Fri 09:00–20:00; Tue–Thu 09:00–19:00 (lunch 13:00–14:00); Sat and Sun 09:00–14:00. Please ask the pharmacy about public holidays.</p></li>
     <li id="s-hair" data-shop="hair"><span class="fl">4F</span> <strong>Hair salon</strong> <span class="ko" lang="ko">온다윤 헤어살롱</span><p>By appointment. Wed–Sun 10:00–20:00; closed on Mondays and Tuesdays.</p></li>
     <li id="s-oriental" data-shop="oriental"><span class="fl">4F</span> <strong>Naranhi Korean Medicine Clinic</strong> <span class="ko" lang="ko">나란히 한의원</span><p>Weekdays 09:30–20:30 (lunch 13:00–14:00); Sat, Sun and public holidays 09:30–15:00 (no lunch break). <a class="tel" href="tel:0314240011">031-424-0011</a></p></li>
-    <li id="s-lease-4f"><span class="fl">4F</span> <strong>Space for lease</strong> <span class="ko" lang="ko">4층 후면 임대 공간</span><p>At the back of the 4th floor. Suggested use: obstetrics and gynecology. Please ask us on KakaoTalk about the size and lease terms. <a class="text-link" href="/lease/" hreflang="ko">Photos and inquiry form (Korean)</a></p></li>
+    <li id="s-lease-4f"><span class="fl">4F</span> <strong>Space for lease</strong> <span class="ko" lang="ko">4층 후면 임대 공간</span><p>At the back of the 4th floor. Suggested use: obstetrics and gynecology. Please ask us on KakaoTalk about the size and lease terms. <a class="text-link" href="/lease/" hreflang="ko">Photos and inquiry form (Korean)</a></p><div data-more="lease" hidden></div></li>
     <li id="s-ortho" data-shop="ortho"><span class="fl">3F</span> <strong>Orthopedic clinic</strong> <span class="ko" lang="ko">인덕원바른정형외과의원</span><p>Mon and Thu 09:00–20:00; Tue, Wed and Fri 09:00–19:00 (lunch 13:00–14:00); Sat 09:00–14:00; Sun 09:00–13:00 (no lunch break on weekends). Open Dec 25 and Jan 1, 09:00–13:00. <a class="tel" href="tel:0313410123">031-341-0123</a></p></li>
     <li id="s-dental" data-shop="dental"><span class="fl">3F</span> <strong>Dental clinic</strong> <span class="ko" lang="ko">마음가는치과의원</span><p>Mon 10:00–21:00; Tue, Wed and Fri 10:00–19:00 (lunch 13:00–14:00); Thu 14:00–21:00; Sat 09:30–14:00. Closed on Sundays and public holidays. <a class="tel" href="tel:0314212879">031-421-2879</a></p></li>
     <li id="s-daiso" data-shop="daiso"><span class="fl">2F</span> <strong>Daiso, household goods</strong> <span class="ko" lang="ko">다이소 의왕내손점</span><p>10:00–22:00 every day. Closed on Seollal (Lunar New Year’s Day) and Chuseok day. Daiso customer centre, not a direct store line: <a class="tel" href="tel:15224400">1522-4400</a></p></li>
@@ -115,9 +129,11 @@
   <p class="more-row"><a class="text-link" href="/floors/" hreflang="ko">Full floor guide (Korean)</a></p>
 </div></section>
 
-<section class="sec" aria-labelledby="holidays"><div class="wrap">
+<section class="sec sec-tint" aria-labelledby="holidays"><div class="wrap">
   <div class="sec-head"><h2 id="holidays">Public holiday hours</h2><p class="lead">See which clinics, pharmacies and shops are open on each Korean public holiday. Tap a date to open it.</p></div>
   <div data-holidays></div>
+  <p class="share-h">Send the clinics and pharmacies open on the date you opened above.</p>
+  <p data-share="holidays" hidden></p>
   <section class="offcal" aria-labelledby="off"><h3 id="off">Closed days this month</h3><p>The number shows how many places are closed that day. Tap a date to see which ones.</p><div data-offcal></div></section>
   <p class="muted">Worked out from the hours listed above. Hours can change, so please call before you visit. “Ask the shop” means we haven’t confirmed its holiday hours.</p>
 </div></section>
@@ -135,6 +151,8 @@
       <li>Coffee machines take cards and Samsung Pay. No cash.</li>
       <li>The AI fridge takes physical credit or debit cards only.</li>
     </ul>
+    <div data-more="machines" hidden></div>
+    <div data-more="menu" hidden></div>
     <a class="btn btn-gold" href="/chilling/" hreflang="ko">How to use the machines (Korean)</a>
   </div>
 </section>
@@ -151,6 +169,7 @@
     <li>By car, drive into the parking garage on B1–B2 and take the elevator from there. Press R for the rooftop.</li>
     <li>Parking: you get 1 hour when you register your car at 365 Kids Hospital, and 1 more hour if you also use another shop in the building.</li>
   </ul>
+  <div data-more="facility" hidden></div>
   <p class="hub"><a class="hub-link" href="https://map.kakao.com/link/search/경기도%20의왕시%20평의길%2034" target="_blank" rel="noopener">Kakao Map</a><a class="hub-link" href="https://map.naver.com/p/search/경기도%20의왕시%20평의길%2034" target="_blank" rel="noopener">Naver Map</a><a class="hub-link" href="https://www.google.com/maps/search/?api=1&amp;query=34%20Pyeongui-gil%2C%20Uiwang-si%2C%20Gyeonggi-do" target="_blank" rel="noopener">Google Maps</a></p>
 </div></section>
 
