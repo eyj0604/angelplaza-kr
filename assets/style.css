@@ -529,26 +529,8 @@ html[lang^="zh"] .home-hero h1, html[lang="en"] .home-hero h1 { letter-spacing: 
 .floors-page-map{padding-top:26px}
 .bmap h2,.bmap h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
 .bmap>p{margin:0 0 14px;color:var(--muted);font-size:15px}
-.bm{list-style:none;margin:0;padding:0;max-width:860px}
-.bm-row{display:grid;grid-template-columns:66px 1fr;align-items:stretch;border:1.5px solid var(--gold-l);border-top-width:0;background:var(--paper)}
-.bm-fl{display:grid;place-items:center;padding:6px 4px;background:var(--night);color:var(--glow);font-weight:800;font-size:14.5px;line-height:1.3;text-align:center}
-.bm-row+.bm-row .bm-fl{border-top:1px solid var(--night2)}
-.bm-units{list-style:none;margin:0;padding:7px;display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:7px}
-.bm-units li{display:grid;margin:0}
-.bm-u{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:58px;padding:8px 11px;border-radius:var(--r-s);border-left:4px solid var(--k);background:var(--kb);color:var(--ink);text-decoration:none}
-.bm-u:hover{box-shadow:inset 0 0 0 1.5px var(--k)}
-.bm-k{font-size:12.5px;font-weight:700;color:var(--k)}
-.bm-n{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
-.bm-st{margin-top:3px;font-size:12.5px;font-weight:700;color:#215c36}
-.bm-st::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#2e8b57}
 .k-clinic{--k:#2a5a8a;--kb:#eaf1f8}.k-pharm{--k:#256b41;--kb:#e9f4ec}.k-shop{--k:#7a5c2b;--kb:#f7f1e6}.k-rest,.k-park{--k:#5d5852;--kb:#f1efec}.k-lease{--k:#8a4a12;--kb:#fdf0e2}
-.bm-row.is-roof{border:0;background:none}
-.bm-row.is-roof .bm-fl{border-radius:var(--r) 0 0 0}
-.bm-row.is-roof .bm-units{border:1.5px dashed var(--gold-l);border-left:0;border-bottom:1.5px solid var(--gold-l);border-radius:0 var(--r) 0 0}
-.bm-row.is-under{border-color:#8d867b;border-top:5px solid #8d867b;background:#e9e5de;border-radius:0 0 var(--r) var(--r);overflow:hidden}
 article.shop[id],.i18n-list li[id]{scroll-margin-top:130px}
-.bm-u:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:480px){.bm-row{grid-template-columns:60px 1fr}.bm-fl{padding:6px 2px;font-size:13px}.bm-u{padding:8px 8px 8px 9px}.bm-n{font-size:14.5px;letter-spacing:-.03em}}
 
 /* 2026-12-23 공휴일 미리 알림 (7일 전부터 홈 맨 위) */
 .hol-soon{padding:12px 0;background:var(--night)}
@@ -751,3 +733,100 @@ a.td-t{text-decoration:underline;text-underline-offset:3px}
 .td-wx .td-t::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--warn-ink);color:#fff;font-size:14px}
 .td-bar button{flex:none;min-width:52px;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
 @media (min-width:760px){.ap-pre body>main,.ap-pre body>.banner{visibility:hidden}}
+
+/* 2026-12-29 소식 글: 카드는 사이트 안 글 페이지로, 아래 줄은 원래 글로 */
+.post.has-page{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;transition:box-shadow .25s}
+.post.has-page:hover{box-shadow:var(--shadow)}
+.post.has-page>a{flex:1;height:auto;border:0;border-radius:0;background:none}
+.post.has-page>a:hover{box-shadow:none;transform:none}
+.post.has-page>a:focus-visible,.post .post-src a:focus-visible{outline-offset:-3px;box-shadow:none}
+.post .post-src{margin:0;border-top:1px solid var(--line)}
+.post .post-src a{display:flex;flex-direction:row;align-items:center;height:auto;min-height:46px;padding:0 20px;border:0;border-radius:0;background:none;color:var(--ink2);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold-l)}
+.post .post-src a:hover{box-shadow:none;transform:none;background:var(--tint)}
+.np .post-meta{font-size:15px}
+.np h1{font-size:clamp(26px,5vw,38px)}
+.np-in{display:grid;gap:22px;padding-top:26px;padding-bottom:48px}
+.np-img .post-img{max-height:none;aspect-ratio:auto;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.np-body{max-width:38em}
+.np-body>p{margin:0 0 14px;font-size:18px;line-height:1.75}
+.np-body>p.muted{font-size:15.5px}
+.np-body h2{margin:26px 0 8px;font-size:20px;letter-spacing:-.02em}
+.np-body .np-back{margin-top:24px}
+@media (min-width:760px){.np-in.has-img{grid-template-columns:minmax(240px,400px) 1fr;gap:36px;align-items:start}}
+
+/* 2026-12-29 가게 찾기 검색창 */
+.sr{margin:0 0 20px;max-width:860px}
+.sr label{display:block;margin:0 0 6px;font-size:16px;font-weight:700}
+.sr-row{display:flex;gap:8px}
+.sr input{flex:1;min-width:0;min-height:52px;padding:0 18px;border:2px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+.sr input::-webkit-search-cancel-button{display:none}
+.sr input::placeholder{color:var(--muted);opacity:1}
+.sr input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:none;border-radius:var(--r)}
+.sr-x{flex:none;min-width:64px;min-height:52px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.sr-say{margin:10px 0 0;font-size:15.5px;font-weight:600;color:var(--ink2)}
+.sr-say:empty{display:none}
+.fd-or{margin:0 0 8px;font-size:16px;font-weight:700}
+.fd-sub{font-size:15px;color:var(--muted)}
+.fd-acts{align-items:center}
+.fd-telnote{font-size:14px;color:var(--muted)}
+.fd-tel{font-variant-numeric:tabular-nums;border-color:var(--gold-l);color:var(--ink)}
+
+/* 2026-12-29 건물 단면 그림 (guide.js 가 층별 가게 카드를 읽어서 그려요) */
+.bx{max-width:760px}
+.bx-roof{display:block;width:100%;height:auto;max-height:118px;margin-bottom:-1px}
+.bx-floors{list-style:none;margin:0;padding:0;border:3px solid var(--night);border-bottom:0;background:#f3ead9}
+.bx-f+.bx-f{border-top:3px solid var(--night)}
+.bx-b{appearance:none;display:grid;grid-template-columns:62px auto 1fr;align-items:center;gap:2px 12px;width:100%;min-height:68px;padding:8px 40px 8px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative}
+.bx-b:hover{background:#eee1c9}
+.bx-b:focus-visible{outline:3px solid var(--gold-ink);outline-offset:-4px;box-shadow:none;border-radius:0}
+.bx-b::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.bx-b[aria-expanded=true]{background:var(--night);color:var(--paper)}
+.bx-b[aria-expanded=true]::after{border-color:var(--glow);transform:rotate(225deg);margin-top:-2px}
+.bx-no{grid-row:1/3;text-align:center;font-weight:800;font-size:17px;line-height:1.25;color:var(--gold-ink);padding-left:6px}
+html:not([lang=ko]) .bx-no{font-size:13.5px;letter-spacing:-.02em}
+.bx-b[aria-expanded=true] .bx-no{color:var(--glow)}
+.bx-win{grid-row:1/3;display:flex;gap:4px;flex-wrap:wrap;width:172px}
+.bx-w{display:grid;place-items:center;width:31px;height:42px;border:2px solid #8a7347;border-radius:3px 3px 0 0;background:#dfe5ea;color:#4a5262}
+.bx-w svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bx-w.on{background:#ffe08a;color:#4a3300;border-color:#b0852c}
+.bx-names{align-self:end;font-size:15.5px;font-weight:700;line-height:1.4}
+.bx-on{align-self:start;font-size:14px;font-weight:700;color:#1d5230}
+.bx-b[aria-expanded=true] .bx-on{color:#a9e2b4}
+.bx-on:empty{display:none}
+.bx-names:has(+.bx-on:empty){grid-row:1/3;align-self:center}
+.bx-p{padding:12px;background:var(--paper)}
+.bx-p .fd-out{margin:0}
+.bx-f.is-roof{background:#e4eedd}
+.bx-f.is-under{background:#d9d4ca;border-top:7px solid #6f665a}
+.bx-floors{border-bottom:3px solid var(--night);border-radius:0 0 8px 8px;overflow:hidden}
+@media (max-width:560px){.bx-b{grid-template-columns:58px 1fr;padding-right:36px}.bx-no{font-size:15.5px;grid-row:1/4}.bx-win{grid-row:auto;width:auto}.bx-w{width:28px;height:30px}.bx-w svg{width:19px;height:19px}.bx-names,.bx-names:has(+.bx-on:empty){grid-column:2;grid-row:auto}.bx-on{grid-column:2}}
+
+/* 2026-12-29 보내기 버튼, 아이 아픈 날 */
+.share-2{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold-l)}
+.share-2:hover{background:var(--tint)}
+.share-h{margin:18px 0 0;font-size:16px;font-weight:700}
+.sk-head{padding:16px 0 12px}
+.sk-head h1{font-size:clamp(24px,5vw,34px)}
+.sk-head h1::before{display:none}
+.sk{list-style:none;counter-reset:k;margin:12px 0;padding:0;display:grid;gap:8px}
+.sk>li{counter-increment:k;margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);scroll-margin-top:130px}
+.sk h2,.sk h3{position:relative;margin:0 0 5px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.sk>li>h2,.sk>li>h3{padding:2px 0 2px 38px}
+.sk>li>h2::before,.sk>li>h3::before{content:counter(k);position:absolute;left:0;top:0;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--night);color:var(--glow);font-size:16px;font-weight:800}
+.sk p{margin:0;font-size:15.5px;line-height:1.5}
+.sk .open-now{margin:0 0 4px;width:fit-content}
+.sk .wk{display:block}
+.sk .wk b{font-weight:700;color:var(--gold-ink)}
+.sk .fd-acts{margin-top:7px}
+.sk-tel{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--night);color:var(--glow);font-size:17px;font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums}
+.sk-tel:hover{background:var(--night2)}
+@media (min-width:860px){.sk{grid-template-columns:repeat(3,1fr)}}
+
+/* 2026-12-29 확인되면 나타나는 정보 자리 (assets/moreinfo.json) */
+.mi-h{margin:18px 0 8px;font-size:19px;letter-spacing:-.02em}
+.mi.lease-facts{margin:0 0 10px}
+.mi-ph,.mi-plan{margin:0 0 12px}
+.mi-ph img,.mi-plan img{width:100%;height:auto;border-radius:var(--r-s)}
+.mi-row,.mi-menu{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mi-row figcaption,.mi-menu figcaption{margin-top:6px;font-size:15px;font-weight:600}
+.night .mi-row img{height:auto}

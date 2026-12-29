@@ -1,0 +1,33 @@
+{
+  "안내": "아직 확인되지 않은 정보 자리예요. 빈 칸은 사이트에 보이지 않아요. 확인된 사실만 ko·en·zh·ja 에 채워요. checked 는 확인한 날(YYYY-MM-DD).",
+  "visit": {
+    "kids365-clinic": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" },
+    "duri-ent": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" },
+    "oriental": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" },
+    "ortho": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" },
+    "dental": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" }
+  },
+  "facility": {
+    "toilet": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "nursing": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "stroller": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "wheelchair": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "checked": ""
+  },
+  "chilling": {
+    "toki": { "src": "", "w": 0, "h": 0 },
+    "kkugi": { "src": "", "w": 0, "h": 0 },
+    "ssogi": { "src": "", "w": 0, "h": 0 },
+    "menu": []
+  },
+  "lease": {
+    "area": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "deposit": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "rent": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "fee": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "movein": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "note": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "plan": { "src": "", "w": 0, "h": 0 },
+    "checked": ""
+  }
+}

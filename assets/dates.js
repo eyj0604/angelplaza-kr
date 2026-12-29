@@ -350,7 +350,7 @@
   }
   // 예약제 가게: 문을 열었어도 예약이 필요해서 안내도와 "어디로 가면 돼요?"에 같이 적어요. 가게가 바뀌면 여기와 가게 카드를 고쳐요
   var RSV = ["hair", "beauty"], RSVT = { ko: "예약제", en: "By appointment", zh: "需预约", ja: "予約制" }[LANG];
-  // 건물 안내도: 이 페이지의 층별 가게 카드(영어·중국어는 목록)를 읽어서 그려요. 가게가 바뀌면 저절로 따라가요
+  // 건물 단면 그림(assets/guide.js)에서 쓰는 가게 종류
   function mapKind(id, cat) {
     var spec = HOURS[id];
     if (id.indexOf("lease") === 0) return "lease";
@@ -359,48 +359,6 @@
     if (spec && spec.word === "진료" || id.indexOf("kids365") === 0) return "clinic";
     if (spec && spec.cat === "약국" || /약국/.test(cat)) return "pharm";
     return /과$|과 |의원|병원|병동/.test(cat) ? "clinic" : "shop";
-  }
-  function buildMap() {
-    var box = document.querySelector("[data-bmap]"); if (!box || box.querySelector(".bm-row")) return;
-    var rows = [], used = {};
-    function add(floor, id, name, cat) {
-      var r = rows[rows.length - 1];
-      if (!r || r.floor !== floor) rows.push(r = { floor: floor, units: [] });
-      r.units.push({ id: id, name: name, kind: mapKind(id, cat) });
-    }
-    document.querySelectorAll("section.floor article.shop[id^='s-']").forEach(function (a) {
-      var c = a.querySelector(".shop-cat");
-      add(a.closest("section.floor").querySelector("h2").textContent, a.id.slice(2), a.querySelector("h3").textContent, c ? c.textContent : "");
-    });
-    if (!rows.length) document.querySelectorAll(".i18n-list li[id^='s-']").forEach(function (li) {
-      add(li.querySelector(".fl").textContent, li.id.slice(2), li.querySelector("strong").textContent, "");
-    });
-    if (!rows.length) return;
-    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-    var ol = el("ol", "bm");
-    rows.forEach(function (r) {
-      var li = el("li", "bm-row"), ul = el("ul", "bm-units");
-      if (r.units.some(function (u) { return u.id === "chilling" || u.id === "garden"; })) li.className += " is-roof";
-      if (r.units.some(function (u) { return u.id === "parking"; })) li.className += " is-under";
-      li.appendChild(el("span", "bm-fl", r.floor));
-      r.units.forEach(function (u) {
-        var it = el("li"), a = el("a", "bm-u k-" + u.kind); used[u.kind] = 1;
-        a.href = "#s-" + u.id; a.setAttribute("data-st", u.id);
-        a.appendChild(el("span", "bm-k", T.map[u.kind])); a.appendChild(el("span", "bm-n", u.name)); if (RSV.indexOf(u.id) >= 0) a.appendChild(el("span", "bm-r", RSVT));
-        it.appendChild(a); ul.appendChild(it);
-      });
-      li.appendChild(ul); ol.appendChild(li);
-    });
-    // "지금 연 곳만 보기"로 숨은 카드도 안내도에서 누르면 보이게
-    ol.addEventListener("click", function () { var b = document.querySelector(".open-filter button[aria-pressed='true']"); if (b) b.click(); });
-    box.appendChild(ol); box.hidden = false;
-  }
-  function markMap() {
-    document.querySelectorAll(".bm-u").forEach(function (a) {
-      var old = a.querySelector(".bm-st"), st = status(a.getAttribute("data-st")); if (old) old.remove();
-      if (!st || (st.cls !== "is-open" && st.cls !== "is-soon")) return;
-      var e = document.createElement("span"); e.className = "bm-st"; e.textContent = T.map.open; a.appendChild(e);
-    });
   }
   // 공휴일 미리 알림: 홈(영어·중국어 포함) 맨 위. 7일 안에 공휴일이 있을 때만, 날짜와 가게 수는 공휴일 달력과 같은 계산
   window.apHours = function (slug) { // 오늘 여는 시간(분). 옥상 날씨 상자가 써요
@@ -446,7 +404,7 @@
   }
   // 임시 휴무 알림: 홈(외국어 포함)과 밤·주말 진료 맨 위. 오늘부터 3일 안의 assets/shopinfo.json closures 만 (디스코드 봇이 넣어요)
   function closedNotice() {
-    var at = document.querySelector(".home-hero") || (location.pathname === "/night/" && document.querySelector(".page-head"));
+    var at = document.querySelector(".home-hero") || (/^\/(night|sick-day)\/$/.test(location.pathname) && document.querySelector(".page-head"));
     if (!at || document.querySelector(".clo")) return;
     var W = { ko: ["임시 휴무 안내", "오늘 쉬어요"], en: ["Temporary closures", "closed today"], zh: ["临时休息通知", "今天休息"], ja: ["臨時休業のお知らせ", "本日休業"] }[LANG];
     var n = seoulNow(), last = addDays(n.ymd, 3);
@@ -535,11 +493,12 @@
   }
   window.apCopy = copyText;
   // 누르면 공유 창(안 되는 브라우저는 복사). make 는 {title, text} 를 돌려줘요
-  function sendBtn(label, make) {
+  function sendBtn(label, make, msg) {
+    msg = msg || ["복사했어요. 카톡이나 문자에 붙여 넣으세요", "복사하지 못했어요"];
     var b = document.createElement("button"); b.type = "button"; b.className = "share"; b.textContent = label;
     b.addEventListener("click", function () {
       var o = make();
-      function done(ok) { b.textContent = ok ? "복사했어요. 카톡이나 문자에 붙여 넣으세요" : "복사하지 못했어요"; setTimeout(function () { b.textContent = label; }, 4000); }
+      function done(ok) { b.textContent = ok ? msg[0] : msg[1]; setTimeout(function () { b.textContent = label; }, 4000); }
       if (navigator.share) navigator.share(o).catch(function (e) { if (e.name !== "AbortError") copyText(o.text, done); }); else copyText(o.text, done);
     });
     return b;
@@ -569,7 +528,7 @@
     if (acts) {
       acts.textContent = "";
       var name = document.querySelector("h1").textContent, p = el("button", "share", "인쇄하기"); p.type = "button"; p.addEventListener("click", function () { print(); });
-      acts.appendChild(sendBtn("카톡·문자로 보내기", function () { return { title: name, text: "[엔젤프라자] " + name + "\n" + lines.join("\n") + "\n방문 전에 전화로 확인해 주세요.\nhttps://angelplaza.kr" + location.pathname }; })); acts.appendChild(p);
+      acts.appendChild(sendBtn("가족에게 보내기", function () { return { title: name, text: "[엔젤프라자] " + name + "\n" + lines.join("\n") + "\n방문 전에 전화로 확인해 주세요.\nhttps://angelplaza.kr" + location.pathname }; })); if (window.apLinkBtn) acts.appendChild(window.apLinkBtn()); acts.appendChild(p);
     }
   }
   // 가게 페이지의 "가게 정보 보내기": 카드에 적힌 전화·시간을 그대로 묶어서 공유(안 되는 브라우저는 복사)
@@ -657,10 +616,11 @@
     if (!note) { note = document.createElement("span"); note.className = "copy-note"; note.setAttribute("role", "status"); a.parentNode.appendChild(note); }
     copyText(a.getAttribute("data-copy").split("|").join("\n"), function (ok) { note.textContent = ok ? "문구를 복사했어요. 채팅창에 붙여 넣고 채워 주세요." : "복사하지 못했어요. 아래 내용을 채팅창에 직접 적어 주세요."; });
   });
+  // assets/guide.js(가게 찾기·건물 단면 그림·보내기 버튼)가 같은 시간표와 계산을 써요. 다시 그릴 때마다 "ap:run" 을 알려요
+  window.AP = { lang: LANG, T: T, hours: HOURS, holidays: HOLIDAYS, status: status, ranges: ranges, place: place, now: seoulNow, mapKind: mapKind, rsv: RSV, rsvt: RSVT, copy: copyText, sendBtn: sendBtn,
+    holName: function (ymd) { return T.hol[HOLNAME[ymd] || HOLFIX[ymd.slice(5)] || "etc"]; } };
   function run() {
     var n = 0;
-    buildMap();
-    markMap();
     shareShop();
     finder();
     var fresh = !document.querySelector(".hol");
@@ -696,6 +656,7 @@
         ul.parentNode.insertBefore(box, ul);
       }
     }
+    document.dispatchEvent(new CustomEvent("ap:run"));
   }
   // 화면이 뜬 뒤 내용이 밀리지 않게, 적어 둔 시간으로 바로 그리고 임시 휴무가 있을 때만 다시 그려요
   function start() {
