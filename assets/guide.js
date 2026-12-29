@@ -227,8 +227,9 @@
     return dl.firstChild ? dl : null;
   }
   function photo(o, alt, cls) {
-    if (!o || !/^\/assets\/img\/[\w.\-]+$/.test(o.src || "")) return null;
-    var f = el("figure", cls || "mi-ph"), i = el("img"); i.src = o.src; if (o.w && o.h) { i.width = o.w; i.height = o.h; } i.alt = alt; i.loading = "lazy"; f.appendChild(i); return f;
+    var src = o && (typeof o.src === "object" && o.src ? o.src[LANG] : o.src); // 그림 속 글자가 언어마다 다르면 src 를 ko·en·zh·ja 로 나눠 적어요
+    if (!/^\/assets\/img\/[\w.\-]+$/.test(src || "")) return null;
+    var f = el("figure", cls || "mi-ph"), i = el("img"); i.src = src; if (o.w && o.h) { i.width = o.w; i.height = o.h; } i.alt = alt; i.loading = "lazy"; f.appendChild(i); return f;
   }
   function checked(o) { return o && /^\d{4}-\d\d-\d\d$/.test(o.checked || "") ? el("p", "shop-confirmed", W.chk(o.checked)) : null; }
   function putIn(box, title, parts) {

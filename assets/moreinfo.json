@@ -8,7 +8,7 @@
     "dental": { "close": { "ko": "", "en": "", "zh": "", "ja": "" }, "reserve": { "ko": "", "en": "", "zh": "", "ja": "" }, "bring": { "ko": "", "en": "", "zh": "", "ja": "" }, "checked": "" }
   },
   "facility": {
-    "toilet": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "toilet": { "ko": "1~6층 각 층에 있어요. 엘리베이터 맞은편 안쪽이에요. 장애인 화장실은 2층에 있어요", "en": "On floors 1 to 6, across from the elevators. The accessible restroom is on 2F", "zh": "1至6楼每层都有，在电梯对面里侧。无障碍洗手间在2楼", "ja": "1〜6階の各階、エレベーターの向かい側の奥にあります。車いす用トイレは2階です" },
     "nursing": { "ko": "없어요", "en": "Not available", "zh": "没有", "ja": "ありません" },
     "stroller": { "ko": "모두 다닐 수 있어요", "en": "All routes are accessible", "zh": "通道均可通行", "ja": "すべての通路を通れます" },
     "wheelchair": { "ko": "모두 다닐 수 있어요", "en": "All routes are accessible", "zh": "通道均可通行", "ja": "すべての通路を通れます" },
@@ -29,7 +29,7 @@
     "fee": { "ko": "", "en": "", "zh": "", "ja": "" },
     "movein": { "ko": "", "en": "", "zh": "", "ja": "" },
     "note": { "ko": "", "en": "", "zh": "", "ja": "" },
-    "plan": { "src": "", "w": 0, "h": 0 },
-    "checked": ""
+    "plan": { "src": { "ko": "/assets/img/lease_4f_plan_ko.svg", "en": "/assets/img/lease_4f_plan_en.svg", "zh": "/assets/img/lease_4f_plan_zh.svg", "ja": "/assets/img/lease_4f_plan_ja.svg" }, "w": 970, "h": 780 },
+    "checked": "2026-12-29"
   }
 }
