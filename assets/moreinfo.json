@@ -9,19 +9,21 @@
   },
   "facility": {
     "toilet": { "ko": "", "en": "", "zh": "", "ja": "" },
-    "nursing": { "ko": "", "en": "", "zh": "", "ja": "" },
-    "stroller": { "ko": "", "en": "", "zh": "", "ja": "" },
-    "wheelchair": { "ko": "", "en": "", "zh": "", "ja": "" },
-    "checked": ""
+    "nursing": { "ko": "없어요", "en": "Not available", "zh": "没有", "ja": "ありません" },
+    "stroller": { "ko": "모두 다닐 수 있어요", "en": "All routes are accessible", "zh": "通道均可通行", "ja": "すべての通路を通れます" },
+    "wheelchair": { "ko": "모두 다닐 수 있어요", "en": "All routes are accessible", "zh": "通道均可通行", "ja": "すべての通路を通れます" },
+    "checked": "2026-12-29"
   },
   "chilling": {
     "toki": { "src": "", "w": 0, "h": 0 },
     "kkugi": { "src": "", "w": 0, "h": 0 },
-    "ssogi": { "src": "", "w": 0, "h": 0 },
-    "menu": []
+    "ssogi": { "src": "/assets/img/chilling_ssogi.jpg", "w": 600, "h": 989 },
+    "menu": [
+      { "name": { "ko": "케이크", "en": "Cakes", "zh": "蛋糕", "ja": "ケーキ" }, "src": "/assets/img/chilling_cake.jpg", "w": 900, "h": 590 }
+    ]
   },
   "lease": {
-    "area": { "ko": "", "en": "", "zh": "", "ja": "" },
+    "area": { "ko": "전용 122.67㎡(약 37평)", "en": "122.67 m² exclusive area", "zh": "专用面积 122.67㎡", "ja": "専有面積 122.67㎡" },
     "deposit": { "ko": "", "en": "", "zh": "", "ja": "" },
     "rent": { "ko": "", "en": "", "zh": "", "ja": "" },
     "fee": { "ko": "", "en": "", "zh": "", "ja": "" },
