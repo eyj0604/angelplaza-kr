@@ -387,6 +387,9 @@ a{color:inherit}
 .news-wrap{padding-top:28px;padding-bottom:56px}
 .news-month{margin:0 0 36px}
 .news-month h2{margin:0 0 14px;font-size:22px;letter-spacing:-.02em}
+.posts>.post.nf-off,.posts.nf-none{display:none}
+.nf-row{margin:16px 0 0}
+.nf-more{appearance:none;font-family:inherit;cursor:pointer}
 .news-more{margin-top:12px;padding-top:28px;border-top:1px solid var(--line)}
 .news-more h2{margin:0 0 14px;font-size:20px;letter-spacing:-.02em}
 .post-followup{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
