@@ -72,3 +72,6 @@
 @media print{.only-color .fun:not(#color),.only-color .page-head,.only-color .pl-nav,.only-color #color .no-print{display:none!important}}
 .viewer figcaption .heart{position:static;width:auto;height:auto;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:99px;background:transparent;font-size:15px;line-height:1.2}.viewer figcaption .heart[aria-pressed=true]{background:#fff;color:#a8323e}.viewer figcaption p{margin:8px 0 0}
 button.gal-btn{margin-top:14px;font:inherit;font-weight:700;cursor:pointer}
+#wk-range{display:block}
+@media (max-width:759px){.co-nav{display:grid;grid-template-columns:1fr 1fr}.co-nav .chip{justify-content:center;padding:0 8px;white-space:nowrap}.co-nav .chip:nth-child(2){grid-column:1/-1;grid-row:1}}
+#wk-days:empty{min-height:440px}

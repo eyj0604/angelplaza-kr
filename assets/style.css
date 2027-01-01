@@ -736,7 +736,7 @@ html[lang="ja"] body{font-family:"Pretendard Variable","Hiragino Sans","Yu Gothi
 a.td-t{text-decoration:underline;text-underline-offset:3px}
 .td-wx .td-t::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--warn-ink);color:#fff;font-size:14px}
 .td-bar button{flex:none;min-width:52px;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;font-size:15px;cursor:pointer}
-@media (min-width:760px){.ap-pre body>main,.ap-pre body>.banner{visibility:hidden}}
+.ap-pre body>main,.ap-pre body>.banner{visibility:hidden}
 
 /* 2026-12-29 소식 글: 카드는 사이트 안 글 페이지로, 아래 줄은 원래 글로 */
 .post.has-page{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;transition:box-shadow .25s}
