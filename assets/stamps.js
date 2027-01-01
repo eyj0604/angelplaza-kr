@@ -22,6 +22,7 @@
       sm.textContent = has ? "받았어요" : x.id === today ? "오늘 받을 수 있어요" : +a.slice(0, 2) + "/" + +a.slice(3) + (a === b ? "" : "~" + +b.slice(0, 2) + "/" + +b.slice(3)); li.appendChild(sm);
       li.className = has ? "is-got" + (x.id === fresh ? " is-new" : "") : x.id === today ? "is-today" : ""; grid.appendChild(li);
     });
+    document.querySelectorAll("[data-gift]").forEach(function (g) { var ok = got.length >= +g.getAttribute("data-gift"); g.classList.toggle("is-lock", !ok); g.querySelector("a").hidden = !ok; }); // 중간 선물: 배경화면
     next(day, got);
     $("st-left").textContent = st ? "지금 " + st.left + "개 남았어요." : "";
     $("st-keep").hidden = !token; $("st-prize").hidden = !(st && st.prize); go.disabled = false; go.hidden = false;

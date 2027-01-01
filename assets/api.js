@@ -20,6 +20,7 @@
     }
     function snowy(w) { return w.rain === 3 || w.rain === 7 || w.rain === 2 || w.rain === 6; }
     function draw(w, a) {
+      window.AP_WX = w; document.dispatchEvent(new CustomEvent("ap:wx")); // 오늘의 한 잔(fun.js)이 써요
       var A = W.air, dust = a.ok ? [[A.p10, a.pm10], [A.p25, a.pm25]].filter(function (x) { return x[1] >= 1 && x[1] <= 4; }) : [], worst = dust.reduce(function (m, x) { return Math.max(m, x[1]); }, 0);
       var wet = w.rain > 0, tip = wet ? W.wet : w.wind >= 9 ? W.wind : worst >= 3 ? A.tip : w.temp >= 28 ? W.hot : w.temp < 8 ? W.cold : W.good;
       var lv = wet || w.wind >= 9 || worst >= 4 || w.temp <= -5 || w.temp >= 33 ? 2 : worst >= 3 || w.wind >= 6 || w.temp < 8 || w.temp >= 28 ? 1 : 0;

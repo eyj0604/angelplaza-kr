@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄용 자리별 QR 안내 | 엔젤프라자</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/poster.css">
+<style>
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12mm;text-align:center}
+.bigt{font-size:17mm;font-weight:800;line-height:1.25;letter-spacing:-.03em}.qq svg{display:block;width:96mm;height:96mm}
+.t2{font-size:7.6mm;line-height:1.5;color:#3a3834}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">인쇄하기</button><p>A4 세로, 여백 없음, 배경 그래픽 켜기로 인쇄해 주세요.</p></div>
+<div class="view"><main class="sheet"><header class="head"><h1>층별 안내</h1><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></header><div class="mid"><p class="bigt">몇 층으로 가세요?</p><div class="qq" data-qr="https://angelplaza.kr/go/floors/"></div><p class="t2">층별 가게와 전화번호,<br>지금 여는 곳을 알려 드려요</p></div><p class="foot"><span>휴대폰 카메라로 비추면 바로 열려요</span><span>angelplaza.kr</span></p></main><main class="sheet"><header class="head"><h1>기다리는 동안</h1><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></header><div class="mid"><p class="bigt">아이와 함께<br>놀아 볼까요?</p><div class="qq" data-qr="https://angelplaza.kr/go/play/"></div><p class="t2">짝 맞추기, 숨은그림찾기, 색칠하기<br>소리가 나지 않아요</p></div><p class="foot"><span>휴대폰 카메라로 비추면 바로 열려요</span><span>angelplaza.kr</span></p></main><main class="sheet"><header class="head"><h1>루프탑 칠링</h1><img src="/assets/img/logo.png" alt="ANGEL PLAZA 엔젤프라자"></header><div class="mid"><p class="bigt">무엇을 마실까요?</p><div class="qq" data-qr="https://angelplaza.kr/go/chilling/"></div><p class="t2">메뉴와 기계 쓰는 순서를<br>그대로 따라 하면 돼요</p></div><p class="foot"><span>휴대폰 카메라로 비추면 바로 열려요</span><span>angelplaza.kr</span></p></main></div>
+<script src="/assets/qrcode.js"></script>
+<script src="/assets/poster.js"></script>
+</body>
+</html>
